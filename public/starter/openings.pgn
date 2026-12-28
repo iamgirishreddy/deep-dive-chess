@@ -1,0 +1,479 @@
+[Event "World Chess Championship 1889"]
+[Site "?"]
+[Date "1889.??.??"]
+[Round "1"]
+[White "Mikhail Chigorin"]
+[Black "Wilhelm Steinitz"]
+[Result "1-0"]
+[Opening "Italian Game: Evans Gambit, Slow Variation"]
+[Source "https://en.wikipedia.org/wiki/World_Chess_Championship_1889"]
+[Attribution "Wikipedia contributors"]
+[License "CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/"]
+[Theme "Italian Game"]
+
+{ Follow the light-squared bishop. When can White play d4? } 1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. b4 Bxb4 5. c3 Ba5 6. O-O Qf6 7. d4 Nge7 8. Ng5 Nd8 9. f4 exd4 10. cxd4 Bb6 11. Be3 d5 12. Bxd5 Nxd5 13. exd5 O-O 14. Nc3 Re8 15. Nge4 Qg6 16. Bf2 c6 17. Re1 Bd7 18. Nc5 Rxe1+ 19. Qxe1 Qd6 20. Qe3 cxd5 21. Nxd7 Qxd7 22. Nxd5 Nc6 23. Nxb6 axb6 24. Re1 h6 25. d5 Nb4 26. Rd1 Nxd5 27. Qe5 Rxa2 28. Rxd5 Ra1+ 29. Qxa1 Qxd5 30. Bxb6 Qe4 31. g3 h5 32. Qd4 Qf3 33. Qe3 Qd1+ 34. Kg2 Qc2+ 35. Qf2 Qc6+ 36. Kg1 h4 37. Qc5 hxg3 38. hxg3 Qe4 39. Kf2 Qh1 40. Qc8+ Kh7 41. Qg4 Qh2+ 42. Kf1 Qh1+ 43. Bg1 Qd5 44. Qh3+ Kg8 45. Qc8+ Kh7 46. Qc5 Qd3+ 47. Kg2 Qd7 48. Bd4 f6 49. Kf3 b5 50. g4 Qb7+ 51. Kg3 b4 52. Qf5+ Kg8 53. g5 fxg5 54. Qe6+ Kh7 55. fxg5 Qc7+ 56. Kg4 g6 57. Qf6 Qc8+ 58. Kh4 1-0
+
+
+[Event "World Chess Championship 1889"]
+[Site "?"]
+[Date "1889.??.??"]
+[Round "5"]
+[White "Mikhail Chigorin"]
+[Black "Wilhelm Steinitz"]
+[Result "0-1"]
+[Opening "Italian Game: Evans Gambit, Slow Variation"]
+[Source "https://en.wikipedia.org/wiki/World_Chess_Championship_1889"]
+[Attribution "Wikipedia contributors"]
+[License "CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/"]
+[Theme "Italian Game"]
+
+{ Follow the light-squared bishop. When can White play d4? } 1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. b4 Bxb4 5. c3 Ba5 6. O-O Qf6 7. d4 Nge7 8. Bg5 Qd6 9. Qb3 O-O 10. Rd1 Bb6 11. dxe5 Qg6 12. Qa3 Re8 13. Nbd2 d6 14. exd6 cxd6 15. Bf4 Bc5 16. Qc1 Bg4 17. Bg3 Rad8 18. h3 Bxf3 19. Nxf3 Qxg3 20. Kh1 Qg6 21. Rd3 Qf6 22. Qd2 Ng6 23. Ng5 Nge5 24. Rf3 Nxf3 25. Bxf7+ Qxf7 26. gxf3 Qc4 0-1
+
+
+[Event "World Chess Championship 1889"]
+[Site "?"]
+[Date "1889.??.??"]
+[Round "3"]
+[White "Mikhail Chigorin"]
+[Black "Wilhelm Steinitz"]
+[Result "1-0"]
+[Opening "Ruy Lopez: Steinitz Defense"]
+[Source "https://en.wikipedia.org/wiki/World_Chess_Championship_1889"]
+[Attribution "Wikipedia contributors"]
+[License "CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/"]
+[Theme "Ruy Lopez"]
+
+{ Which pieces defend e5, and what changes when White plays d4? } 1. e4 e5 2. Nf3 Nc6 3. Bb5 d6 4. d4 Bd7 5. dxe5 dxe5 6. O-O Bd6 7. Nc3 Nge7 8. Bg5 f6 9. Be3 O-O 10. Bc4+ Kh8 11. Nb5 Nc8 12. Qd2 Qe8 13. Rad1 Bg4 14. Be2 Nd8 15. c4 Ne6 16. h3 Bh5 17. c5 Be7 18. Qd5 Qc6 19. Bc4 Be8 20. a4 Nxc5 21. Bxc5 Bxc5 22. Qxc6 Bxc6 23. Nxc7 Nd6 24. Bb3 Bxe4 25. Nxa8 Bxf3 26. gxf3 Rxa8 27. Rd5 b6 28. Rfd1 Rd8 29. Kg2 a5 30. Bc2 g6 31. h4 Kg7 32. f4 exf4 33. Kf3 f5 34. Kxf4 Kf6 35. Bb3 h6 36. h5 gxh5 37. Bc2 Ke7 38. Re5+ Kf8 39. Rxf5+ Ke7 40. Re5+ Kd7 41. f3 h4 42. Kg4 Rg8+ 43. Kxh4 Rg2 44. Bf5+ Kc6 45. b3 Bf2+ 46. Kh3 Rg3+ 47. Kh2 Rxf3 48. Kg2 Rf4 49. Be6 Bc5 50. Bd5+ Kd7 51. Re6 Nf5 52. Bc4+ Kc7 53. Rd3 h5 54. Bb5 Rg4+ 55. Kh2 Rh4+ 56. Rh3 Bd6+ 57. Kg2 Rg4+ 58. Kf1 Ng3+ 59. Kf2 h4 60. Rh6 Rf4+ 61. Kg2 Be7 62. Rc6+ Kb7 63. Rc4 Rf8 64. Rd4 Kc8 65. Rd7 Bd8 66. Rh2 Ne4 67. Rg7 Nc5 68. Rh3 Bf6 69. Rg6 Bd8 70. Bc4 Rf4 71. Rf3 Rd4 72. Rg7 Kb8 73. Rff7 Rd6 74. Kh3 Rd2 75. Rh7 Rd6 76. Bf1 Ne6 77. Rd7 Rc6 78. Kg4 Rc7 79. Bc4 Rxc4+ 80. bxc4 Kc8 81. Rd6 Nc5 82. Rc6+ Kb8 83. Rh8 1-0
+
+
+[Event "World Chess Championship 1921"]
+[Site "?"]
+[Date "1921.??.??"]
+[Round "14"]
+[White "Emanuel Lasker"]
+[Black "José Raúl Capablanca"]
+[Result "0-1"]
+[Opening "Ruy Lopez: Berlin Defense, Closed Showalter Variation"]
+[Source "https://en.wikipedia.org/wiki/World_Chess_Championship_1921"]
+[Attribution "Wikipedia contributors"]
+[License "CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/"]
+[Theme "Ruy Lopez"]
+
+{ Which pieces defend e5, and what changes when White plays d4? } 1. e4 e5 2. Nf3 Nc6 3. Bb5 Nf6 4. O-O d6 5. d4 Bd7 6. Nc3 Be7 7. Bxc6 Bxc6 8. Qd3 exd4 9. Nxd4 Bd7 10. Bg5 O-O 11. Rae1 h6 12. Bh4 Nh7 13. Bxe7 Qxe7 14. Nd5 Qd8 15. c4 Re8 16. f4 c6 17. Nc3 Qb6 18. b3 Rad8 19. Kh1 Nf6 20. h3 Bc8 21. Rd1 Re7 22. Rfe1 Rde8 23. Re2 Qa5 24. Rf1 Qh5 25. Kg1 a6 26. Rff2 Qg6 27. Rf3 Qh5 28. f5 Qh4 29. Kh2 Ng4+ 30. Kh1 Ne5 31. Qd2 Nxf3 32. Nxf3 Qf6 33. a4 g6 34. fxg6 fxg6 35. Re3 Bf5 36. Qd3 g5 37. Nd2 Bg6 38. b4 Qe6 39. b5 axb5 40. axb5 Ra8 41. Qb1 Qe5 42. Qe1 Kh7 43. bxc6 bxc6 44. Qg3 Qxg3 45. Rxg3 Ra3 46. Kh2 Rb7 47. c5 dxc5 48. Nc4 Ra1 49. Ne5 Rc1 50. h4 Re7 51. Nxc6 Re6 52. Nd8 gxh4 53. Rd3 Rf6 54. Rd7+ Kh8 55. Nd5 Rff1 56. Kh3 Bxe4 0-1
+
+
+[Event "World Chess Championship 1990"]
+[Site "?"]
+[Date "1990.??.??"]
+[Round "16"]
+[White "Garry Kasparov"]
+[Black "Anatoly Karpov"]
+[Result "1-0"]
+[Opening "Scotch Game: Mieses Variation"]
+[Source "https://en.wikipedia.org/wiki/World_Chess_Championship_1990"]
+[Attribution "Wikipedia contributors"]
+[License "CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/"]
+[Theme "Scotch Game"]
+
+{ Compare development after the exchange of central pawns. } 1. e4 e5 2. Nf3 Nc6 3. d4 exd4 4. Nxd4 Nf6 5. Nxc6 bxc6 6. e5 Qe7 7. Qe2 Nd5 8. c4 Nb6 9. Nd2 Qe6 10. b3 a5 11. Bb2 Bb4 12. a3 Bxd2+ 13. Qxd2 d5 14. cxd5 cxd5 15. Rc1 O-O 16. Rxc7 Qg6 17. f3 Bf5 18. g4 Bb1 19. Bb5 Rac8 20. Rxc8 Rxc8 21. O-O h5 22. h3 hxg4 23. hxg4 Bc2 24. Qd4 Qe6 25. Rf2 Rc7 26. Rh2 Nd7 27. b4 axb4 28. axb4 Nf8 29. Bf1 Bb3 30. Bd3 Bc4 31. Bf5 Qe7 32. Qd2 Rc6 33. Bd4 Ra6 34. Bb1 Ra3 35. Rh3 Rb3 36. Bc2 Qxb4 37. Qf2 Ng6 38. e6 Rb1+ 39. Bxb1 Qxb1+ 40. Kh2 fxe6 41. Qb2 Qxb2+ 42. Bxb2 Nf4 43. Rh4 Nd3 44. Bc3 e5 45. Kg3 d4 46. Bd2 Bd5 47. Rh5 Kf7 48. Ba5 Ke6 49. Rh8 Nb2 50. Re8+ Kd6 51. Bb4+ Kc6 52. Rc8+ Kd7 53. Rc5 Ke6 54. Rc7 g6 55. Re7+ Kf6 56. Rd7 Ba2 57. Ra7 Bc4 58. Ba5 Bd3 59. f4 exf4+ 60. Kxf4 Bc2 61. Ra6+ Kf7 62. Ke5 Nd3+ 63. Kxd4 Nf2 64. g5 Bf5 65. Bd2 Ke7 66. Kd5 Ne4 67. Ra7+ Ke8 68. Be3 Nc3+ 69. Ke5 Kd8 70. Bb6+ Ke8 71. Rc7 Ne4 72. Be3 Ng3 73. Bf4 Nh5 74. Ra7 Kf8 75. Bh2 Ng7 76. Bg1 Nh5 77. Bc5+ Kg8 78. Kd6 Kf8 79. Bd4 Bg4 80. Be5 Bf5 81. Rh7 Kg8 82. Rc7 Kf8 83. Kc6 Kg8 84. Re7 Kf8 85. Bd6 Kg8 86. Re8+ Kf7 87. Re7+ Kg8 88. Be5 Kf8 89. Ra7 Bg4 90. Kd6 Bh3 91. Ra3 Bg4 92. Re3 Bf5 93. Kc7 Kf7 94. Kd8 Bg4 95. Bb2 Be6 96. Bc3 Bf5 97. Re7+ Kf8 98. Be5 Bd3 99. Ra7 Be4 100. Rc7 Bb1 101. Bd6+ Kg8 102. Ke7 1-0
+
+
+[Event "World Chess Championship 1990"]
+[Site "?"]
+[Date "1990.??.??"]
+[Round "14"]
+[White "Garry Kasparov"]
+[Black "Anatoly Karpov"]
+[Result "1/2-1/2"]
+[Opening "Scotch Game: Mieses Variation"]
+[Source "https://en.wikipedia.org/wiki/World_Chess_Championship_1990"]
+[Attribution "Wikipedia contributors"]
+[License "CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/"]
+[Theme "Scotch Game"]
+
+{ Compare development after the exchange of central pawns. } 1. e4 e5 2. Nf3 Nc6 3. d4 exd4 4. Nxd4 Nf6 5. Nxc6 bxc6 6. e5 Qe7 7. Qe2 Nd5 8. c4 Ba6 9. b3 O-O-O 10. g3 Re8 11. Bb2 f6 12. Bg2 fxe5 13. O-O h5 14. Qd2 Nf6 15. Qa5 Bb7 16. Ba3 Qe6 17. Bxf8 Rhxf8 18. Qxa7 Qg4 19. Na3 h4 20. Nc2 h3 21. Bh1 Ne4 22. a4 Nc3 23. Rae1 Ne2+ 24. Rxe2 Qxe2 25. Nb4 d5 26. cxd5 cxd5 27. Bxd5 Bxd5 28. Nxd5 Qc2 29. Qa6+ Kd7 30. Ne3 Qe4 31. Rc1 Rb8 32. Qf1 Rxb3 33. Qxh3+ Kd8 34. Qh5 Kc8 35. Qd1 Rxe3 36. fxe3 Qxe3+ 37. Kh1 Qe4+ 38. Kg1 Qe3+ 39. Kh1 Qe4+ 40. Kg1 Rd8 41. Qc2 1/2-1/2
+
+
+[Event "World Chess Championship 2024"]
+[Site "?"]
+[Date "2024.??.??"]
+[Round "6"]
+[White "Ding Liren"]
+[Black "Gukesh Dommaraju"]
+[Result "1/2-1/2"]
+[Opening "Indian Defense: Accelerated London System"]
+[Source "https://en.wikipedia.org/wiki/World_Chess_Championship_2024"]
+[Attribution "Wikipedia contributors"]
+[License "CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/"]
+[Theme "London System"]
+
+{ Follow the bishop before White commits the e-pawn. } 1. d4 Nf6 2. Bf4 d5 3. e3 e6 4. Nf3 c5 5. c3 Bd6 6. Bb5+ Nc6 7. Bxc6+ bxc6 8. Bxd6 Qxd6 9. Qa4 O-O 10. Qa3 Ne4 11. Nfd2 e5 12. Nxe4 dxe4 13. Qxc5 Qg6 14. Nd2 Qxg2 15. O-O-O Qxf2 16. dxe5 Rb8 17. Nc4 Be6 18. Rd2 Qf3 19. Re1 Bxc4 20. Qxc4 Qf5 21. Qxc6 Qxe5 22. Qd5 Qe7 23. Qd6 Qg5 24. Qd5 Qe7 25. Qd6 Qg5 26. Qd5 Qh4 27. Red1 g6 28. Qe5 Rbe8 29. Qg3 Qh5 30. Qf4 Qa5 31. a3 Qb5 32. Rd4 Qe2 33. R1d2 Qf3 34. Kc2 Qxf4 35. exf4 f5 36. h4 e3 37. Re2 Re7 38. Kd3 Rfe8 39. h5 gxh5 40. Rd5 h4 41. Rxf5 Rd7+ 42. Kc2 Kg7 43. Rg2+ Kh8 44. Re2 Kg7 45. Rg2+ Kh8 46. Re2 Kg7 1/2-1/2
+
+
+[Event "World Chess Championship 2024"]
+[Site "?"]
+[Date "2024.??.??"]
+[Round "10"]
+[White "Ding Liren"]
+[Black "Gukesh Dommaraju"]
+[Result "1/2-1/2"]
+[Opening "Queen's Pawn Game: London System, with e6"]
+[Source "https://en.wikipedia.org/wiki/World_Chess_Championship_2024"]
+[Attribution "Wikipedia contributors"]
+[License "CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/"]
+[Theme "London System"]
+
+{ Follow the bishop before White commits the e-pawn. } 1. d4 Nf6 2. Nf3 d5 3. Bf4 e6 4. e3 c5 5. Be2 Bd6 6. dxc5 Bxc5 7. c4 O-O 8. O-O Nc6 9. Nc3 dxc4 10. Bxc4 Nh5 11. Bg5 Be7 12. Ne4 Nf6 13. Nxf6+ Bxf6 14. Qxd8 Rxd8 15. Bxf6 gxf6 16. Rfd1 Bd7 17. Rac1 Be8 18. Rxd8 Rxd8 19. Kf1 Kg7 20. a3 f5 21. Ke1 Kf6 22. Be2 Ne7 23. g3 Rc8 24. Rxc8 Nxc8 25. Nd2 Nd6 26. Nc4 Nxc4 27. Bxc4 Bc6 28. f4 b6 29. Kd2 Ke7 30. Kc3 Kd6 31. b4 f6 32. Kd4 h6 33. Bb3 Bb7 34. Bc4 Bc6 35. Bb3 Bb7 36. Bc4 Bc6 1/2-1/2
+
+
+[Event "World Chess Championship 1889"]
+[Site "?"]
+[Date "1889.??.??"]
+[Round "10"]
+[White "Wilhelm Steinitz"]
+[Black "Mikhail Chigorin"]
+[Result "1-0"]
+[Opening "Queen's Gambit Declined: Chigorin Defense, Main Line"]
+[Source "https://en.wikipedia.org/wiki/World_Chess_Championship_1889"]
+[Attribution "Wikipedia contributors"]
+[License "CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/"]
+[Theme "Queen’s Gambit"]
+
+{ Watch what changes when either player releases the tension on d5. } 1. Nf3 d5 2. d4 Bg4 3. c4 Nc6 4. e3 e5 5. Qb3 Bxf3 6. gxf3 exd4 7. cxd5 Ne5 8. exd4 Nd7 9. Nc3 Qe7+ 10. Be3 Qb4 11. Qc2 Ngf6 12. Bb5 Rd8 13. O-O-O a6 14. Ba4 Be7 15. Rhg1 g6 16. Bh6 b5 17. Bb3 Nb6 18. Rge1 Kd7 19. Bf4 Rc8 20. a3 Qa5 21. Bg5 Ng8 22. Bxe7 Nxe7 23. Ne4 Rb8 24. Nf6+ Kd8 25. Rxe7 Kxe7 26. Qxc7+ Nd7 27. Qxa5 1-0
+
+
+[Event "World Chess Championship 1889"]
+[Site "?"]
+[Date "1889.??.??"]
+[Round "12"]
+[White "Wilhelm Steinitz"]
+[Black "Mikhail Chigorin"]
+[Result "1-0"]
+[Opening "Queen's Gambit Declined: Chigorin Defense, Main Line"]
+[Source "https://en.wikipedia.org/wiki/World_Chess_Championship_1889"]
+[Attribution "Wikipedia contributors"]
+[License "CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/"]
+[Theme "Queen’s Gambit"]
+
+{ Watch what changes when either player releases the tension on d5. } 1. Nf3 d5 2. d4 Bg4 3. c4 Nc6 4. e3 e6 5. Nc3 Bb4 6. Bd2 Nge7 7. Bd3 Bf5 8. Bxf5 Nxf5 9. cxd5 exd5 10. Qb3 Bxc3 11. Bxc3 Rb8 12. O-O O-O 13. Rac1 Re8 14. Bd2 Nce7 15. Rc2 c6 16. Rfc1 Ng6 17. Be1 Nfh4 18. Nxh4 Nxh4 19. f3 Nf5 20. Bf2 Qg5 21. Re1 Re6 22. e4 Rbe8 23. Rce2 Nd6 24. e5 Qd8 25. Kf1 Nc4 26. Qxb7 Qg5 27. Qb4 Rg6 28. Bg3 h5 29. b3 Nb6 30. Qd2 Qf5 31. Qc2 Qg5 32. Qd2 Qf5 33. Kg1 Nc8 34. Qc2 Qd7 35. Bh4 Nb6 36. Qd3 Na8 37. f4 Nc7 38. Bf2 Qg4 39. Be3 f5 40. Rf2 Rge6 41. Qe2 Qg6 42. Rf3 Qf7 43. Rg3 Kh7 44. Bf2 Rh6 45. Rc1 Rc8 46. Rgc3 Ne6 47. Qa6 Rg8 48. Rxc6 Nxf4 49. Rxh6+ gxh6 50. Bg3 Rg6 51. Qf1 Ne6 52. Qd3 Rg4 53. h3 Rxd4 54. Qa6 Rd2 55. Be1 Rd4 56. Rc6 Re4 57. Rxe6 Rxe1+ 58. Kh2 Rc1 59. Rf6 Qg7 60. Qe6 Rf1 61. Rf7 1-0
+
+
+[Event "World Chess Championship 1957"]
+[Site "?"]
+[Date "1957.??.??"]
+[Round "4"]
+[White "Vasily Smyslov"]
+[Black "Mikhail Botvinnik"]
+[Result "0-1"]
+[Opening "Sicilian Defense: Richter-Rauzer Variation, Neo-Modern Variation, Early Deviations"]
+[Source "https://en.wikipedia.org/wiki/World_Chess_Championship_1957"]
+[Attribution "Wikipedia contributors"]
+[License "CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/"]
+[Theme "Sicilian Defence"]
+
+{ Compare pressure on the c-file with White’s activity in the centre. } 1. e4 c5 2. Nf3 Nc6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 d6 6. Bg5 e6 7. Qd2 a6 8. O-O-O h6 9. Be3 Bd7 10. f3 b5 11. Nxc6 Bxc6 12. Qf2 Qc7 13. Bd3 Be7 14. Qg3 g6 15. Kb1 O-O-O 16. Qf2 Kb7 17. Ne2 e5 18. Nc1 d5 19. exd5 Nxd5 20. Rhe1 f5 21. Nb3 Nxe3 22. Qxe3 Bd6 23. c4 bxc4 24. Bxc4 Qb6 25. Qe2 Ka7 26. Rc1 Bb7 27. Red1 e4 28. Bd5 Bf4 29. Bxb7 Bxc1 30. Bd5 Be3 31. fxe4 fxe4 32. Qc4 Rh7 33. Qxe4 Rhd7 34. Rd3 Bg5 35. Qf3 Rxd5 36. Rxd5 Qg1+ 37. Kc2 Rc8+ 38. Kd3 Qb1+ 39. Kd4 Qxb2+ 40. Ke4 Re8+ 41. Kd3 0-1
+
+
+[Event "World Chess Championship 1957"]
+[Site "?"]
+[Date "1957.??.??"]
+[Round "8"]
+[White "Vasily Smyslov"]
+[Black "Mikhail Botvinnik"]
+[Result "1-0"]
+[Opening "Sicilian Defense: Richter-Rauzer Variation, Neo-Modern Variation, Early Deviations"]
+[Source "https://en.wikipedia.org/wiki/World_Chess_Championship_1957"]
+[Attribution "Wikipedia contributors"]
+[License "CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/"]
+[Theme "Sicilian Defence"]
+
+{ Compare pressure on the c-file with White’s activity in the centre. } 1. e4 c5 2. Nf3 Nc6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 d6 6. Bg5 e6 7. Qd2 a6 8. O-O-O h6 9. Be3 Bd7 10. f4 Rc8 11. Kb1 b5 12. Bd3 Ng4 13. Bg1 Nxd4 14. Bxd4 e5 15. Bg1 exf4 16. Nd5 Ne3 17. Bxe3 fxe3 18. Qxe3 Be6 19. Qa7 Bxd5 20. exd5 Be7 21. Rhe1 Qc7 22. Qxa6 O-O 23. c3 Bf6 24. Bxb5 Ra8 25. Qc6 Qb8 26. Qc4 Rc8 27. Bc6 Ra7 28. Qb3 Qc7 29. Re4 g6 30. Rf1 Be5 31. h3 Kg7 32. Rb4 Rf8 33. a3 h5 34. Ka2 Qd8 35. Qc2 f5 36. Qf2 Raf7 37. a4 g5 38. Rb5 g4 39. a5 f4 40. hxg4 hxg4 41. a6 1-0
+
+
+[Event "World Chess Championship 1957"]
+[Site "?"]
+[Date "1957.??.??"]
+[Round "20"]
+[White "Vasily Smyslov"]
+[Black "Mikhail Botvinnik"]
+[Result "1-0"]
+[Opening "French Defense: Winawer Variation, Classical Variation"]
+[Source "https://en.wikipedia.org/wiki/World_Chess_Championship_1957"]
+[Attribution "Wikipedia contributors"]
+[License "CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/"]
+[Theme "French Defence"]
+
+{ How does Black challenge White’s centre? } 1. e4 e6 2. d4 d5 3. Nc3 Bb4 4. e5 c5 5. a3 Bxc3+ 6. bxc3 Qc7 7. Qg4 f6 8. Nf3 Nc6 9. Qg3 Qf7 10. dxc5 Nge7 11. Bd3 fxe5 12. Nxe5 Nxe5 13. Qxe5 O-O 14. O-O Nc6 15. Qg3 e5 16. Be3 Bf5 17. Rab1 Bxd3 18. cxd3 Rae8 19. f4 Qc7 20. fxe5 Rxf1+ 21. Rxf1 Qxe5 22. Qxe5 Nxe5 23. Rd1 Kf7 24. h3 Nc6 25. Bf4 Re7 26. Bd6 Rd7 27. Rf1+ Ke6 28. Re1+ Kf7 29. Kf2 b6 30. Rb1 Ke6 31. Rb5 d4 32. c4 bxc5 33. Bh2 Rf7+ 34. Ke2 Re7 35. Rxc5 Kd7+ 36. Kd2 Re6 37. Rg5 g6 38. Rd5+ Kc8 39. Bg1 Rf6 40. Bxd4 Nxd4 41. Rxd4 Rf2+ 42. Kc3 1-0
+
+
+[Event "World Chess Championship 1960"]
+[Site "?"]
+[Date "1960.??.??"]
+[Round "1"]
+[White "Mikhail Tal"]
+[Black "Mikhail Botvinnik"]
+[Result "1-0"]
+[Opening "French Defense: Winawer Variation, Classical Variation"]
+[Source "https://en.wikipedia.org/wiki/World_Chess_Championship_1960"]
+[Attribution "Wikipedia contributors"]
+[License "CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/"]
+[Theme "French Defence"]
+
+{ How does Black challenge White’s centre? } 1. e4 e6 2. d4 d5 3. Nc3 Bb4 4. e5 c5 5. a3 Bxc3+ 6. bxc3 Qc7 7. Qg4 f5 8. Qg3 Ne7 9. Qxg7 Rg8 10. Qxh7 cxd4 11. Kd1 Bd7 12. Qh5+ Ng6 13. Ne2 d3 14. cxd3 Ba4+ 15. Ke1 Qxe5 16. Bg5 Nc6 17. d4 Qc7 18. h4 e5 19. Rh3 Qf7 20. dxe5 Ncxe5 21. Re3 Kd7 22. Rb1 b6 23. Nf4 Rae8 24. Rb4 Bc6 25. Qd1 Nxf4 26. Rxf4 Ng6 27. Rd4 Rxe3+ 28. fxe3 Kc7 29. c4 dxc4 30. Bxc4 Qg7 31. Bxg8 Qxg8 32. h5 1-0
+
+
+[Event "World Chess Championship 1958"]
+[Site "?"]
+[Date "1958.??.??"]
+[Round "1"]
+[White "Vasily Smyslov"]
+[Black "Mikhail Botvinnik"]
+[Result "0-1"]
+[Opening "Caro-Kann Defense: Two Knights Attack, Mindeno Variation, Exchange Line"]
+[Source "https://en.wikipedia.org/wiki/World_Chess_Championship_1958"]
+[Attribution "Wikipedia contributors"]
+[License "CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/"]
+[Theme "Caro-Kann Defence"]
+
+{ Follow the route of Black’s light-squared bishop. } 1. e4 c6 2. Nc3 d5 3. Nf3 Bg4 4. h3 Bxf3 5. Qxf3 Nf6 6. d3 e6 7. Be2 Nbd7 8. Qg3 g6 9. O-O Bg7 10. Bf4 Qb6 11. Rab1 O-O 12. Bc7 Qd4 13. Bf3 e5 14. Bd6 Rfe8 15. Ba3 dxe4 16. dxe4 b5 17. Rfd1 Qb6 18. b3 Nc5 19. Bc1 Qc7 20. Be3 Ne6 21. a4 a6 22. b4 Rad8 23. Be2 Qe7 24. axb5 axb5 25. Rxd8 Rxd8 26. Bb6 Ra8 27. f3 Ra3 28. Qe1 Bh6 29. Bf1 Nd4 30. Bc5 Qe6 31. Bd3 Nd7 32. Bxd4 exd4 33. Ne2 Be3+ 34. Kh1 Ne5 35. Qf1 Qd6 36. f4 Nxd3 37. cxd3 Rxd3 38. Qf3 Rd2 39. Rf1 Qxb4 40. e5 Qc4 41. Ng3 Rc2 42. f5 Rc1 43. e6 fxe6 44. fxg6 Rxf1+ 45. Nxf1 hxg6 46. Qf6 b4 47. Kh2 g5 48. Nxe3 dxe3 49. Qxg5+ Kf7 50. Qxe3 b3 51. Qe5 c5 52. Qc7+ Kg6 53. Qb8 Kf5 54. Qf8+ Ke4 55. Qf6 Qd5 56. Qf3+ Kd4 57. Qd1+ Ke5 58. Qe2+ Kd6 59. Qa6+ Ke7 60. Qa7+ Kf6 61. Qh7 Qe5+ 62. Kh1 b2 0-1
+
+
+[Event "World Chess Championship 1958"]
+[Site "?"]
+[Date "1958.??.??"]
+[Round "3"]
+[White "Vasily Smyslov"]
+[Black "Mikhail Botvinnik"]
+[Result "0-1"]
+[Opening "Caro-Kann Defense: Classical Variation"]
+[Source "https://en.wikipedia.org/wiki/World_Chess_Championship_1958"]
+[Attribution "Wikipedia contributors"]
+[License "CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/"]
+[Theme "Caro-Kann Defence"]
+
+{ Follow the route of Black’s light-squared bishop. } 1. e4 c6 2. Nc3 d5 3. d4 dxe4 4. Nxe4 Bf5 5. Ng3 Bg6 6. h4 h6 7. Nf3 Nd7 8. Bd3 Bxd3 9. Qxd3 Qc7 10. Bd2 Ngf6 11. O-O-O e6 12. Kb1 O-O-O 13. c4 c5 14. Bc3 cxd4 15. Nxd4 a6 16. Qe2 Bd6 17. Ne4 Nxe4 18. Qxe4 Nf6 19. Qe2 Rd7 20. Rc1 Qc5 21. Nb3 Qf5+ 22. Rc2 Bc7 23. c5 Rd5 24. c6 Bb6 25. Nd2 Qd3 26. Nc4 Bc7 27. Qxd3 Rxd3 28. Ne5 Rxc3 29. cxb7+ Kxb7 30. Rxc3 Bxe5 31. Rb3+ Ka7 32. Rc1 Rb8 33. Rxb8 Kxb8 34. Rc4 Nd5 35. Kc2 h5 36. b4 Kb7 37. Kb3 Bd6 38. a3 Bc7 39. Rc2 Bb6 40. Kc4 Nf4 41. g3 Nh3 42. f3 Ng1 43. f4 Nf3 44. a4 Nd4 45. Rd2 Nf5 46. a5 Be3 47. Rd8 Bf2 48. b5 Kc7 49. Rg8 axb5+ 50. Kxb5 Bxg3 51. a6 Bf2 52. Ka5 g6 53. Ra8 Be1+ 54. Kb5 Nd6+ 55. Ka4 Nc8 56. Kb5 Bf2 57. Ka5 Ba7 58. Kb5 f6 59. Kb4 e5 60. fxe5 fxe5 61. Kc3 Bb8 62. Kd3 Nb6 63. a7 Nxa8 64. axb8=Q+ Kxb8 65. Ke4 Nb6 66. Kxe5 Nd7+ 0-1
+
+
+[Event "Morphy–Anderssen match"]
+[Site "Paris"]
+[Date "1858.12.23"]
+[Round "5"]
+[White "Paul Morphy"]
+[Black "Adolf Anderssen"]
+[Result "1-0"]
+[Opening "Scandinavian Defense: Marshall Variation"]
+[Source "https://archive.org/details/morphysgamesofch00morpiala"]
+[Attribution "J. Löwenthal, Morphy's Games of Chess (1860)"]
+[License "Public domain"]
+[Theme "Scandinavian Defence"]
+
+{ How does Black complete development after challenging e4 immediately? } 1. e4 d5 2. exd5 Nf6 3. d4 Nxd5 4. c4 Nf6 5. Nc3 Bf5 6. Nf3 e6 7. Be3 Bb4 8. Qb3 Bxc3+ 9. bxc3 Be4 10. Nd2 Bc6 11. Bd3 Nbd7 12. Qc2 h6 13. O-O O-O 14. Rae1 b6 15. h3 Qc8 16. Kh2 Kh8 17. Rg1 Rg8 18. g4 g5 19. f4 Qf8 20. Rg3 Rd8 21. Nf3 Bxf3 22. Rxf3 Qd6 23. Kg2 Nh5 24. fxg5 hxg5 25. gxh5 g4 26. hxg4 Rxg4+ 27. Kf1 f5 28. Qf2 Ne5 29. dxe5 Qxd3+ 30. Qe2 Qe4 31. Bf2 Qc6 32. Rd1 Rxd1+ 33. Qxd1 Qxc4+ 34. Qd3 Qxa2 35. Rg3 Qc4 36. Qxc4 Rxc4 37. Rg6 Rc6 38. c4 a5 39. Ke2 Rxc4 40. Rxe6 Rc2+ 41. Kf3 a4 42. Rg6 Rc4 43. Rg1 a3 44. e6 a2 45. Ra1 Re4 46. Rxa2 Rxe6 47. Kf4 Rd6 48. Kxf5 Rd5+ 49. Kg4 b5 50. Ra8+ Kh7 51. Ra7 Rd7 52. Bg3 Rg7+ 53. Kh3 1-0
+
+
+[Event "Morphy–Anderssen match"]
+[Site "Paris"]
+[Date "1858.12.25"]
+[Round "7"]
+[White "Paul Morphy"]
+[Black "Adolf Anderssen"]
+[Result "1-0"]
+[Opening "Scandinavian Defense: Anderssen Counterattack"]
+[Source "https://archive.org/details/morphysgamesofch00morpiala"]
+[Attribution "J. Löwenthal, Morphy's Games of Chess (1860)"]
+[License "Public domain"]
+[Theme "Scandinavian Defence"]
+
+{ How does Black complete development after challenging e4 immediately? } 1. e4 d5 2. exd5 Qxd5 3. Nc3 Qa5 4. d4 e5 5. dxe5 Qxe5+ 6. Be2 Bb4 7. Nf3 Bxc3+ 8. bxc3 Qxc3+ 9. Bd2 Qc5 10. Rb1 Nc6 11. O-O Nf6 12. Bf4 O-O 13. Bxc7 Nd4 14. Qxd4 Qxc7 15. Bd3 Bg4 16. Ng5 Rfd8 17. Qb4 Bc8 18. Rfe1 a5 19. Qe7 Qxe7 20. Rxe7 Nd5 21. Bxh7+ Kh8 22. Rxf7 Nc3 23. Re1 Nxa2 24. Rf4 Ra6 25. Bd3 1-0
+
+
+[Event "World Chess Championship 1889"]
+[Site "?"]
+[Date "1889.??.??"]
+[Round "9"]
+[White "Mikhail Chigorin"]
+[Black "Wilhelm Steinitz"]
+[Result "0-1"]
+[Opening "Italian Game: Evans Gambit, Slow Variation"]
+[Source "https://en.wikipedia.org/wiki/World_Chess_Championship_1889"]
+[Attribution "Wikipedia contributors"]
+[License "CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/"]
+[Theme "Open Games"]
+
+{ Which pieces help Black control the centre after e4 e5? } 1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. b4 Bxb4 5. c3 Ba5 6. O-O Qf6 7. d4 Nge7 8. Bg5 Qd6 9. d5 Nd8 10. Qa4 b6 11. Na3 a6 12. Bb3 Bxc3 13. Rac1 Qb4 14. Nb5 Qxb5 15. Qxb5 axb5 16. Rxc3 c5 17. dxc6 Ndxc6 18. Bxe7 Kxe7 19. Bd5 f6 20. Bxc6 dxc6 21. Rxc6 Bd7 22. Rxb6 Rhb8 23. Rxb8 Rxb8 24. Rb1 Bc6 25. Re1 Ra8 26. Re2 Ra4 27. Rb2 Rxe4 28. h3 Kd6 29. Nd2 Ra4 30. f3 f5 31. Kf2 Ra3 32. Nb1 Rd3 33. Ke2 e4 34. Nd2 Ra3 35. fxe4 fxe4 36. Nb1 Rg3 37. Kf2 Rd3 38. Ke2 h5 39. Nd2 Rg3 40. Kf2 Ra3 41. Nf1 Bd5 42. Rxb5 Rxa2+ 43. Ke3 Rxg2 44. Kd4 Bc6 45. Rxh5 Ra2 46. Ne3 Rd2+ 47. Kc4 Bd7 48. Rg5 Be6+ 49. Kb4 Rd4+ 50. Kb5 Rd3 51. Nc4+ Bxc4+ 52. Kxc4 Rd1 53. Rxg7 e3 54. Rb7 Ke5 55. Kc3 Ke4 56. Kc2 Rf1 0-1
+
+
+[Event "World Chess Championship 1889"]
+[Site "?"]
+[Date "1889.??.??"]
+[Round "11"]
+[White "Mikhail Chigorin"]
+[Black "Wilhelm Steinitz"]
+[Result "1-0"]
+[Opening "Italian Game: Evans Gambit, Slow Variation"]
+[Source "https://en.wikipedia.org/wiki/World_Chess_Championship_1889"]
+[Attribution "Wikipedia contributors"]
+[License "CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/"]
+[Theme "Open Games"]
+
+{ Which pieces help Black control the centre after e4 e5? } 1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. b4 Bxb4 5. c3 Ba5 6. O-O Qf6 7. d4 Nge7 8. Bg5 Qd6 9. d5 Nd8 10. Qa4 b6 11. Na3 a6 12. Bd3 Bxc3 13. Rab1 Bb7 14. Nc4 Qc5 15. Be3 b5 16. Bxc5 bxa4 17. Rfc1 d6 18. Bxd6 cxd6 19. Nxd6+ Kd7 20. Nxb7 Bd4 21. Nxd4 exd4 22. Nxd8 Rhxd8 23. Rb7+ Kd6 24. e5+ Kxd5 25. Rxe7 Rac8 26. Rxc8 Rxc8 27. f3 Rc3 28. Be4+ Kc4 29. Rxf7 Kb4 30. e6 d3 31. Rd7 1-0
+
+
+[Event "World Chess Championship 1958"]
+[Site "?"]
+[Date "1958.??.??"]
+[Round "2"]
+[White "Mikhail Botvinnik"]
+[Black "Vasily Smyslov"]
+[Result "1-0"]
+[Opening "King's Indian Defense: Sämisch Variation, Normal Defense"]
+[Source "https://en.wikipedia.org/wiki/World_Chess_Championship_1958"]
+[Attribution "Wikipedia contributors"]
+[License "CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/"]
+[Theme "King’s Indian Defence"]
+
+{ Which pawn break does Black choose against White’s centre? } 1. d4 Nf6 2. c4 g6 3. Nc3 Bg7 4. e4 d6 5. f3 O-O 6. Be3 a6 7. Bd3 Nc6 8. Nge2 Rb8 9. a3 Nd7 10. Bb1 Na5 11. Ba2 b5 12. cxb5 axb5 13. b4 Nc4 14. Bxc4 bxc4 15. O-O c6 16. Qd2 Nb6 17. Bh6 Bxh6 18. Qxh6 f6 19. a4 Na8 20. Rfb1 f5 21. Qe3 fxe4 22. fxe4 Nc7 23. d5 cxd5 24. exd5 Bb7 25. Rf1 Qd7 26. Qd4 e6 27. dxe6 Nxe6 28. Qg4 Rfe8 29. Nd4 Qg7 30. Rad1 Nc7 31. Qf4 Re5 32. Nc6 Bxc6 33. Qxc4+ d5 34. Qxc6 Rd8 35. Qb6 Qe7 36. Qd4 Qd6 37. Rfe1 Rde8 38. Rxe5 Rxe5 39. b5 Ne6 40. Qa7 d4 41. Ne4 1-0
+
+
+[Event "World Chess Championship 1990"]
+[Site "?"]
+[Date "1990.??.??"]
+[Round "7"]
+[White "Anatoly Karpov"]
+[Black "Garry Kasparov"]
+[Result "1-0"]
+[Opening "King's Indian Defense: Orthodox Variation, Gligoric-Taimanov System"]
+[Source "https://en.wikipedia.org/wiki/World_Chess_Championship_1990"]
+[Attribution "Wikipedia contributors"]
+[License "CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/"]
+[Theme "King’s Indian Defence"]
+
+{ Which pawn break does Black choose against White’s centre? } 1. d4 Nf6 2. c4 g6 3. Nc3 Bg7 4. e4 d6 5. Nf3 O-O 6. Be2 e5 7. Be3 Na6 8. O-O Ng4 9. Bg5 f6 10. Bc1 Kh8 11. h3 Nh6 12. dxe5 fxe5 13. Be3 Nf7 14. Qd2 Nc5 15. Ng5 Nxg5 16. Bxg5 Bf6 17. Be3 Ne6 18. Bg4 h5 19. Bxe6 Bxe6 20. Nd5 Bh4 21. Rac1 Kh7 22. Rc3 Rf7 23. b3 c6 24. Nb4 Rd7 25. Rcc1 Bf6 26. f4 exf4 27. Bxf4 Qa5 28. Nd5 Qc5+ 29. Kh1 Bxd5 30. cxd5 Qd4 31. dxc6 bxc6 32. Rxc6 Re8 33. Rc4 Qxd2 34. Bxd2 Be5 35. Be3 Bg3 36. Rf3 h4 37. Bf2 Bxf2 38. Rxf2 Rde7 39. Rf4 g5 40. Rf6 Rxe4 41. Rxe4 Rxe4 42. Rxd6 Re7 43. Ra6 Kg7 44. Kg1 1-0
+
+
+[Event "World Chess Championship 1957"]
+[Site "?"]
+[Date "1957.??.??"]
+[Round "13"]
+[White "Mikhail Botvinnik"]
+[Black "Vasily Smyslov"]
+[Result "1-0"]
+[Opening "Nimzo-Indian Defense: St. Petersburg Variation, Fischer Variation"]
+[Source "https://en.wikipedia.org/wiki/World_Chess_Championship_1957"]
+[Attribution "Wikipedia contributors"]
+[License "CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/"]
+[Theme "Nimzo-Indian Defence"]
+
+{ What does Black gain or give up by exchanging on c3? } 1. c4 Nf6 2. Nc3 e6 3. d4 Bb4 4. e3 b6 5. Ne2 Ba6 6. a3 Bxc3+ 7. Nxc3 d5 8. b3 O-O 9. a4 c5 10. Ba3 dxc4 11. bxc4 Nc6 12. Nb5 Bb7 13. Be2 Ne4 14. Bf3 Ng5 15. Bxc6 Bxc6 16. f3 a6 17. Nc3 f5 18. O-O Qf6 19. Qd3 Rfd8 20. d5 Nf7 21. e4 exd5 22. cxd5 Bd7 23. Bb2 Ne5 24. Qe2 f4 25. Nd1 b5 26. Nf2 c4 27. axb5 axb5 28. Qd2 Rac8 29. Rfc1 Re8 30. Bc3 Rc7 31. Kh1 Rb7 32. Ra2 h5 33. Rca1 b4 34. Bxb4 Qb6 35. Bc3 Qe3 36. Nd1 Qxd2 37. Rxd2 Nd3 38. Bd4 Reb8 39. Nc3 Rb3 40. h4 R8b7 41. Ra8+ 1-0
+
+
+[Event "World Chess Championship 1972"]
+[Site "?"]
+[Date "1972.??.??"]
+[Round "1"]
+[White "Boris Spassky"]
+[Black "Bobby Fischer"]
+[Result "1-0"]
+[Opening "Nimzo-Indian Defense: Normal Variation, Gligoric System, Bernstein Defense"]
+[Source "https://en.wikipedia.org/wiki/World_Chess_Championship_1972"]
+[Attribution "Wikipedia contributors"]
+[License "CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/"]
+[Theme "Nimzo-Indian Defence"]
+
+{ What does Black gain or give up by exchanging on c3? } 1. d4 Nf6 2. c4 e6 3. Nf3 d5 4. Nc3 Bb4 5. e3 O-O 6. Bd3 c5 7. O-O Nc6 8. a3 Ba5 9. Ne2 dxc4 10. Bxc4 Bb6 11. dxc5 Qxd1 12. Rxd1 Bxc5 13. b4 Be7 14. Bb2 Bd7 15. Rac1 Rfd8 16. Ned4 Nxd4 17. Nxd4 Ba4 18. Bb3 Bxb3 19. Nxb3 Rxd1+ 20. Rxd1 Rc8 21. Kf1 Kf8 22. Ke2 Ne4 23. Rc1 Rxc1 24. Bxc1 f6 25. Na5 Nd6 26. Kd3 Bd8 27. Nc4 Bc7 28. Nxd6 Bxd6 29. b5 Bxh2 30. g3 h5 31. Ke2 h4 32. Kf3 Ke7 33. Kg2 hxg3 34. fxg3 Bxg3 35. Kxg3 Kd6 36. a4 Kd5 37. Ba3 Ke4 38. Bc5 a6 39. b6 f5 40. Kh4 f4 41. exf4 Kxf4 42. Kh5 Kf5 43. Be3 Ke4 44. Bf2 Kf5 45. Bh4 e5 46. Bg5 e4 47. Be3 Kf6 48. Kg4 Ke5 49. Kg5 Kd5 50. Kf5 a5 51. Bf2 g5 52. Kxg5 Kc4 53. Kf5 Kb4 54. Kxe4 Kxa4 55. Kd5 Kb5 56. Kd6 1-0
+
+
+[Event "World Chess Championship 1889"]
+[Site "?"]
+[Date "1889.??.??"]
+[Round "8"]
+[White "Wilhelm Steinitz"]
+[Black "Mikhail Chigorin"]
+[Result "1-0"]
+[Opening "Semi-Slav Defense: Chigorin Defense"]
+[Source "https://en.wikipedia.org/wiki/World_Chess_Championship_1889"]
+[Attribution "Wikipedia contributors"]
+[License "CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/"]
+[Theme "Slav Defence"]
+
+{ When does Black hold d5, and when does Black take on c4? } 1. Nf3 Nf6 2. d4 d5 3. c4 e6 4. Nc3 c6 5. e3 Bd6 6. Bd3 Nbd7 7. O-O O-O 8. e4 dxe4 9. Nxe4 Nxe4 10. Bxe4 h6 11. Bc2 Re8 12. Re1 Qf6 13. Bd2 Nf8 14. Bc3 Bd7 15. c5 Bb8 16. d5 Qd8 17. d6 b6 18. b4 f6 19. Qd3 a5 20. a3 e5 21. Nh4 bxc5 22. bxc5 Ba7 23. Rad1 Bxc5 24. Qc4+ Ne6 25. Qe4 Nf8 26. Qc4+ Ne6 27. Bg6 Qb6 28. Re2 Reb8 29. Rb2 Qa7 30. Bf5 Kf7 31. Re2 Qa6 32. Qg4 Nf4 33. Rxe5 fxe5 34. Bxe5 g5 35. Bg6+ Kf8 36. Qxd7 Qa7 37. Qf5+ Kg8 38. d7 1-0
+
+
+[Event "World Chess Championship 1935"]
+[Site "?"]
+[Date "1935.??.??"]
+[Round "1"]
+[White "Alexander Alekhine"]
+[Black "Max Euwe"]
+[Result "1-0"]
+[Opening "Slav Defense: Czech Variation, Carlsbad Variation"]
+[Source "https://en.wikipedia.org/wiki/World_Chess_Championship_1935"]
+[Attribution "Wikipedia contributors"]
+[License "CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/"]
+[Theme "Slav Defence"]
+
+{ When does Black hold d5, and when does Black take on c4? } 1. d4 d5 2. c4 c6 3. Nf3 Nf6 4. Nc3 dxc4 5. a4 Bf5 6. Ne5 Nbd7 7. Nxc4 Qc7 8. g3 e5 9. dxe5 Nxe5 10. Bf4 Nfd7 11. Bg2 Be6 12. Nxe5 Nxe5 13. O-O Be7 14. Qc2 Rd8 15. Rfd1 O-O 16. Nb5 Rxd1+ 17. Rxd1 Qa5 18. Nd4 Bc8 19. b4 Qc7 20. b5 c5 21. Nf5 f6 22. Ne3 Be6 23. Bd5 Bxd5 24. Rxd5 Qa5 25. Nf5 Qe1+ 26. Kg2 Bd8 27. Bxe5 fxe5 28. Rd7 Bf6 29. Nh6+ Kh8 30. Qxc5 1-0
+
+
+[Event "World Chess Championship 1921"]
+[Site "?"]
+[Date "1921.??.??"]
+[Round "5"]
+[White "José Raúl Capablanca"]
+[Black "Emanuel Lasker"]
+[Result "1-0"]
+[Opening "Queen's Gambit Declined: Orthodox Defense, Main Line"]
+[Source "https://en.wikipedia.org/wiki/World_Chess_Championship_1921"]
+[Attribution "Wikipedia contributors"]
+[License "CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/"]
+[Theme "Queen’s Gambit Declined"]
+
+{ How does Black activate the queenside pieces? } 1. d4 d5 2. Nf3 Nf6 3. c4 e6 4. Bg5 Nbd7 5. e3 Be7 6. Nc3 O-O 7. Rc1 b6 8. cxd5 exd5 9. Qa4 c5 10. Qc6 Rb8 11. Nxd5 Bb7 12. Nxe7+ Qxe7 13. Qa4 Rbc8 14. Qa3 Qe6 15. Bxf6 Qxf6 16. Ba6 Bxf3 17. Bxc8 Rxc8 18. gxf3 Qxf3 19. Rg1 Re8 20. Qd3 g6 21. Kf1 Re4 22. Qd1 Qh3+ 23. Rg2 Nf6 24. Kg1 cxd4 25. Rc4 dxe3 26. Rxe4 Nxe4 27. Qd8+ Kg7 28. Qd4+ Nf6 29. fxe3 Qe6 30. Rf2 g5 31. h4 gxh4 32. Qxh4 Ng4 33. Qg5+ Kf8 34. Rf5 h5 35. Qd8+ Kg7 36. Qg5+ Kf8 37. Qd8+ Kg7 38. Qg5+ Kf8 39. b3 Qd6 40. Qf4 Qd1+ 41. Qf1 Qd2 42. Rxh5 Nxe3 43. Qf3 Qd4 44. Qa8+ Ke7 45. Qb7+ Kf8 46. Qb8+ 1-0
+
+
+[Event "World Chess Championship 1921"]
+[Site "?"]
+[Date "1921.??.??"]
+[Round "11"]
+[White "José Raúl Capablanca"]
+[Black "Emanuel Lasker"]
+[Result "1-0"]
+[Opening "Queen's Gambit Declined: Orthodox Defense, Main Line"]
+[Source "https://en.wikipedia.org/wiki/World_Chess_Championship_1921"]
+[Attribution "Wikipedia contributors"]
+[License "CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/"]
+[Theme "Queen’s Gambit Declined"]
+
+{ How does Black activate the queenside pieces? } 1. d4 d5 2. Nf3 e6 3. c4 Nf6 4. Bg5 Nbd7 5. e3 Be7 6. Nc3 O-O 7. Rc1 Re8 8. Qc2 c6 9. Bd3 dxc4 10. Bxc4 Nd5 11. Bxe7 Rxe7 12. O-O Nf8 13. Rfd1 Bd7 14. e4 Nb6 15. Bf1 Rc8 16. b4 Be8 17. Qb3 Rec7 18. a4 Ng6 19. a5 Nd7 20. e5 b6 21. Ne4 Rb8 22. Qc3 Nf4 23. Nd6 Nd5 24. Qa3 f6 25. Nxe8 Qxe8 26. exf6 gxf6 27. b5 Rbc8 28. bxc6 Rxc6 29. Rxc6 Rxc6 30. axb6 axb6 31. Re1 Qc8 32. Nd2 Nf8 33. Ne4 Qd8 34. h4 Rc7 35. Qb3 Rg7 36. g3 Ra7 37. Bc4 Ra5 38. Nc3 Nxc3 39. Qxc3 Kf7 40. Qe3 Qd6 41. Qe4 Ra4 42. Qb7+ Kg6 43. Qc8 Qb4 44. Rc1 Qe7 45. Bd3+ Kh6 46. Rc7 Ra1+ 47. Kg2 Qd6 48. Qxf8+ 1-0
+
+
+[Event "World Chess Championship 1935"]
+[Site "?"]
+[Date "1935.??.??"]
+[Round "2"]
+[White "Max Euwe"]
+[Black "Alexander Alekhine"]
+[Result "1-0"]
+[Opening "Grünfeld Defense: Russian Variation, Accelerated Variation"]
+[Source "https://en.wikipedia.org/wiki/World_Chess_Championship_1935"]
+[Attribution "Wikipedia contributors"]
+[License "CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/"]
+[Theme "Grünfeld Defence"]
+
+{ How does Black challenge the white pawn centre? } 1. d4 Nf6 2. c4 g6 3. Nc3 d5 4. Qb3 dxc4 5. Qxc4 Be6 6. Qb5+ Nc6 7. Nf3 Rb8 8. Ne5 Bd7 9. Nxd7 Qxd7 10. d5 Nd4 11. Qd3 e5 12. e3 Nf5 13. e4 Nd6 14. f4 Qe7 15. Be3 Ng4 16. Bxa7 Ra8 17. h3 Rxa7 18. hxg4 Bg7 19. Qe3 Ra5 20. f5 Bf6 21. a4 Bh4+ 22. g3 Bg5 23. Qf3 O-O 24. b4 Raa8 25. Ra2 Ne8 26. Rb2 Nf6 27. Be2 c6 28. dxc6 bxc6 29. O-O Rad8 30. Kg2 Rd4 31. b5 cxb5 32. axb5 Rb8 33. fxg6 fxg6 34. b6 Qb7 35. Kh3 Rd6 36. Nd5 Kg7 37. Rc2 Nxd5 38. exd5 Rxb6 39. Rc6 Rxc6 40. dxc6 Qe7 41. Bc4 Kh6 42. Qh1 Rb2 43. Rf7 Qe8 44. c7 Rc2 45. Qb7 1-0
+
+
+[Event "World Chess Championship 1935"]
+[Site "?"]
+[Date "1935.??.??"]
+[Round "4"]
+[White "Max Euwe"]
+[Black "Alexander Alekhine"]
+[Result "0-1"]
+[Opening "Grünfeld Defense: Russian Variation, Accelerated Variation"]
+[Source "https://en.wikipedia.org/wiki/World_Chess_Championship_1935"]
+[Attribution "Wikipedia contributors"]
+[License "CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/"]
+[Theme "Grünfeld Defence"]
+
+{ How does Black challenge the white pawn centre? } 1. d4 Nf6 2. c4 g6 3. Nc3 d5 4. Qb3 dxc4 5. Qxc4 Bg7 6. Bf4 c6 7. Rd1 Qa5 8. Bd2 b5 9. Qb3 b4 10. Na4 Na6 11. e3 Be6 12. Qc2 O-O 13. b3 Rab8 14. Bd3 Rfc8 15. Ne2 c5 16. Bxa6 Qxa6 17. Nxc5 Qb5 18. Nf4 Bg4 19. f3 e5 20. Nfd3 exd4 21. fxg4 dxe3 22. Bxe3 Nxg4 23. Bf4 Bc3+ 24. Rd2 Rxc5 25. Nxc5 Qxc5 26. Bxb8 Qe7+ 27. Kd1 Ne3+ 28. Kc1 Nxc2 29. Rxc2 h5 30. Rd1 Bg7 31. h3 a5 32. Bf4 Qe4 33. Bc7 Qe3+ 34. Kb1 a4 35. bxa4 b3 36. axb3 Qxb3+ 37. Kc1 Bh6+ 38. Rdd2 Qxa4 39. Be5 Kh7 40. Bc3 Qb5 41. Bd4 Qe2 42. g4 Qe1+ 43. Kb2 Bxd2 44. Rc8 Bc1+ 0-1
+

@@ -1,0 +1,41 @@
+.room80{position:fixed;inset:0;z-index:45;background:#edf3f7;color:#1c3345;overflow:auto;overscroll-behavior:contain;padding-bottom:max(24px,env(safe-area-inset-bottom))}
+.bar80{display:flex;align-items:center;gap:8px;padding:8px max(10px,env(safe-area-inset-left));padding-top:max(8px,env(safe-area-inset-top));background:#182630;color:white;position:sticky;top:0;z-index:5}
+.bar80 strong{flex:1;font-size:clamp(15px,4.5vw,19px)}
+.bar80 button{background:#273a49;border:1px solid #506170;color:white;min-width:42px;min-height:42px;padding:6px 10px}
+.bar80 button:first-child{font-size:26px;line-height:1}
+.body80{display:flex;flex-direction:column;gap:12px;width:min(100%,590px);padding:clamp(10px,2vw,22px);margin:auto}
+.body80>strong,.body80>.extra-packs>strong{font-size:1.06rem}
+.body80 .practice-board{position:relative;flex:none;width:min(100%,63dvh);max-width:100%;border-radius:6px;overflow:hidden;box-shadow:0 0 0 1px #19364c26}
+.room80 .practice-board .square{min-width:0;min-height:0;padding:0;border:none;border-radius:0}
+.room80 .practice-board .light{background:var(--sq-light,#e1edf5)}
+.room80 .practice-board .dark{background:var(--sq-dark,#839ebb)}
+.room80 .practice-board .drawing-layer{inset:0;width:100%;height:100%}
+.body80 label,.body80 select{display:grid;gap:6px;min-width:0;font-weight:600}
+.body80 select{width:100%;border-radius:10px;border:1px solid #90a4b6;background:white;color:#23394c;font:inherit;padding:11px}
+.actions80{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch}
+.actions80>*{flex:1 1 115px;min-width:0}
+.actions80 button,.body80 button:not(.square){min-height:44px;padding:8px 10px;overflow-wrap:normal;justify-content:center}
+.options80,.score80:not(:empty){padding:12px;background:#ffffffba;border-radius:12px;border:1px solid #cdd9e4}
+.options80 summary{cursor:pointer;font-weight:650}
+.options80[open] .actions80{margin-top:10px}
+.options80 label{flex-basis:100%}
+.score80{max-height:7rem;overflow:auto;line-height:1.7;font-variant-numeric:tabular-nums}
+.score80:empty{display:none}
+.score80 span{display:inline-block;margin-right:.6em}
+.score80 span:last-child{font-weight:750;border-bottom:2px solid #5583a6}
+.room80[data-focus=true] .body80{width:min(100%,87dvh);padding:5px}
+.room80[data-focus=true] .practice-board{width:min(100%,80dvh)}
+[data-theme=dark] .room80{background:#151d25;color:#e2eaf1}
+[data-theme=dark] .room80 :is(.options80,select,.score80){color:inherit;background:#203344;border-color:#354b5e}
+@media (min-width:760px) and (orientation:landscape){
+ .room80 .body80:has(.practice-board){width:min(100%,calc(100dvh + 410px));display:grid;grid-template-columns:min(58vw,100dvh - 112px) minmax(0,1fr);gap:12px 24px;align-items:start}
+ .room80 .body80 .extra-packs:has(.practice-board){display:contents}
+ .room80 .body80:has(.practice-board)>:not(.practice-board,.extra-packs),.room80 .extra-packs:has(.practice-board)>:not(.practice-board){grid-column:2}
+ .room80 .body80 .practice-board{grid-area:1/1/35/2;width:100%;max-width:none;position:sticky;top:76px;align-self:start;margin:0}
+ .room80[data-focus=true] .body80:has(.practice-board){grid-template-columns:min(64vw,100dvh - 80px) minmax(0,1fr)}
+}
+.play80{display:grid;grid-template-columns:1fr .8fr 1.15fr}
+.room80 .play80 button{padding-inline:4px}
+.room80 .play80 button[aria-pressed=true]{background:#235d83;color:#fff}
+.room80 .practice-board .square .rank,.room80 .practice-board .square .file{font-size:clamp(8px,1.2vmin,12px)}
+.room80 .body80>.controls button{flex:1 0 auto}

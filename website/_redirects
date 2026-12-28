@@ -1,0 +1,8 @@
+https://deepdivechess.netlify.app/* https://deepdivechess.com/:splat 301!
+/help /help.html 200
+/privacy /privacy.html 200
+/source /source.html 200
+
+/history /history.html 200
+/coach /games/up-to-the-castle/?panel=host 302
+/admin /games/up-to-the-castle/?panel=insights 302

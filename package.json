@@ -1,0 +1,39 @@
+{
+  "name": "pocket-pgn",
+  "version": "1.0.0",
+  "description": "Chess analysis, PGN study and training on web and Android",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "tsc && vite build",
+    "preview": "vite preview --host 0.0.0.0",
+    "android:sync": "node scripts/opening-assets.mjs && node scripts/engine-assets.mjs --android && tsc && vite build && cap sync android",
+    "predev": "node scripts/opening-assets.mjs && node scripts/engine-assets.mjs",
+    "prebuild": "node scripts/opening-assets.mjs && node scripts/engine-assets.mjs",
+    "test": "node tests/prototype.mjs",
+    "test:mate-validation": "node tests/decision-evidence.mjs && node tests/mate-counterexamples.mjs && node tests/validation-metrics.mjs && node tests/blind-audit.mjs",
+    "android:test-assets": "node scripts/opening-assets.mjs && node scripts/engine-assets.mjs --android && tsc && vite build --mode test-apk && cap copy android",
+    "site": "npm run build && node scripts/site.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "GPL-3.0-or-later",
+  "type": "module",
+  "dependencies": {
+    "@capacitor/android": "^8.6.2",
+    "@capacitor/core": "^8.6.2",
+    "@noble/hashes": "^2.4.0",
+    "chessops": "^0.15.1",
+    "idb": "^8.0.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "stockfish": "^19.0.1"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^8.6.2",
+    "@playwright/test": "^1.65.1",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "typescript": "^7.0.2",
+    "vite": "^8.3.8"
+  }
+}

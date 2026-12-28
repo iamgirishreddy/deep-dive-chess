@@ -1,0 +1,22 @@
+import {chromium,expect} from '@playwright/test'
+const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH,args:['--no-sandbox']})
+try{
+ const p=await browser.newPage({viewport:{width:393,height:820}}),btn=n=>p.getByRole('button',{name:n,exact:true})
+ await p.goto(process.env.PROTOTYPE_URL)
+ await p.getByLabel('Import PGN',{exact:true}).setInputFiles({name:'Controls.pgn',mimeType:'text/plain',buffer:Buffer.from('[Event "Controls"]\n\n1. e4 e5 2. Nf3 Nc6 *')})
+ await p.locator('.game-row').first().click()
+ await btn('App menu').click();await btn('Test access · Free').click();await btn('Close').click()
+ await btn('Board tools').click();await p.getByRole('button',{name:/Engine Manager/}).click()
+ const d=p.getByRole('dialog')
+ await d.getByText('Engine presets',{exact:true}).click()
+ await d.getByLabel('Preset name').fill('Lesson');await btn('Save current setup').click()
+ await expect(btn('Lesson')).toBeVisible();await btn('Clear saved presets').click();await expect(d.locator('.preset-list button')).toHaveCount(3)
+ await d.getByText('Advanced engine settings',{exact:true}).click()
+ await expect(d.getByLabel('CPU threads')).toHaveCount(0)
+ await expect(d.getByLabel('Hash memory (MB)').locator('option').last()).toHaveAttribute('value','1024')
+ await btn('Close').click();await btn('Review').click();await btn('Analyse full game').click()
+ await expect(p.getByText('Quick review complete')).toBeVisible({timeout:45000})
+ const bounds=await p.evaluate(()=>{let body=document.querySelector('.notation-scroll'),head=document.querySelector('.notation-heading');let before=head.getBoundingClientRect().bottom;body.scrollTop=100;return [before,head.getBoundingClientRect().bottom,body.getBoundingClientRect().top]})
+ if(bounds[0]!==bounds[1]||bounds[1]>bounds[2]+1)throw Error('Notation overlaps tabs')
+ console.log('PASS controls, preset reset, fixed tabs')
+}finally{await browser.close()}

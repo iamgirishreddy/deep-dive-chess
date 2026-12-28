@@ -1,0 +1,2 @@
+import {Chess,fen,san,pgn,makeUci,parseUci,roleToChar,makeSquare} from 'chessops'
+globalThis.ChessKit={Chess,fen,san,pgn,makeUci,parseUci,roleToChar,makeSquare}

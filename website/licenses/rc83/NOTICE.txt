@@ -1,0 +1,52 @@
+Deep Dive Chess is made available under GPL-3.0-or-later.
+The corresponding application source and build instructions accompany this distribution.
+
+chessops 0.15.1 is licensed under GPL-3.0-or-later.
+Source: https://github.com/niklasf/chessops/tree/4a4cbd5ac6159adfb236a2616701253ae4c58b2d
+
+Stockfish 19 Full Single and Lite Single from stockfish 19.0.1 is licensed under GPL-3.0.
+Source and build scripts: https://github.com/nmrugg/stockfish.js/tree/v19.0.1
+Deep Dive Chess copies the JavaScript and WebAssembly files from the npm package
+and renames the Lite files to stockfish.js and stockfish.wasm. It does not modify their contents.
+
+The other bundled components have individual notices in this directory.
+
+The Cburnett chess pieces are by Colin M. L. Burnett, distributed by Lichess.
+Source: https://github.com/lichess-org/lila/tree/master/public/piece/cburnett
+Lichess attribution and license: https://github.com/lichess-org/lila/blob/master/COPYING.md
+
+Opening names and move sequences are from the Lichess chess-openings dataset (CC0 1.0).
+https://github.com/lichess-org/chess-openings/tree/3ba6b20d31b2e6125cb0e6a2e792f400717d9d39
+
+STARTER LIBRARY
+Lichess puzzle database, CC0 1.0, https://database.lichess.org/#puzzles
+Each puzzle includes its Lichess training URL. Starting FENs are advanced by the opponent's setup move. Difficulty bands are app-defined from puzzle ratings.
+Historical game scores from Wikipedia contributors are adapted under CC BY-SA 4.0. The PGN headers identify each source article and licence. Contributors can be found in the linked article history. We removed published annotations, normalized notation and selected individual records. The Morphy scores are historical public-domain records, including J. Löwenthal, Morphy's Games of Chess (1860), https://archive.org/details/morphysgamesofch00morpiala.
+Original study prompts and endgame exercises by Deep Dive Chess are released under CC BY-SA 4.0: https://creativecommons.org/licenses/by-sa/4.0/. The eight instructional starting positions use Stockfish 19 Lite reference continuations (250,000 nodes per position); Lucena and Philidor are traditional positions.
+
+RC69 Starter Library additions, selected 19 December 2026.
+Calculation Practice (skills.pgn) and Games to Checkmate (finishes.pgn).
+Source data released under CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/
+https://database.lichess.org/lichess_db_puzzle.csv.zst (December 2026)
+https://database.lichess.org/standard/lichess_db_standard_rated_2013-01.pgn.zst
+Puzzle lines start after the setup move. Game records omit usernames, clocks and annotations. See each Site header for the original. Difficulty bands and collection names are editorial choices.
+Android rating requests use Google Play In-App Review (com.google.android.play:review:2.0.2), subject to Google Play Core SDK terms, https://developer.android.com/guide/playcore/in-app-review
+
+World Chess Championship 2026, Geneva. Wikipedia contributors, adapted under CC BY-SA 4.0.
+https://en.wikipedia.org/wiki/World_Chess_Championship_2026
+https://en.wikipedia.org/w/index.php?title=World_Chess_Championship_2026&action=history
+https://creativecommons.org/licenses/by-sa/4.0/
+Retrieved 19 December 2026. Adapted move scores to PGN, removed commentary, normalized castling and added dates and round metadata. These records retain CC BY-SA 4.0. Results checked against https://worldchampionship.fide.com/
+
+RC72 Android · Leela Chess Zero v0.32.1, Copyright the Lc0 authors and contributors.
+Engine distributed under GPL v3 or later with upstream exceptions as described in lc0-COPYING.txt.
+Original release https://github.com/LeelaChessZero/lc0/releases/tag/v0.32.1
+Source https://github.com/LeelaChessZero/lc0/tree/v0.32.1
+The arm64 CPU engine was rebuilt from the 0.32.1 source with 16 KB alignment, NDK r28c and OpenBLAS. See openblas.txt and abseil.txt. The 32-bit ARM executable is from the upstream Android package. On 22 December 2026 Deep Dive Studio separated the 32-bit appended weights and length footer for an optional download.
+The model (network 791556) is fetched only on request from https://data.lczero.org/files/networks/f404e156ceb2882470fd8c032b8754af0fa0b71168328912eaef14671a256e34
+The remote host receives a network request including the connecting IP address. No position, game, user account or device identifier is sent by the integration. The board is analysed on this device.
+
+RC72 · 10,000 optional training positions derived from the Lichess open puzzle database,
+https://database.lichess.org/#puzzles (CC0 1.0). Puzzle IDs and moves retained.
+
+Board recognition includes Fenshot print-v1 and v2 weights (MIT, see fenshot74.txt) converted from https://github.com/scoriiu/fenshot/tree/main/packages/fenshot/model, and earlier Fenshot code (fenshot.txt).

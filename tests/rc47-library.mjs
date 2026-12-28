@@ -1,0 +1,70 @@
+import {chromium,expect} from '@playwright/test'
+import {readFile} from 'node:fs/promises'
+import assert from 'node:assert/strict'
+const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH,args:['--no-sandbox']})
+const url=process.env.PROTOTYPE_URL
+const fixtures=Array.from({length:121},(_,i)=>`[Event "Lesson ${i+1}"]
+[White "${i%2?'Blue':'Green'}"]
+[Black "Student"]
+[PocketPGNFolder "Coaching"]
+[PocketPGNSource "Lessons.pgn"]
+[Result "*"]
+
+1. e4 {Note ${i+1}} e5 (1... c5) *`).join('\n\n')
+try {
+ const p=await browser.newPage({viewport:{width:390,height:820}})
+ const button=name=>p.getByRole('button',{name,exact:true})
+ await p.addInitScript(()=>localStorage.setItem('quickStartSeen','1'))
+ await p.goto(url)
+ await p.locator('.folder').click()
+ const chooser=p.waitForEvent('filechooser')
+ await button('Import PGN file').click()
+ await (await chooser).setFiles({name:'lessons.pgn',mimeType:'text/plain',buffer:Buffer.from(fixtures)})
+ await p.getByLabel('PGN name').fill('Lessons');await p.getByLabel('Folder (optional)').fill('Coaching');await button('Import games').click()
+ await expect(p.getByText('Showing 1–40 of 121 games')).toBeVisible()
+ await expect(button('Previous page')).toBeDisabled()
+ await p.getByLabel('Library page').selectOption('3')
+ await expect(p.locator('.game-row')).toHaveCount(1)
+ await expect(p.locator('.game-row')).toContainText('Lesson 121')
+ await expect(button('Next page')).toBeDisabled()
+ await p.getByLabel('Search library').fill('blue')
+ await expect(p.getByText('Showing 1–40 of 60 games')).toBeVisible()
+ await button('Next page').click()
+ await expect(p.locator('.game-row').first()).toContainText('Lesson 82')
+ await p.locator('.game-row').first().click()
+ await expect(p.locator(".board-title")).toContainText("Lesson 82")
+ await p.reload()
+ await expect(p.locator('.board-title')).toContainText('Lesson 82')
+ await p.locator('.folder').click()
+ await button('Find & import games').click()
+ await expect(button('PGN files')).toHaveCount(0)
+ await p.route('https://lichess.org/api/games/user/**',route=>route.fulfill({status:200,contentType:'application/x-chess-pgn',body:''}))
+ await p.getByLabel('Username or profile link').fill('example')
+ await button('Preview games').click()
+ await expect(p.getByText(/No eligible games found/)).toBeVisible()
+ await button('Chess.com').click()
+ await p.getByLabel('Username or profile link').fill('example')
+ await expect(p.getByText('Username detected: example')).toBeVisible()
+ await button('Close').click()
+ await button('Active PGN').click()
+ await expect(p.getByText('All PGNs',{exact:true})).toBeVisible()
+ await expect(button('Import local games for a player profile')).toHaveCount(0)
+ await expect(p.getByLabel('Tournament or local PGNs')).toHaveCount(0)
+ await button('Close').click()
+ await button('App menu').click()
+ await button('Settings').click()
+ await button('Backup & Restore').click()
+ const download=p.waitForEvent('download')
+ await button('Back up library').click()
+ const backup=await readFile(await (await download).path(),'utf8')
+ assert.deepEqual([...backup.matchAll(/\[Event "Lesson (\d+)"\]/g)].map(m=>+m[1]),Array.from({length:121},(_,i)=>i+1))
+ assert(backup.includes('Note 82')&&backup.includes('c5')&&backup.includes('PocketPGNFolder "Coaching"'))
+ const restored=await browser.newPage()
+ await restored.addInitScript(()=>localStorage.setItem('quickStartSeen','1'))
+ await restored.goto(url)
+ for(const name of ['App menu','Settings','Backup & Restore'])await restored.getByRole('button',{name,exact:true}).click()
+ await restored.getByLabel('Restore a backup').setInputFiles({name:'restore.pgn',mimeType:'text/plain',buffer:Buffer.from(backup)})
+ await expect(restored.getByText('Showing 1–40 of 121 games')).toBeVisible()
+ await expect(restored.getByLabel('Active PGN')).toContainText('Coaching / Lessons.pgn')
+ console.log('PASS Android web UI at phone width: import, source order, jump, end buttons, filtered range, session restore, online and local entry points, ordered annotated backup and fresh-library restore.')
+} finally {await browser.close()}

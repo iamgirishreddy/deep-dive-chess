@@ -1,0 +1,7 @@
+<en-US>
+• Find PGN files and individual games across your Library with Search My Database.
+• Open downloaded Lichess puzzle packs in Starter Library, even offline.
+• Select up to 24 positions for a printable worksheet and save a separate answer sheet.
+• Share sharper game GIFs with highlighted moves and a longer pause at the end.
+• Find Backup & Restore in Help and Appearance in Board Tools.
+</en-US>

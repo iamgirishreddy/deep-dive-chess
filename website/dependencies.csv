@@ -1,0 +1,238 @@
+﻿Scope,Component,Version,Licence,Details
+Android release dependency metadata,androidx.appcompat:appcompat,1.7.1,Apache-2.0,Upstream project licence. Some entries are metadata or annotations.
+Android release dependency metadata,androidx.activity:activity,1.11.0,Apache-2.0,Upstream project licence. Some entries are metadata or annotations.
+Android release dependency metadata,androidx.annotation:annotation,1.8.1,Apache-2.0,Upstream project licence. Some entries are metadata or annotations.
+Android release dependency metadata,androidx.annotation:annotation-jvm,1.8.1,Apache-2.0,Upstream project licence. Some entries are metadata or annotations.
+Android release dependency metadata,org.jetbrains.kotlin:kotlin-stdlib,2.0.21,Apache-2.0,Upstream project licence. Some entries are metadata or annotations.
+Android release dependency metadata,org.jetbrains:annotations,23.0.0,Apache-2.0,Upstream project licence. Some entries are metadata or annotations.
+Android release dependency metadata,androidx.core:core-ktx,1.17.0,Apache-2.0,Upstream project licence. Some entries are metadata or annotations.
+Android release dependency metadata,androidx.core:core,1.17.0,Apache-2.0,Upstream project licence. Some entries are metadata or annotations.
+Android release dependency metadata,androidx.annotation:annotation-experimental,1.4.1,Apache-2.0,Upstream project licence. Some entries are metadata or annotations.
+Android release dependency metadata,androidx.collection:collection,1.4.2,Apache-2.0,Upstream project licence. Some entries are metadata or annotations.
+Android release dependency metadata,androidx.collection:collection-jvm,1.4.2,Apache-2.0,Upstream project licence. Some entries are metadata or annotations.
+Android release dependency metadata,androidx.concurrent:concurrent-futures,1.1.0,Apache-2.0,Upstream project licence. Some entries are metadata or annotations.
+Android release dependency metadata,com.google.guava:listenablefuture,1.0,Apache-2.0,Upstream project licence. Some entries are metadata or annotations.
+Android release dependency metadata,androidx.core:core-viewtree,1.0.0,Apache-2.0,Upstream project licence. Some entries are metadata or annotations.
+Android release dependency metadata,androidx.interpolator:interpolator,1.0.0,Apache-2.0,Upstream project licence. Some entries are metadata or annotations.
+Android release dependency metadata,androidx.lifecycle:lifecycle-common,2.6.2,Apache-2.0,Upstream project licence. Some entries are metadata or annotations.
+Android release dependency metadata,org.jetbrains.kotlinx:kotlinx-coroutines-android,1.8.1,Apache-2.0,Upstream project licence. Some entries are metadata or annotations.
+Android release dependency metadata,org.jetbrains.kotlinx:kotlinx-coroutines-core,1.8.1,Apache-2.0,Upstream project licence. Some entries are metadata or annotations.
+Android release dependency metadata,org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm,1.8.1,Apache-2.0,Upstream project licence. Some entries are metadata or annotations.
+Android release dependency metadata,org.jetbrains.kotlinx:kotlinx-coroutines-bom,1.8.1,Apache-2.0,Upstream project licence. Some entries are metadata or annotations.
+Android release dependency metadata,androidx.lifecycle:lifecycle-livedata-core,2.6.2,Apache-2.0,Upstream project licence. Some entries are metadata or annotations.
+Android release dependency metadata,androidx.arch.core:core-common,2.2.0,Apache-2.0,Upstream project licence. Some entries are metadata or annotations.
+Android release dependency metadata,androidx.arch.core:core-runtime,2.2.0,Apache-2.0,Upstream project licence. Some entries are metadata or annotations.
+Android release dependency metadata,androidx.lifecycle:lifecycle-livedata,2.6.2,Apache-2.0,Upstream project licence. Some entries are metadata or annotations.
+Android release dependency metadata,androidx.lifecycle:lifecycle-process,2.6.2,Apache-2.0,Upstream project licence. Some entries are metadata or annotations.
+Android release dependency metadata,androidx.lifecycle:lifecycle-runtime,2.6.2,Apache-2.0,Upstream project licence. Some entries are metadata or annotations.
+Android release dependency metadata,androidx.profileinstaller:profileinstaller,1.4.0,Apache-2.0,Upstream project licence. Some entries are metadata or annotations.
+Android release dependency metadata,androidx.startup:startup-runtime,1.1.1,Apache-2.0,Upstream project licence. Some entries are metadata or annotations.
+Android release dependency metadata,androidx.tracing:tracing,1.2.0,Apache-2.0,Upstream project licence. Some entries are metadata or annotations.
+Android release dependency metadata,androidx.lifecycle:lifecycle-viewmodel,2.6.2,Apache-2.0,Upstream project licence. Some entries are metadata or annotations.
+Android release dependency metadata,androidx.lifecycle:lifecycle-viewmodel-savedstate,2.6.2,Apache-2.0,Upstream project licence. Some entries are metadata or annotations.
+Android release dependency metadata,androidx.savedstate:savedstate,1.2.1,Apache-2.0,Upstream project licence. Some entries are metadata or annotations.
+Android release dependency metadata,androidx.versionedparcelable:versionedparcelable,1.1.1,Apache-2.0,Upstream project licence. Some entries are metadata or annotations.
+Android release dependency metadata,org.jspecify:jspecify,1.0.0,Apache-2.0,Upstream project licence. Some entries are metadata or annotations.
+Android release dependency metadata,androidx.appcompat:appcompat-resources,1.7.1,Apache-2.0,Upstream project licence. Some entries are metadata or annotations.
+Android release dependency metadata,androidx.vectordrawable:vectordrawable,1.1.0,Apache-2.0,Upstream project licence. Some entries are metadata or annotations.
+Android release dependency metadata,androidx.vectordrawable:vectordrawable-animated,1.1.0,Apache-2.0,Upstream project licence. Some entries are metadata or annotations.
+Android release dependency metadata,androidx.cursoradapter:cursoradapter,1.0.0,Apache-2.0,Upstream project licence. Some entries are metadata or annotations.
+Android release dependency metadata,androidx.drawerlayout:drawerlayout,1.0.0,Apache-2.0,Upstream project licence. Some entries are metadata or annotations.
+Android release dependency metadata,androidx.customview:customview,1.0.0,Apache-2.0,Upstream project licence. Some entries are metadata or annotations.
+Android release dependency metadata,androidx.emoji2:emoji2,1.3.0,Apache-2.0,Upstream project licence. Some entries are metadata or annotations.
+Android release dependency metadata,androidx.emoji2:emoji2-views-helper,1.3.0,Apache-2.0,Upstream project licence. Some entries are metadata or annotations.
+Android release dependency metadata,androidx.fragment:fragment,1.8.9,Apache-2.0,Upstream project licence. Some entries are metadata or annotations.
+Android release dependency metadata,androidx.loader:loader,1.0.0,Apache-2.0,Upstream project licence. Some entries are metadata or annotations.
+Android release dependency metadata,androidx.viewpager:viewpager,1.0.0,Apache-2.0,Upstream project licence. Some entries are metadata or annotations.
+Android release dependency metadata,androidx.resourceinspection:resourceinspection-annotation,1.0.1,Apache-2.0,Upstream project licence. Some entries are metadata or annotations.
+Android release dependency metadata,androidx.coordinatorlayout:coordinatorlayout,1.3.0,Apache-2.0,Upstream project licence. Some entries are metadata or annotations.
+Android release dependency metadata,androidx.core:core-splashscreen,1.2.0,Apache-2.0,Upstream project licence. Some entries are metadata or annotations.
+Android release dependency metadata,androidx.webkit:webkit,1.14.0,Apache-2.0,Upstream project licence. Some entries are metadata or annotations.
+Android release dependency metadata,org.apache.cordova:framework,14.0.1,Apache-2.0,Upstream project licence. Some entries are metadata or annotations.
+npm application dependency,@badrap/result,0.3.1,MIT,Locked package. Build and optional platform packages need not ship in Android.
+npm application dependency,@capacitor/android,8.6.2,MIT,Locked package. Build and optional platform packages need not ship in Android.
+npm build/test/platform toolchain,@capacitor/cli,8.6.2,MIT,Locked package. Build and optional platform packages need not ship in Android.
+npm application dependency,@capacitor/core,8.6.2,MIT,Locked package. Build and optional platform packages need not ship in Android.
+npm build/test/platform toolchain,@emnapi/core,2.0.0-beta.2,MIT,Locked package. Build and optional platform packages need not ship in Android.
+npm build/test/platform toolchain,@emnapi/runtime,2.0.0-beta.2,MIT,Locked package. Build and optional platform packages need not ship in Android.
+npm build/test/platform toolchain,@emnapi/wasi-threads,2.2.0,MIT,Locked package. Build and optional platform packages need not ship in Android.
+npm build/test/platform toolchain,@ionic/cli-framework-output,2.2.8,MIT,Locked package. Build and optional platform packages need not ship in Android.
+npm build/test/platform toolchain,@ionic/utils-array,2.1.6,MIT,Locked package. Build and optional platform packages need not ship in Android.
+npm build/test/platform toolchain,@ionic/utils-fs,3.1.7,MIT,Locked package. Build and optional platform packages need not ship in Android.
+npm build/test/platform toolchain,@ionic/utils-fs/node_modules/fs-extra,9.1.0,MIT,Locked package. Build and optional platform packages need not ship in Android.
+npm build/test/platform toolchain,@ionic/utils-object,2.1.6,MIT,Locked package. Build and optional platform packages need not ship in Android.
+npm build/test/platform toolchain,@ionic/utils-process,2.1.12,MIT,Locked package. Build and optional platform packages need not ship in Android.
+npm build/test/platform toolchain,@ionic/utils-stream,3.1.7,MIT,Locked package. Build and optional platform packages need not ship in Android.
+npm build/test/platform toolchain,@ionic/utils-subprocess,3.0.1,MIT,Locked package. Build and optional platform packages need not ship in Android.
+npm build/test/platform toolchain,@ionic/utils-terminal,2.3.5,MIT,Locked package. Build and optional platform packages need not ship in Android.
+npm build/test/platform toolchain,@isaacs/fs-minipass,4.0.1,ISC,Locked package. Build and optional platform packages need not ship in Android.
+npm build/test/platform toolchain,@isaacs/nonrecursive-glob-match,1.1.0,BlueOak-1.0.0,Locked package. Build and optional platform packages need not ship in Android.
+npm build/test/platform toolchain,@napi-rs/wasm-runtime,1.2.6,MIT,Locked package. Build and optional platform packages need not ship in Android.
+npm application dependency,@noble/hashes,2.4.0,MIT,Locked package. Build and optional platform packages need not ship in Android.
+npm build/test/platform toolchain,@oxc-project/types,0.156.0,MIT,Locked package. Build and optional platform packages need not ship in Android.
+npm build/test/platform toolchain,@playwright/test,1.65.1,Apache-2.0,Locked package. Build and optional platform packages need not ship in Android.
+npm build/test/platform toolchain,@rolldown/binding-android-arm-eabi,1.2.19,MIT,Locked package. Build and optional platform packages need not ship in Android.
+npm build/test/platform toolchain,@rolldown/binding-android-arm64,1.2.19,MIT,Locked package. Build and optional platform packages need not ship in Android.
+npm build/test/platform toolchain,@rolldown/binding-darwin-arm64,1.2.19,MIT,Locked package. Build and optional platform packages need not ship in Android.
+npm build/test/platform toolchain,@rolldown/binding-darwin-x64,1.2.19,MIT,Locked package. Build and optional platform packages need not ship in Android.
+npm build/test/platform toolchain,@rolldown/binding-freebsd-x64,1.2.19,MIT,Locked package. Build and optional platform packages need not ship in Android.
+npm build/test/platform toolchain,@rolldown/binding-linux-arm-gnueabihf,1.2.19,MIT,Locked package. Build and optional platform packages need not ship in Android.
+npm build/test/platform toolchain,@rolldown/binding-linux-arm64-gnu,1.2.19,MIT,Locked package. Build and optional platform packages need not ship in Android.
+npm build/test/platform toolchain,@rolldown/binding-linux-arm64-musl,1.2.19,MIT,Locked package. Build and optional platform packages need not ship in Android.
+npm build/test/platform toolchain,@rolldown/binding-linux-ppc64-gnu,1.2.19,MIT,Locked package. Build and optional platform packages need not ship in Android.
+npm build/test/platform toolchain,@rolldown/binding-linux-s390x-gnu,1.2.19,MIT,Locked package. Build and optional platform packages need not ship in Android.
+npm build/test/platform toolchain,@rolldown/binding-linux-x64-gnu,1.2.19,MIT,Locked package. Build and optional platform packages need not ship in Android.
+npm build/test/platform toolchain,@rolldown/binding-linux-x64-musl,1.2.19,MIT,Locked package. Build and optional platform packages need not ship in Android.
+npm build/test/platform toolchain,@rolldown/binding-openharmony-arm64,1.2.19,MIT,Locked package. Build and optional platform packages need not ship in Android.
+npm build/test/platform toolchain,@rolldown/binding-wasm32-wasi,1.2.19,MIT,Locked package. Build and optional platform packages need not ship in Android.
+npm build/test/platform toolchain,@rolldown/binding-win32-arm64-msvc,1.2.19,MIT,Locked package. Build and optional platform packages need not ship in Android.
+npm build/test/platform toolchain,@rolldown/binding-win32-x64-msvc,1.2.19,MIT,Locked package. Build and optional platform packages need not ship in Android.
+npm build/test/platform toolchain,@rolldown/pluginutils,1.1.1,MIT,Locked package. Build and optional platform packages need not ship in Android.
+npm build/test/platform toolchain,@tybys/wasm-util,0.10.5,MIT,Locked package. Build and optional platform packages need not ship in Android.
+npm build/test/platform toolchain,@types/fs-extra,8.1.5,MIT,Locked package. Build and optional platform packages need not ship in Android.
+npm build/test/platform toolchain,@types/node,26.6.6,MIT,Locked package. Build and optional platform packages need not ship in Android.
+npm build/test/platform toolchain,@types/react,19.3.0,MIT,Locked package. Build and optional platform packages need not ship in Android.
+npm build/test/platform toolchain,@types/react-dom,19.3.0,MIT,Locked package. Build and optional platform packages need not ship in Android.
+npm build/test/platform toolchain,@types/slice-ansi,4.0.0,MIT,Locked package. Build and optional platform packages need not ship in Android.
+npm build/test/platform toolchain,@typescript/typescript-aix-ppc64,7.0.2,Apache-2.0,Locked package. Build and optional platform packages need not ship in Android.
+npm build/test/platform toolchain,@typescript/typescript-darwin-arm64,7.0.2,Apache-2.0,Locked package. Build and optional platform packages need not ship in Android.
+npm build/test/platform toolchain,@typescript/typescript-darwin-x64,7.0.2,Apache-2.0,Locked package. Build and optional platform packages need not ship in Android.
+npm build/test/platform toolchain,@typescript/typescript-freebsd-arm64,7.0.2,Apache-2.0,Locked package. Build and optional platform packages need not ship in Android.
+npm build/test/platform toolchain,@typescript/typescript-freebsd-x64,7.0.2,Apache-2.0,Locked package. Build and optional platform packages need not ship in Android.
+npm build/test/platform toolchain,@typescript/typescript-linux-arm,7.0.2,Apache-2.0,Locked package. Build and optional platform packages need not ship in Android.
+npm build/test/platform toolchain,@typescript/typescript-linux-arm64,7.0.2,Apache-2.0,Locked package. Build and optional platform packages need not ship in Android.
+npm build/test/platform toolchain,@typescript/typescript-linux-loong64,7.0.2,Apache-2.0,Locked package. Build and optional platform packages need not ship in Android.
+npm build/test/platform toolchain,@typescript/typescript-linux-mips64el,7.0.2,Apache-2.0,Locked package. Build and optional platform packages need not ship in Android.
+npm build/test/platform toolchain,@typescript/typescript-linux-ppc64,7.0.2,Apache-2.0,Locked package. Build and optional platform packages need not ship in Android.
+npm build/test/platform toolchain,@typescript/typescript-linux-riscv64,7.0.2,Apache-2.0,Locked package. Build and optional platform packages need not ship in Android.
+npm build/test/platform toolchain,@typescript/typescript-linux-s390x,7.0.2,Apache-2.0,Locked package. Build and optional platform packages need not ship in Android.
+npm build/test/platform toolchain,@typescript/typescript-linux-x64,7.0.2,Apache-2.0,Locked package. Build and optional platform packages need not ship in Android.
+npm build/test/platform toolchain,@typescript/typescript-netbsd-arm64,7.0.2,Apache-2.0,Locked package. Build and optional platform packages need not ship in Android.
+npm build/test/platform toolchain,@typescript/typescript-netbsd-x64,7.0.2,Apache-2.0,Locked package. Build and optional platform packages need not ship in Android.
+npm build/test/platform toolchain,@typescript/typescript-openbsd-arm64,7.0.2,Apache-2.0,Locked package. Build and optional platform packages need not ship in Android.
+npm build/test/platform toolchain,@typescript/typescript-openbsd-x64,7.0.2,Apache-2.0,Locked package. Build and optional platform packages need not ship in Android.
+npm build/test/platform toolchain,@typescript/typescript-sunos-x64,7.0.2,Apache-2.0,Locked package. Build and optional platform packages need not ship in Android.
+npm build/test/platform toolchain,@typescript/typescript-win32-arm64,7.0.2,Apache-2.0,Locked package. Build and optional platform packages need not ship in Android.
+npm build/test/platform toolchain,@typescript/typescript-win32-x64,7.0.2,Apache-2.0,Locked package. Build and optional platform packages need not ship in Android.
+npm build/test/platform toolchain,@xmldom/xmldom,0.9.12,MIT,Locked package. Build and optional platform packages need not ship in Android.
+npm build/test/platform toolchain,ansi-regex,5.0.1,MIT,Locked package. Build and optional platform packages need not ship in Android.
+npm build/test/platform toolchain,ansi-styles,4.3.0,MIT,Locked package. Build and optional platform packages need not ship in Android.
+npm build/test/platform toolchain,astral-regex,2.0.0,MIT,Locked package. Build and optional platform packages need not ship in Android.
+npm build/test/platform toolchain,at-least-node,1.0.0,ISC,Locked package. Build and optional platform packages need not ship in Android.
+npm build/test/platform toolchain,balanced-match,4.0.4,MIT,Locked package. Build and optional platform packages need not ship in Android.
+npm build/test/platform toolchain,base64-js,1.5.1,MIT,Locked package. Build and optional platform packages need not ship in Android.
+npm build/test/platform toolchain,big-integer,1.6.52,Unlicense,Locked package. Build and optional platform packages need not ship in Android.
+npm build/test/platform toolchain,bplist-creator,0.1.0,MIT,Locked package. Build and optional platform packages need not ship in Android.
+npm build/test/platform toolchain,bplist-parser,0.3.2,MIT,Locked package. Build and optional platform packages need not ship in Android.
+npm build/test/platform toolchain,brace-expansion,5.0.13,MIT,Locked package. Build and optional platform packages need not ship in Android.
+npm build/test/platform toolchain,buffer-crc32,0.2.13,MIT,Locked package. Build and optional platform packages need not ship in Android.
+npm application dependency,chessops,0.15.1,GPL-3.0-or-later,Locked package. Build and optional platform packages need not ship in Android.
+npm build/test/platform toolchain,chownr,3.0.0,BlueOak-1.0.0,Locked package. Build and optional platform packages need not ship in Android.
+npm build/test/platform toolchain,color-convert,2.0.1,MIT,Locked package. Build and optional platform packages need not ship in Android.
+npm build/test/platform toolchain,color-name,1.1.4,MIT,Locked package. Build and optional platform packages need not ship in Android.
+npm build/test/platform toolchain,commander,12.1.0,MIT,Locked package. Build and optional platform packages need not ship in Android.
+npm build/test/platform toolchain,cross-spawn,7.0.6,MIT,Locked package. Build and optional platform packages need not ship in Android.
+npm build/test/platform toolchain,csstype,3.2.4,MIT,Locked package. Build and optional platform packages need not ship in Android.
+npm build/test/platform toolchain,debug,4.4.3,MIT,Locked package. Build and optional platform packages need not ship in Android.
+npm build/test/platform toolchain,define-lazy-prop,2.0.0,MIT,Locked package. Build and optional platform packages need not ship in Android.
+npm build/test/platform toolchain,detect-libc,2.1.2,Apache-2.0,Locked package. Build and optional platform packages need not ship in Android.
+npm build/test/platform toolchain,elementtree,0.1.7,Apache-2.0,Locked package. Build and optional platform packages need not ship in Android.
+npm build/test/platform toolchain,emoji-regex,8.0.0,MIT,Locked package. Build and optional platform packages need not ship in Android.
+npm build/test/platform toolchain,env-paths,2.2.1,MIT,Locked package. Build and optional platform packages need not ship in Android.
+npm build/test/platform toolchain,fd-slicer,1.1.0,MIT,Locked package. Build and optional platform packages need not ship in Android.
+npm build/test/platform toolchain,fdir,6.5.0,MIT,Locked package. Build and optional platform packages need not ship in Android.
+npm build/test/platform toolchain,fs-extra,11.4.1,MIT,Locked package. Build and optional platform packages need not ship in Android.
+npm build/test/platform toolchain,fsevents,2.3.3,MIT,Locked package. Build and optional platform packages need not ship in Android.
+npm build/test/platform toolchain,glob,14.0.6,BlueOak-1.0.0,Locked package. Build and optional platform packages need not ship in Android.
+npm build/test/platform toolchain,graceful-fs,4.2.12,BlueOak-1.0.0,Locked package. Build and optional platform packages need not ship in Android.
+npm application dependency,idb,8.0.4,ISC,Locked package. Build and optional platform packages need not ship in Android.
+npm build/test/platform toolchain,inherits,2.0.4,ISC,Locked package. Build and optional platform packages need not ship in Android.
+npm build/test/platform toolchain,ini,4.1.3,ISC,Locked package. Build and optional platform packages need not ship in Android.
+npm build/test/platform toolchain,is-docker,2.2.1,MIT,Locked package. Build and optional platform packages need not ship in Android.
+npm build/test/platform toolchain,is-fullwidth-code-point,3.0.0,MIT,Locked package. Build and optional platform packages need not ship in Android.
+npm build/test/platform toolchain,is-wsl,2.2.0,MIT,Locked package. Build and optional platform packages need not ship in Android.
+npm build/test/platform toolchain,isexe,2.0.0,ISC,Locked package. Build and optional platform packages need not ship in Android.
+npm build/test/platform toolchain,jsonfile,6.2.1,MIT,Locked package. Build and optional platform packages need not ship in Android.
+npm build/test/platform toolchain,kleur,4.1.5,MIT,Locked package. Build and optional platform packages need not ship in Android.
+npm build/test/platform toolchain,lightningcss,1.33.0,MPL-2.0,Locked package. Build and optional platform packages need not ship in Android.
+npm build/test/platform toolchain,lightningcss-android-arm64,1.33.0,MPL-2.0,Locked package. Build and optional platform packages need not ship in Android.
+npm build/test/platform toolchain,lightningcss-darwin-arm64,1.33.0,MPL-2.0,Locked package. Build and optional platform packages need not ship in Android.
+npm build/test/platform toolchain,lightningcss-darwin-x64,1.33.0,MPL-2.0,Locked package. Build and optional platform packages need not ship in Android.
+npm build/test/platform toolchain,lightningcss-freebsd-x64,1.33.0,MPL-2.0,Locked package. Build and optional platform packages need not ship in Android.
+npm build/test/platform toolchain,lightningcss-linux-arm-gnueabihf,1.33.0,MPL-2.0,Locked package. Build and optional platform packages need not ship in Android.
+npm build/test/platform toolchain,lightningcss-linux-arm64-gnu,1.33.0,MPL-2.0,Locked package. Build and optional platform packages need not ship in Android.
+npm build/test/platform toolchain,lightningcss-linux-arm64-musl,1.33.0,MPL-2.0,Locked package. Build and optional platform packages need not ship in Android.
+npm build/test/platform toolchain,lightningcss-linux-x64-gnu,1.33.0,MPL-2.0,Locked package. Build and optional platform packages need not ship in Android.
+npm build/test/platform toolchain,lightningcss-linux-x64-musl,1.33.0,MPL-2.0,Locked package. Build and optional platform packages need not ship in Android.
+npm build/test/platform toolchain,lightningcss-win32-arm64-msvc,1.33.0,MPL-2.0,Locked package. Build and optional platform packages need not ship in Android.
+npm build/test/platform toolchain,lightningcss-win32-x64-msvc,1.33.0,MPL-2.0,Locked package. Build and optional platform packages need not ship in Android.
+npm build/test/platform toolchain,lru-cache,11.5.3,BlueOak-1.0.0,Locked package. Build and optional platform packages need not ship in Android.
+npm build/test/platform toolchain,minimatch,11.0.9,BlueOak-1.0.0,Locked package. Build and optional platform packages need not ship in Android.
+npm build/test/platform toolchain,minipass,7.1.3,BlueOak-1.0.0,Locked package. Build and optional platform packages need not ship in Android.
+npm build/test/platform toolchain,minizlib,3.1.0,MIT,Locked package. Build and optional platform packages need not ship in Android.
+npm build/test/platform toolchain,ms,2.1.3,MIT,Locked package. Build and optional platform packages need not ship in Android.
+npm build/test/platform toolchain,nanoid,3.3.20,MIT,Locked package. Build and optional platform packages need not ship in Android.
+npm build/test/platform toolchain,native-run,2.1.0,MIT,Locked package. Build and optional platform packages need not ship in Android.
+npm build/test/platform toolchain,open,8.4.2,MIT,Locked package. Build and optional platform packages need not ship in Android.
+npm build/test/platform toolchain,package-json-from-dist,1.0.1,BlueOak-1.0.0,Locked package. Build and optional platform packages need not ship in Android.
+npm build/test/platform toolchain,path-key,3.1.1,MIT,Locked package. Build and optional platform packages need not ship in Android.
+npm build/test/platform toolchain,path-scurry,3.0.0,BlueOak-1.0.0,Locked package. Build and optional platform packages need not ship in Android.
+npm build/test/platform toolchain,pend,1.2.0,MIT,Locked package. Build and optional platform packages need not ship in Android.
+npm build/test/platform toolchain,picocolors,1.1.1,ISC,Locked package. Build and optional platform packages need not ship in Android.
+npm build/test/platform toolchain,picomatch,4.0.7,MIT,Locked package. Build and optional platform packages need not ship in Android.
+npm build/test/platform toolchain,playwright,1.65.1,Apache-2.0,Locked package. Build and optional platform packages need not ship in Android.
+npm build/test/platform toolchain,playwright-core,1.65.1,Apache-2.0,Locked package. Build and optional platform packages need not ship in Android.
+npm build/test/platform toolchain,plist,3.1.1,MIT,Locked package. Build and optional platform packages need not ship in Android.
+npm build/test/platform toolchain,postcss,8.5.33,MIT,Locked package. Build and optional platform packages need not ship in Android.
+npm build/test/platform toolchain,prompts,2.4.2,MIT,Locked package. Build and optional platform packages need not ship in Android.
+npm build/test/platform toolchain,prompts/node_modules/kleur,3.0.3,MIT,Locked package. Build and optional platform packages need not ship in Android.
+npm application dependency,react,19.3.1,MIT,Locked package. Build and optional platform packages need not ship in Android.
+npm application dependency,react-dom,19.3.1,MIT,Locked package. Build and optional platform packages need not ship in Android.
+npm build/test/platform toolchain,readable-stream,3.6.2,MIT,Locked package. Build and optional platform packages need not ship in Android.
+npm build/test/platform toolchain,rimraf,6.1.4,BlueOak-1.0.0,Locked package. Build and optional platform packages need not ship in Android.
+npm build/test/platform toolchain,rolldown,1.2.19,MIT,Locked package. Build and optional platform packages need not ship in Android.
+npm build/test/platform toolchain,safe-buffer,5.2.1,MIT,Locked package. Build and optional platform packages need not ship in Android.
+npm build/test/platform toolchain,sax,1.1.4,ISC,Locked package. Build and optional platform packages need not ship in Android.
+npm application dependency,scheduler,0.28.0,MIT,Locked package. Build and optional platform packages need not ship in Android.
+npm build/test/platform toolchain,semver,7.8.6,ISC,Locked package. Build and optional platform packages need not ship in Android.
+npm build/test/platform toolchain,shebang-command,2.0.0,MIT,Locked package. Build and optional platform packages need not ship in Android.
+npm build/test/platform toolchain,shebang-regex,3.0.0,MIT,Locked package. Build and optional platform packages need not ship in Android.
+npm build/test/platform toolchain,signal-exit,3.0.7,ISC,Locked package. Build and optional platform packages need not ship in Android.
+npm build/test/platform toolchain,simple-plist,1.3.1,MIT,Locked package. Build and optional platform packages need not ship in Android.
+npm build/test/platform toolchain,simple-plist/node_modules/bplist-parser,0.3.1,MIT,Locked package. Build and optional platform packages need not ship in Android.
+npm build/test/platform toolchain,sisteransi,1.0.5,MIT,Locked package. Build and optional platform packages need not ship in Android.
+npm build/test/platform toolchain,slice-ansi,4.0.0,MIT,Locked package. Build and optional platform packages need not ship in Android.
+npm build/test/platform toolchain,source-map-js,1.2.4,BSD-3-Clause,Locked package. Build and optional platform packages need not ship in Android.
+npm build/test/platform toolchain,split2,4.2.0,ISC,Locked package. Build and optional platform packages need not ship in Android.
+npm application dependency,stockfish,19.0.1,GPL-3.0,Locked package. Build and optional platform packages need not ship in Android.
+npm build/test/platform toolchain,stream-buffers,2.2.0,Unlicense,Locked package. Build and optional platform packages need not ship in Android.
+npm build/test/platform toolchain,string_decoder,1.3.0,MIT,Locked package. Build and optional platform packages need not ship in Android.
+npm build/test/platform toolchain,string-width,4.2.3,MIT,Locked package. Build and optional platform packages need not ship in Android.
+npm build/test/platform toolchain,strip-ansi,6.0.1,MIT,Locked package. Build and optional platform packages need not ship in Android.
+npm build/test/platform toolchain,tar,7.5.23,BlueOak-1.0.0,Locked package. Build and optional platform packages need not ship in Android.
+npm build/test/platform toolchain,through2,4.0.2,MIT,Locked package. Build and optional platform packages need not ship in Android.
+npm build/test/platform toolchain,tinyglobby,0.2.17,MIT,Locked package. Build and optional platform packages need not ship in Android.
+npm build/test/platform toolchain,tree-kill,1.2.2,MIT,Locked package. Build and optional platform packages need not ship in Android.
+npm application dependency,tslib,2.9.1,0BSD,Locked package. Build and optional platform packages need not ship in Android.
+npm build/test/platform toolchain,typescript,7.0.2,Apache-2.0,Locked package. Build and optional platform packages need not ship in Android.
+npm build/test/platform toolchain,undici-types,8.9.0,MIT,Locked package. Build and optional platform packages need not ship in Android.
+npm build/test/platform toolchain,universalify,2.0.1,MIT,Locked package. Build and optional platform packages need not ship in Android.
+npm build/test/platform toolchain,untildify,4.0.0,MIT,Locked package. Build and optional platform packages need not ship in Android.
+npm build/test/platform toolchain,util-deprecate,1.0.2,MIT,Locked package. Build and optional platform packages need not ship in Android.
+npm build/test/platform toolchain,vite,8.3.8,MIT,Locked package. Build and optional platform packages need not ship in Android.
+npm build/test/platform toolchain,which,2.0.2,ISC,Locked package. Build and optional platform packages need not ship in Android.
+npm build/test/platform toolchain,wrap-ansi,7.0.0,MIT,Locked package. Build and optional platform packages need not ship in Android.
+npm build/test/platform toolchain,xcode,4.0.0,Apache-2.0,Locked package. Build and optional platform packages need not ship in Android.
+npm build/test/platform toolchain,xml2js,0.6.2,MIT,Locked package. Build and optional platform packages need not ship in Android.
+npm build/test/platform toolchain,xml2js/node_modules/xmlbuilder,11.0.1,MIT,Locked package. Build and optional platform packages need not ship in Android.
+npm build/test/platform toolchain,xmlbuilder,15.1.1,MIT,Locked package. Build and optional platform packages need not ship in Android.
+npm build/test/platform toolchain,yallist,5.0.0,BlueOak-1.0.0,Locked package. Build and optional platform packages need not ship in Android.
+npm build/test/platform toolchain,yauzl,2.10.0,MIT,Locked package. Build and optional platform packages need not ship in Android.
+Artwork,Cburnett pieces,12 SVGs,GPL-2.0-or-later,Colin M. L. Burnett via lila
+Application,Deep Dive Chess,1.0-rc10,GPL-3.0-or-later,Project declaration
+Build,Android Gradle Plugin,8.13.0,Apache-2.0,Build only
+Build,Gradle wrapper / Gradle,8.14.3,Apache-2.0,Build only
+Build,Google Services Gradle plugin,4.4.4,Apache-2.0,Build classpath. No google-services.json in RC10.
+Test,JUnit,4.13.2,EPL-1.0,Test only
+Test,AndroidX JUnit,1.3.0,Apache-2.0,Test only
+Test,AndroidX Espresso Core,3.7.0,Apache-2.0,Test only

@@ -1,0 +1,48 @@
+import {chromium,expect} from '@playwright/test'
+import assert from 'node:assert/strict'
+import fs from 'node:fs/promises'
+import {verifyNested} from './nested.mjs'
+const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH,args:['--no-sandbox']})
+const base=process.env.PROTOTYPE_URL
+try{
+ const page=await browser.newPage({viewport:{width:360,height:780}})
+ await page.addInitScript(()=>localStorage.setItem('searchSettings',JSON.stringify({lite:true,mode:'infinite'})))
+ const button=(name)=>page.getByRole('button',{name,exact:true})
+ const long=Array.from({length:30},(_,i)=>i%2?'Ng1 Ng8':'Nf3 Nf6').join(' ')
+ const upload=(name,content)=>page.getByLabel('Import PGN',{exact:true}).setInputFiles({name,mimeType:'text/plain',buffer:Buffer.from(content)})
+ await page.goto(base)
+ await upload('Notes.pgn','[White "Coach"]\n\n{A standalone chapter} *')
+ await expect(page.locator('.status')).toContainText('Added')
+ await upload('Long.pgn','[White "Long"]\n\n{Intro notes} '+long.replaceAll('Nf3','Nf3 {Find the next square and calculate the continuation.}')+' *')
+ await page.locator('.game-row').first().click()
+ await expect(page.locator('.chapter-note')).toHaveText('Intro notes')
+ await button('Stockfish off').click();await page.locator('.engine-line').first().waitFor()
+ const geometry=()=>page.evaluate(()=>[window.scrollY,document.querySelector('.board').getBoundingClientRect().top,document.querySelector('.study').getBoundingClientRect().height])
+ const start=await geometry()
+ const visible=()=>page.evaluate(()=>{const pane=document.querySelector('.study').getBoundingClientRect(),move=document.querySelector('[aria-current=step]')?.getBoundingClientRect();return !!move && move.top>=pane.top-1 && move.bottom<=pane.bottom+1})
+ await button('Next move').click({delay:650});await expect.poll(visible).toBe(true)
+ assert.deepEqual(await geometry(),start)
+ await button('Previous move').click({delay:650});await expect(page.locator('.study [aria-current]')).toHaveCount(0)
+ await button('Play main line').click()
+ await expect.poll(visible,{timeout:4000}).toBe(true)
+ await button('Next move').click();await expect.poll(visible).toBe(true)
+ await page.getByTitle('Library',{exact:true}).click();await button('Active PGN').click()
+ await button('Clear recent history').click();await expect(page.getByText('Recently added',{exact:true})).toHaveCount(0)
+ await button('Clear current selection').click()
+ await expect(page.getByText('No collection selected')).toBeVisible()
+ const manage=async(name)=>{await button(name).click({delay:650});await expect(button('Share collection')).toBeVisible()}
+ await manage('Long.pgn');await button('Rename collection').click()
+ await page.getByLabel('Collection filename').fill('Notes');await button('Save name').click()
+ await expect(page.getByText(/already has a PGN/)).toBeVisible()
+ await page.getByLabel('Collection filename').fill('Class');await button('Save name').click()
+ await manage('Class.pgn')
+ const downloading=page.waitForEvent('download');await button('Share collection').click()
+ assert((await fs.readFile(await (await downloading).path(),'utf8')).includes('Intro notes'))
+ page.once('dialog',d=>d.dismiss());await button('Delete collection…').click();await expect(button('Delete collection…')).toBeVisible()
+ page.once('dialog',d=>{assert(d.message().includes('Class.pgn'));return d.accept()});await button('Delete collection…').click()
+ await expect(button('Class.pgn')).toHaveCount(0);await button('Notes.pgn').click()
+ await page.locator('.game-row').first().click();await expect(page.locator('.chapter-note')).toHaveText('A standalone chapter')
+ await page.close()
+ await verifyNested(browser,base)
+ console.log('PASS collection history, clear selection, long press, rename, duplicate protection, share, cancel and delete, retained other book, engine geometry, navigation, autoplay and nested edits')
+}finally{await browser.close()}

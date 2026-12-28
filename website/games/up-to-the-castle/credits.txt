@@ -1,0 +1,16 @@
+The Cburnett chess pieces are by Colin M. L. Burnett, distributed by Lichess.
+Source: https://github.com/lichess-org/lila/tree/master/public/piece/cburnett
+Lichess attribution and license: https://github.com/lichess-org/lila/blob/master/COPYING.md
+Stockfish.js 19 Lite single thread (npm stockfish 19.0.1), Chess.com LLC and Stockfish contributors, GPLv3. License /games/up-to-the-castle/GPL.txt
+Source and build instructions https://github.com/nmrugg/stockfish.js
+chessops 0.15.1 by Niklas Fiekas, GPLv3+, license /games/up-to-the-castle/Chess-LICENSE.txt
+https://github.com/niklasf/chessops
+@badrap/result license /games/up-to-the-castle/result-LICENSE.txt
+Source of chess library bundle and engine build
+/games/up-to-the-castle/kit.js and /games/up-to-the-castle/chess-entry.txt
+https://registry.npmjs.org/chessops/-/chessops-0.15.1.tgz
+https://github.com/nmrugg/stockfish.js/tree/master
+
+Puzzle source https://database.lichess.org/#puzzles
+Lichess puzzle database, CC0 1.0. 10,000 selected entries, with the opening
+opponent move applied to the FEN, remaining UCI moves, rating and themes.

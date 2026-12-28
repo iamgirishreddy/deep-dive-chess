@@ -1,0 +1,8 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Knight’s Tour · Deep Dive Chess</title><link rel="stylesheet" href="/games/room.css"></head>
+<body><main class="play"><header><a class="brand" href="/games/">← Game room</a><span class="kicker">DEEP DIVE CHESS</span></header>
+<h1>Knight’s Tour</h1><p>Visit every square once. Move two squares, then one sideways.</p>
+<div class="actions" id="sizes"><button>5 × 5</button><button>6 × 6</button><button>8 × 8</button></div>
+<div class="meter"><span id="score"></span><time id="clock"></time><span id="best"></span></div>
+<div id="grid" class="board steady"></div><output id="status" aria-live="polite"></output>
+<div class="actions"><button id="undo">Undo</button><button id="hint">Hint</button><button id="reset">Restart</button></div>
+<div class="switches"><label><input id="lines" type="checkbox" checked> Draw path</label><label><input id="moves" type="checkbox" checked> Show moves</label></div></main><script src="/games/knight-tour/tour.js"></script></body></html>

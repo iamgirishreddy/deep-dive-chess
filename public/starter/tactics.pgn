@@ -1,0 +1,3399 @@
+[Event "Tactical exercise 1"]
+[Site "https://lichess.org/training/00eiu"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "r5k1/1b1pn1p1/1p5p/pq1PN2B/4P3/P6Q/6PP/5R1K b - - 0 26"]
+[SetUp "1"]
+[Theme "Mate in one"]
+[Level "Beginner"]
+[PuzzleRating "419"]
+[License "CC0 1.0"]
+
+26... Qxf1# *
+
+
+[Event "Tactical exercise 2"]
+[Site "https://lichess.org/training/02O7b"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "6Q1/1P6/1P3k1K/1B6/8/8/8/4r3 b - - 0 69"]
+[SetUp "1"]
+[Theme "Mate in one"]
+[Level "Beginner"]
+[PuzzleRating "481"]
+[License "CC0 1.0"]
+
+69... Rh1# *
+
+
+[Event "Tactical exercise 3"]
+[Site "https://lichess.org/training/00teH"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "r1b4k/1pp1b1pp/p1np2q1/3Qp3/1PB1P3/P3Br1P/2P2PP1/R2R3K w - - 0 18"]
+[SetUp "1"]
+[Theme "Mate in one"]
+[Level "Beginner"]
+[PuzzleRating "529"]
+[License "CC0 1.0"]
+
+18. Qg8# *
+
+
+[Event "Tactical exercise 4"]
+[Site "https://lichess.org/training/028pN"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "2r5/6pk/5p1p/5P2/3P1P1N/bP4P1/P2R3P/1K6 b - - 0 41"]
+[SetUp "1"]
+[Theme "Mate in one"]
+[Level "Beginner"]
+[PuzzleRating "582"]
+[License "CC0 1.0"]
+
+41... Rc1# *
+
+
+[Event "Tactical exercise 5"]
+[Site "https://lichess.org/training/01vyt"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "2kr2r1/ppp2pqp/2n1N3/8/2pp4/5N2/PPP1QPPP/R4RK1 b - - 0 14"]
+[SetUp "1"]
+[Theme "Mate in one"]
+[Level "Beginner"]
+[PuzzleRating "637"]
+[License "CC0 1.0"]
+
+14... Qxg2# *
+
+
+[Event "Tactical exercise 6"]
+[Site "https://lichess.org/training/01c65"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "2kr3r/p1p2pp1/3b1n1p/4p3/2Bn2b1/2NPB3/PPPN1P1P/R3KR2 b Q - 3 15"]
+[SetUp "1"]
+[Theme "Mate in one"]
+[Level "Beginner"]
+[PuzzleRating "685"]
+[License "CC0 1.0"]
+
+15... Nxc2# *
+
+
+[Event "Tactical exercise 7"]
+[Site "https://lichess.org/training/01LBw"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "r6r/ppp1kBp1/2np4/4p3/4P1Q1/P2P3q/1PPN1P2/R4RK1 b - - 0 17"]
+[SetUp "1"]
+[Theme "Mate in one"]
+[Level "Beginner"]
+[PuzzleRating "725"]
+[License "CC0 1.0"]
+
+17... Qxg4# *
+
+
+[Event "Tactical exercise 8"]
+[Site "https://lichess.org/training/008cl"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "r3k2r/ppp2p1p/2n1pp2/7q/2PN2P1/2BP2b1/PP2B1P1/R2Q1RK1 b kq - 0 16"]
+[SetUp "1"]
+[Theme "Mate in one"]
+[Level "Beginner"]
+[PuzzleRating "773"]
+[License "CC0 1.0"]
+
+16... Qh2# *
+
+
+[Event "Tactical exercise 9"]
+[Site "https://lichess.org/training/01zHy"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "8/3r2p1/R7/3pkP1p/6P1/4K3/7P/8 w - - 0 43"]
+[SetUp "1"]
+[Theme "Mate in one"]
+[Level "Beginner"]
+[PuzzleRating "830"]
+[License "CC0 1.0"]
+
+43. Re6# *
+
+
+[Event "Tactical exercise 10"]
+[Site "https://lichess.org/training/00Ozz"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "3kr3/3n1B1p/2pP4/p1n5/Ppp5/8/1P3PPP/4R1K1 w - - 0 33"]
+[SetUp "1"]
+[Theme "Mate in one"]
+[Level "Beginner"]
+[PuzzleRating "865"]
+[License "CC0 1.0"]
+
+33. Rxe8# *
+
+
+[Event "Tactical exercise 11"]
+[Site "https://lichess.org/training/01rWZ"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "r6k/ppp2B2/3p1b1p/4p2r/2P1Pp2/P2P1n2/1P3P1R/R4Q1K b - - 0 27"]
+[SetUp "1"]
+[Theme "Mate in one"]
+[Level "Beginner"]
+[PuzzleRating "902"]
+[License "CC0 1.0"]
+
+27... Rxh2# *
+
+
+[Event "Tactical exercise 12"]
+[Site "https://lichess.org/training/00pHb"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "r6k/4qp1p/p4NrQ/1p2p3/3pP3/1P1P3P/1PP3P1/5RK1 w - - 3 24"]
+[SetUp "1"]
+[Theme "Mate in one"]
+[Level "Beginner"]
+[PuzzleRating "934"]
+[License "CC0 1.0"]
+
+24. Qxh7# *
+
+
+[Event "Tactical exercise 13"]
+[Site "https://lichess.org/training/02Ylx"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "1br2rk1/ppq1nppp/8/5N2/2PP4/PB1n4/1BQN1PPP/R4RK1 b - - 0 18"]
+[SetUp "1"]
+[Theme "Mate in one"]
+[Level "Beginner"]
+[PuzzleRating "960"]
+[License "CC0 1.0"]
+
+18... Qxh2# *
+
+
+[Event "Tactical exercise 14"]
+[Site "https://lichess.org/training/00Pw1"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "5r1k/2p3Rp/3p4/p2Pn3/1p2B3/1P6/PKP1r2P/6R1 w - - 2 29"]
+[SetUp "1"]
+[Theme "Mate in one"]
+[Level "Beginner"]
+[PuzzleRating "998"]
+[License "CC0 1.0"]
+
+29. Rxh7# *
+
+
+[Event "Tactical exercise 15"]
+[Site "https://lichess.org/training/00lio"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "r4k2/1p4R1/3pQ3/pP2p3/4q3/4Pr2/8/7K w - - 5 39"]
+[SetUp "1"]
+[Theme "Mate in one"]
+[Level "Beginner"]
+[PuzzleRating "1048"]
+[License "CC0 1.0"]
+
+39. Qg8# *
+
+
+[Event "Tactical exercise 16"]
+[Site "https://lichess.org/training/01QId"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "8/2Q2pk1/1Pq3p1/8/4RKP1/4RP1P/P7/6r1 b - - 10 43"]
+[SetUp "1"]
+[Theme "Mate in one"]
+[Level "Beginner"]
+[PuzzleRating "1118"]
+[License "CC0 1.0"]
+
+43... Qf6# *
+
+
+[Event "Tactical exercise 17"]
+[Site "https://lichess.org/training/01HI3"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "Q3R3/5Rpk/7p/8/2p5/2P5/1Pr4r/4K3 b - - 0 54"]
+[SetUp "1"]
+[Theme "Mate in one"]
+[Level "Beginner"]
+[PuzzleRating "1173"]
+[License "CC0 1.0"]
+
+54... Rc1# *
+
+
+[Event "Tactical exercise 18"]
+[Site "https://lichess.org/training/024LS"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "4kb2/Bp6/p4p2/4p3/8/2PQK1P1/PP5r/3R3q b - - 8 29"]
+[SetUp "1"]
+[Theme "Mate in one"]
+[Level "Beginner"]
+[PuzzleRating "1253"]
+[License "CC0 1.0"]
+
+29... Bh6# *
+
+
+[Event "Tactical exercise 19"]
+[Site "https://lichess.org/training/005wJ"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "r3kb1r/ppqN1ppp/4pn2/1Q3b2/3P4/8/PP2PPPP/RNB1KB1R b KQkq - 0 9"]
+[SetUp "1"]
+[Theme "Mate in one"]
+[Level "Beginner"]
+[PuzzleRating "1364"]
+[License "CC0 1.0"]
+
+9... Qxc1# *
+
+
+[Event "Tactical exercise 20"]
+[Site "https://lichess.org/training/021U1"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "r7/bp6/4kNQ1/1b2Pp1p/p2R1P1N/P1q5/5KPP/7R b - - 6 31"]
+[SetUp "1"]
+[Theme "Mate in one"]
+[Level "Intermediate"]
+[PuzzleRating "1601"]
+[License "CC0 1.0"]
+
+31... Bxd4# *
+
+
+[Event "Tactical exercise 21"]
+[Site "https://lichess.org/training/02CfV"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "7k/1p4pp/p1b5/8/6N1/7P/PP1R1K2/1r6 w - - 5 39"]
+[SetUp "1"]
+[Theme "Mate in two"]
+[Level "Beginner"]
+[PuzzleRating "461"]
+[License "CC0 1.0"]
+
+39. Rd8+ Be8 40. Rxe8# *
+
+
+[Event "Tactical exercise 22"]
+[Site "https://lichess.org/training/00awK"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "r6k/2p2Qpp/p7/4b3/8/8/1PP1KR2/2q5 w - - 1 25"]
+[SetUp "1"]
+[Theme "Mate in two"]
+[Level "Beginner"]
+[PuzzleRating "605"]
+[License "CC0 1.0"]
+
+25. Qf8+ Rxf8 26. Rxf8# *
+
+
+[Event "Tactical exercise 23"]
+[Site "https://lichess.org/training/00eCY"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "8/6p1/5p1p/R2b2kP/6P1/1r3PK1/8/8 w - - 5 62"]
+[SetUp "1"]
+[Theme "Mate in two"]
+[Level "Beginner"]
+[PuzzleRating "695"]
+[License "CC0 1.0"]
+
+62. Rxd5+ f5 63. Rxf5# *
+
+
+[Event "Tactical exercise 24"]
+[Site "https://lichess.org/training/01qn2"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "r6k/1b2rp2/5q1p/1pppbP1Q/p3P1RR/P2P3P/B5P1/7K w - - 0 30"]
+[SetUp "1"]
+[Theme "Mate in two"]
+[Level "Beginner"]
+[PuzzleRating "790"]
+[License "CC0 1.0"]
+
+30. Qxh6+ Qxh6 31. Rxh6# *
+
+
+[Event "Tactical exercise 25"]
+[Site "https://lichess.org/training/02J2r"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "6k1/p1p1nrpp/1pb5/8/8/1B3P2/P5PP/3R2K1 w - - 0 21"]
+[SetUp "1"]
+[Theme "Mate in two"]
+[Level "Beginner"]
+[PuzzleRating "846"]
+[License "CC0 1.0"]
+
+21. Rd8+ Be8 22. Rxe8# *
+
+
+[Event "Tactical exercise 26"]
+[Site "https://lichess.org/training/01q5Z"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "7k/pp4pp/8/3B4/1P2prQ1/P5PP/3q4/6K1 w - - 0 34"]
+[SetUp "1"]
+[Theme "Mate in two"]
+[Level "Beginner"]
+[PuzzleRating "905"]
+[License "CC0 1.0"]
+
+34. Qc8+ Rf8 35. Qxf8# *
+
+
+[Event "Tactical exercise 27"]
+[Site "https://lichess.org/training/01wS5"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "b5rk/6p1/1qpQR2p/5p2/3P4/5P2/1P4PP/6K1 w - - 0 33"]
+[SetUp "1"]
+[Theme "Mate in two"]
+[Level "Beginner"]
+[PuzzleRating "946"]
+[License "CC0 1.0"]
+
+33. Rxh6+ gxh6 34. Qxh6# *
+
+
+[Event "Tactical exercise 28"]
+[Site "https://lichess.org/training/01yBt"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "4k1r1/2p4Q/pN3r2/1p6/1P6/P2B3P/7K/3b4 b - - 0 44"]
+[SetUp "1"]
+[Theme "Mate in two"]
+[Level "Beginner"]
+[PuzzleRating "987"]
+[License "CC0 1.0"]
+
+44... Rf2+ 45. Kh1 Bf3# *
+
+
+[Event "Tactical exercise 29"]
+[Site "https://lichess.org/training/01IFU"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "r1b2rk1/pp3pp1/3b3p/3Bn3/P4q2/2P4P/1P2NPP1/RN1Q1RK1 b - - 2 17"]
+[SetUp "1"]
+[Theme "Mate in two"]
+[Level "Beginner"]
+[PuzzleRating "1030"]
+[License "CC0 1.0"]
+
+17... Nf3+ 18. gxf3 Qh2# *
+
+
+[Event "Tactical exercise 30"]
+[Site "https://lichess.org/training/02FvD"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "3R4/5k1p/4p1p1/4q3/pr4PP/2P5/5P2/K2R4 w - - 0 32"]
+[SetUp "1"]
+[Theme "Mate in two"]
+[Level "Beginner"]
+[PuzzleRating "1088"]
+[License "CC0 1.0"]
+
+32. R1d7+ Kf6 33. Rf8# *
+
+
+[Event "Tactical exercise 31"]
+[Site "https://lichess.org/training/006HV"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "1r6/5k2/2Q1pNp1/p5Pp/1p2P2P/2P4R/KP3P2/3q4 b - - 0 31"]
+[SetUp "1"]
+[Theme "Mate in two"]
+[Level "Beginner"]
+[PuzzleRating "1132"]
+[License "CC0 1.0"]
+
+31... b3+ 32. Ka3 Qa1# *
+
+
+[Event "Tactical exercise 32"]
+[Site "https://lichess.org/training/02X70"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "5rk1/5ppp/rn6/q1Q3P1/1p5P/1P6/P3R3/1K1R4 w - - 3 28"]
+[SetUp "1"]
+[Theme "Mate in two"]
+[Level "Beginner"]
+[PuzzleRating "1162"]
+[License "CC0 1.0"]
+
+28. Qxf8+ Kxf8 29. Rd8# *
+
+
+[Event "Tactical exercise 33"]
+[Site "https://lichess.org/training/02Oc8"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "8/Q5p1/4pk2/p2q4/P1pn4/8/5PPP/3R2K1 b - - 3 29"]
+[SetUp "1"]
+[Theme "Mate in two"]
+[Level "Beginner"]
+[PuzzleRating "1212"]
+[License "CC0 1.0"]
+
+29... Ne2+ 30. Kf1 Qxd1# *
+
+
+[Event "Tactical exercise 34"]
+[Site "https://lichess.org/training/01jao"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "2kr3r/ppp2ppp/2nbp3/6B1/P2P2n1/2N2N1q/1PP2P2/R2QRBK1 b - - 3 14"]
+[SetUp "1"]
+[Theme "Mate in two"]
+[Level "Beginner"]
+[PuzzleRating "1273"]
+[License "CC0 1.0"]
+
+14... Bh2+ 15. Kh1 Nxf2# *
+
+
+[Event "Tactical exercise 35"]
+[Site "https://lichess.org/training/028B5"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "2r5/kpQ2p2/r2R3p/4pb2/2N1q3/8/PP3P1P/K1R5 w - - 4 28"]
+[SetUp "1"]
+[Theme "Mate in two"]
+[Level "Beginner"]
+[PuzzleRating "1357"]
+[License "CC0 1.0"]
+
+28. Rxa6+ Kxa6 29. Qa5# *
+
+
+[Event "Tactical exercise 36"]
+[Site "https://lichess.org/training/01ehq"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "2kr3r/1bpp1ppp/1b4q1/p3Pn2/PpN5/1BPP1P2/3BQ1PP/R4R1K b - - 0 18"]
+[SetUp "1"]
+[Theme "Mate in two"]
+[Level "Intermediate"]
+[PuzzleRating "1437"]
+[License "CC0 1.0"]
+
+18... Ng3+ 19. hxg3 Qh5# *
+
+
+[Event "Tactical exercise 37"]
+[Site "https://lichess.org/training/003Tx"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "2r5/pR5p/5p1k/4p3/4R3/B4nPP/PP3P2/1K6 b - - 0 27"]
+[SetUp "1"]
+[Theme "Mate in two"]
+[Level "Intermediate"]
+[PuzzleRating "1510"]
+[License "CC0 1.0"]
+
+27... Nd2+ 28. Ka1 Rc1# *
+
+
+[Event "Tactical exercise 38"]
+[Site "https://lichess.org/training/00k2Z"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "5rk1/8/8/p1pR4/P1Pb4/1P1p2P1/6P1/1R2K3 b - - 4 38"]
+[SetUp "1"]
+[Theme "Mate in two"]
+[Level "Intermediate"]
+[PuzzleRating "1618"]
+[License "CC0 1.0"]
+
+38... Bc3+ 39. Kd1 Rf1# *
+
+
+[Event "Tactical exercise 39"]
+[Site "https://lichess.org/training/00zeF"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "1k3b1r/1p4pp/pN2p3/8/4n1Pq/3r3P/PQ3P2/2R1K2R w K - 2 21"]
+[SetUp "1"]
+[Theme "Mate in two"]
+[Level "Intermediate"]
+[PuzzleRating "1730"]
+[License "CC0 1.0"]
+
+21. Rc8+ Ka7 22. Ra8# *
+
+
+[Event "Tactical exercise 40"]
+[Site "https://lichess.org/training/023BQ"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "1r5k/1p3p1p/4pp2/1N4r1/2P5/P3P3/5P2/R4R1K b - - 2 24"]
+[SetUp "1"]
+[Theme "Mate in two"]
+[Level "Intermediate"]
+[PuzzleRating "1915"]
+[License "CC0 1.0"]
+
+24... Rbg8 25. f3 Rh5# *
+
+
+[Event "Tactical exercise 41"]
+[Site "https://lichess.org/training/01749"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "6k1/5ppp/4p3/3n4/2rB4/1r4P1/5PKP/R2q4 w - - 0 33"]
+[SetUp "1"]
+[Theme "Mate in three"]
+[Level "Beginner"]
+[PuzzleRating "545"]
+[License "CC0 1.0"]
+
+33. Ra8+ Rb8 34. Rxb8+ Rc8 35. Rxc8# *
+
+
+[Event "Tactical exercise 42"]
+[Site "https://lichess.org/training/00gNl"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "6k1/5R2/pp4p1/2p4p/7P/1P6/P2rr1PK/5R2 w - - 1 39"]
+[SetUp "1"]
+[Theme "Mate in three"]
+[Level "Beginner"]
+[PuzzleRating "820"]
+[License "CC0 1.0"]
+
+39. Rf8+ Kh7 40. R1f7+ Kh6 41. Rh8# *
+
+
+[Event "Tactical exercise 43"]
+[Site "https://lichess.org/training/01S2P"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "r4rk1/5qpp/p1p1p3/3pB3/6Q1/4R3/PPP2PPP/R5K1 b - - 5 18"]
+[SetUp "1"]
+[Theme "Mate in three"]
+[Level "Beginner"]
+[PuzzleRating "945"]
+[License "CC0 1.0"]
+
+18... Qxf2+ 19. Kh1 Qf1+ 20. Rxf1 Rxf1# *
+
+
+[Event "Tactical exercise 44"]
+[Site "https://lichess.org/training/01vCu"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "rn2r1k1/ppp2ppp/3p4/4q3/4P3/4BQP1/P1P4P/R4RK1 w - - 4 18"]
+[SetUp "1"]
+[Theme "Mate in three"]
+[Level "Beginner"]
+[PuzzleRating "1008"]
+[License "CC0 1.0"]
+
+18. Qxf7+ Kh8 19. Qf8+ Rxf8 20. Rxf8# *
+
+
+[Event "Tactical exercise 45"]
+[Site "https://lichess.org/training/00d5g"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "2b2r1k/pp4p1/2p5/4r3/2B5/1P6/P4pK1/5R2 w - - 5 33"]
+[SetUp "1"]
+[Theme "Mate in three"]
+[Level "Beginner"]
+[PuzzleRating "1108"]
+[License "CC0 1.0"]
+
+33. Rh1+ Bh3+ 34. Rxh3+ Rh5 35. Rxh5# *
+
+
+[Event "Tactical exercise 46"]
+[Site "https://lichess.org/training/001wR"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "6nr/p4p1p/k1p5/1p6/1QN5/2P1P3/4KPqP/8 w - - 0 27"]
+[SetUp "1"]
+[Theme "Mate in three"]
+[Level "Beginner"]
+[PuzzleRating "1163"]
+[License "CC0 1.0"]
+
+27. Qa5+ Kb7 28. Nd6+ Kb8 29. Qd8# *
+
+
+[Event "Tactical exercise 47"]
+[Site "https://lichess.org/training/01Vrb"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "2k5/pp4pp/4pr2/2qp1n2/8/2PN2P1/PP4PP/R2Q1R1K b - - 3 20"]
+[SetUp "1"]
+[Theme "Mate in three"]
+[Level "Beginner"]
+[PuzzleRating "1206"]
+[License "CC0 1.0"]
+
+20... Nxg3+ 21. hxg3 Rh6+ 22. Qh5 Rxh5# *
+
+
+[Event "Tactical exercise 48"]
+[Site "https://lichess.org/training/01TmZ"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "r1b2rk1/1p2bppp/pqnp4/3Np3/2B1PP2/PN6/1PP2nPP/R1BQ1RK1 b - - 6 13"]
+[SetUp "1"]
+[Theme "Mate in three"]
+[Level "Beginner"]
+[PuzzleRating "1314"]
+[License "CC0 1.0"]
+
+13... Nh3+ 14. Kh1 Qg1+ 15. Rxg1 Nf2# *
+
+
+[Event "Tactical exercise 49"]
+[Site "https://lichess.org/training/01DhL"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "1r4k1/2q3p1/p3R2p/b2p4/2pP3N/6P1/1rQ1RPP1/6K1 w - - 0 32"]
+[SetUp "1"]
+[Theme "Mate in three"]
+[Level "Beginner"]
+[PuzzleRating "1377"]
+[License "CC0 1.0"]
+
+32. Re8+ Rxe8 33. Rxe8+ Kf7 34. Qg6# *
+
+
+[Event "Tactical exercise 50"]
+[Site "https://lichess.org/training/00Kbj"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "8/8/6p1/PR3p2/1P3k1P/8/r5P1/7K b - - 0 39"]
+[SetUp "1"]
+[Theme "Mate in three"]
+[Level "Intermediate"]
+[PuzzleRating "1421"]
+[License "CC0 1.0"]
+
+39... Kg3 40. Rd5 Ra1+ 41. Rd1 Rxd1# *
+
+
+[Event "Tactical exercise 51"]
+[Site "https://lichess.org/training/01riG"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "8/8/4P1kp/2R2Np1/2P5/1P4K1/r7/4n3 b - - 0 35"]
+[SetUp "1"]
+[Theme "Mate in three"]
+[Level "Intermediate"]
+[PuzzleRating "1494"]
+[License "CC0 1.0"]
+
+35... Rg2+ 36. Kh3 g4+ 37. Kh4 Nf3# *
+
+
+[Event "Tactical exercise 52"]
+[Site "https://lichess.org/training/02AXB"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "7k/2pr4/4N1p1/1p5p/8/2P1Q1K1/2q3PP/8 w - - 11 42"]
+[SetUp "1"]
+[Theme "Mate in three"]
+[Level "Intermediate"]
+[PuzzleRating "1558"]
+[License "CC0 1.0"]
+
+42. Qh6+ Kg8 43. Qf8+ Kh7 44. Ng5# *
+
+
+[Event "Tactical exercise 53"]
+[Site "https://lichess.org/training/01LaG"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "6rk/5R2/3p1q1p/3P2pQ/1P2P3/3P1p1P/P1r3PB/1R5K b - - 1 28"]
+[SetUp "1"]
+[Theme "Mate in three"]
+[Level "Intermediate"]
+[PuzzleRating "1664"]
+[License "CC0 1.0"]
+
+28... fxg2+ 29. Kg1 Qd4+ 30. Rf2 Qxf2# *
+
+
+[Event "Tactical exercise 54"]
+[Site "https://lichess.org/training/01Sr1"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "1r4k1/Q5pp/4p3/1BR2p2/3q4/B3nP1P/P5P1/6K1 b - - 1 35"]
+[SetUp "1"]
+[Theme "Mate in three"]
+[Level "Intermediate"]
+[PuzzleRating "1707"]
+[License "CC0 1.0"]
+
+35... Ng4+ 36. Kh1 Qd1+ 37. Bf1 Qxf1# *
+
+
+[Event "Tactical exercise 55"]
+[Site "https://lichess.org/training/01h56"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "r3n2k/2q1b2p/3p2p1/2n2N2/2B1P3/8/1Pp2B2/1NKR3R w - - 2 30"]
+[SetUp "1"]
+[Theme "Mate in three"]
+[Level "Intermediate"]
+[PuzzleRating "1745"]
+[License "CC0 1.0"]
+
+30. Rxh7+ Kxh7 31. Rh1+ Bh4 32. Rxh4# *
+
+
+[Event "Tactical exercise 56"]
+[Site "https://lichess.org/training/007en"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "rn3rk1/4pp1p/3p2pB/2q4P/3QP1b1/Pp6/1P2B3/1K1R2NR b - - 0 20"]
+[SetUp "1"]
+[Theme "Mate in three"]
+[Level "Intermediate"]
+[PuzzleRating "1862"]
+[License "CC0 1.0"]
+
+20... Qc2+ 21. Ka1 Rxa3+ 22. bxa3 Qa2# *
+
+
+[Event "Tactical exercise 57"]
+[Site "https://lichess.org/training/02YBE"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "6k1/5R2/p6P/1pbq2r1/3p4/2P5/P4QP1/6K1 w - - 3 41"]
+[SetUp "1"]
+[Theme "Mate in three"]
+[Level "Intermediate"]
+[PuzzleRating "1947"]
+[License "CC0 1.0"]
+
+41. h7+ Kh8 42. Qf6+ Rg7 43. Qxg7# *
+
+
+[Event "Tactical exercise 58"]
+[Site "https://lichess.org/training/01iF8"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "5r1k/1p4pp/p5r1/3P4/3Bb2b/2Q5/PP4PP/4RB1K b - - 12 27"]
+[SetUp "1"]
+[Theme "Mate in three"]
+[Level "Advanced"]
+[PuzzleRating "1984"]
+[License "CC0 1.0"]
+
+27... Rxf1+ 28. Rxf1 Bxg2+ 29. Kg1 Bf3# *
+
+
+[Event "Tactical exercise 59"]
+[Site "https://lichess.org/training/011GG"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "1R1Q4/5ppk/7p/4Pb2/1P6/2b5/3r3P/2KR4 b - - 4 36"]
+[SetUp "1"]
+[Theme "Mate in three"]
+[Level "Advanced"]
+[PuzzleRating "2059"]
+[License "CC0 1.0"]
+
+36... Rc2+ 37. Kb1 Rb2+ 38. Ka1 Rxh2# *
+
+
+[Event "Tactical exercise 60"]
+[Site "https://lichess.org/training/00fxc"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "4r2k/1p3Q2/p4N1p/5P2/1P6/P1Pn1K2/4r3/6R1 b - - 0 36"]
+[SetUp "1"]
+[Theme "Mate in three"]
+[Level "Advanced"]
+[PuzzleRating "2225"]
+[License "CC0 1.0"]
+
+36... R8e3+ 37. Kg4 Ne5+ 38. Kh5 Rh2# *
+
+
+[Event "Tactical exercise 61"]
+[Site "https://lichess.org/training/01eue"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "r7/5pp1/1Pk1p2p/2P5/3Pn3/PR2P3/6PP/5K2 b - - 4 33"]
+[SetUp "1"]
+[Theme "Knight forks"]
+[Level "Beginner"]
+[PuzzleRating "684"]
+[License "CC0 1.0"]
+
+33... Nd2+ 34. Ke2 Nxb3 *
+
+
+[Event "Tactical exercise 62"]
+[Site "https://lichess.org/training/01iOm"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "r2q1rk1/ppp2ppp/3p4/2b1n3/3PPQ2/1BP4P/PP3PP1/R3KN1R b KQ - 0 13"]
+[SetUp "1"]
+[Theme "Knight forks"]
+[Level "Beginner"]
+[PuzzleRating "790"]
+[License "CC0 1.0"]
+
+13... Nd3+ 14. Kd2 Nxf4 *
+
+
+[Event "Tactical exercise 63"]
+[Site "https://lichess.org/training/02IwU"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "8/3k4/8/3N1P1r/4K3/8/1p6/1Rb5 w - - 1 51"]
+[SetUp "1"]
+[Theme "Knight forks"]
+[Level "Beginner"]
+[PuzzleRating "856"]
+[License "CC0 1.0"]
+
+51. Nf6+ Kc6 52. Nxh5 *
+
+
+[Event "Tactical exercise 64"]
+[Site "https://lichess.org/training/00WiX"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "8/5kpp/1p2p3/p1p1Q3/2Pn4/6P1/P4P1P/6K1 b - - 0 32"]
+[SetUp "1"]
+[Theme "Knight forks"]
+[Level "Beginner"]
+[PuzzleRating "936"]
+[License "CC0 1.0"]
+
+32... Nf3+ 33. Kf1 Nxe5 *
+
+
+[Event "Tactical exercise 65"]
+[Site "https://lichess.org/training/01knl"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "r1b3k1/pp3p2/2p3pp/8/2P1rPN1/2P5/P5PP/R4RK1 w - - 0 18"]
+[SetUp "1"]
+[Theme "Knight forks"]
+[Level "Beginner"]
+[PuzzleRating "969"]
+[License "CC0 1.0"]
+
+18. Nf6+ Kf8 19. Nxe4 *
+
+
+[Event "Tactical exercise 66"]
+[Site "https://lichess.org/training/014pk"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "2r4k/qpr2p2/2nBp1pP/p2pP3/3n1QN1/5N2/5P1P/1R3RK1 b - - 1 31"]
+[SetUp "1"]
+[Theme "Knight forks"]
+[Level "Beginner"]
+[PuzzleRating "1035"]
+[License "CC0 1.0"]
+
+31... Ne2+ 32. Kh1 Nxf4 *
+
+
+[Event "Tactical exercise 67"]
+[Site "https://lichess.org/training/01P93"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "5r2/ppr3kp/2n1p1p1/3p1qNn/3P3P/5P2/PPPQ4/2K1R2R w - - 0 19"]
+[SetUp "1"]
+[Theme "Knight forks"]
+[Level "Beginner"]
+[PuzzleRating "1086"]
+[License "CC0 1.0"]
+
+19. Nxe6+ Kg8 20. Nxc7 *
+
+
+[Event "Tactical exercise 68"]
+[Site "https://lichess.org/training/00Aas"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "3r1rk1/1p2q1pp/5p2/8/1P1n4/6Q1/PPBB1PPP/R4RK1 b - - 0 20"]
+[SetUp "1"]
+[Theme "Knight forks"]
+[Level "Beginner"]
+[PuzzleRating "1128"]
+[License "CC0 1.0"]
+
+20... Ne2+ 21. Kh1 Nxg3+ 22. fxg3 Rxd2 *
+
+
+[Event "Tactical exercise 69"]
+[Site "https://lichess.org/training/01GT7"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "2r5/p2q1k1p/1p2p1p1/3b4/8/Q1n1PN2/5PPP/3R2K1 w - - 8 28"]
+[SetUp "1"]
+[Theme "Knight forks"]
+[Level "Beginner"]
+[PuzzleRating "1182"]
+[License "CC0 1.0"]
+
+28. Ne5+ Ke8 29. Nxd7 *
+
+
+[Event "Tactical exercise 70"]
+[Site "https://lichess.org/training/00ft3"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "8/p7/2R3p1/4Nn2/2P2k1p/7K/Pr6/8 w - - 4 51"]
+[SetUp "1"]
+[Theme "Knight forks"]
+[Level "Beginner"]
+[PuzzleRating "1247"]
+[License "CC0 1.0"]
+
+51. Nd3+ Kg5 52. Nxb2 *
+
+
+[Event "Tactical exercise 71"]
+[Site "https://lichess.org/training/01KFo"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "5rk1/ppq2ppp/3bp3/3p1nPP/3P4/2P1B3/PP2Q1P1/R4RK1 b - - 0 19"]
+[SetUp "1"]
+[Theme "Knight forks"]
+[Level "Beginner"]
+[PuzzleRating "1338"]
+[License "CC0 1.0"]
+
+19... Bh2+ 20. Kh1 Ng3+ 21. Kxh2 Nxe2+ *
+
+
+[Event "Tactical exercise 72"]
+[Site "https://lichess.org/training/00SCA"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "8/2Q5/2p2nk1/4K3/2r5/8/8/8 b - - 5 71"]
+[SetUp "1"]
+[Theme "Knight forks"]
+[Level "Intermediate"]
+[PuzzleRating "1430"]
+[License "CC0 1.0"]
+
+71... Re4+ 72. Kd6 Ne8+ 73. Kd7 Nxc7 *
+
+
+[Event "Tactical exercise 73"]
+[Site "https://lichess.org/training/00oQO"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "5rk1/1p4pp/p7/5N2/3Rrn2/6KP/PPR2PP1/8 b - - 2 34"]
+[SetUp "1"]
+[Theme "Knight forks"]
+[Level "Intermediate"]
+[PuzzleRating "1512"]
+[License "CC0 1.0"]
+
+34... Ne2+ 35. Rxe2 Rxe2 *
+
+
+[Event "Tactical exercise 74"]
+[Site "https://lichess.org/training/01l3i"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "4R3/r1pk1p2/1pbp4/6qp/3N4/7P/PPP5/1K2R3 w - - 0 33"]
+[SetUp "1"]
+[Theme "Knight forks"]
+[Level "Intermediate"]
+[PuzzleRating "1619"]
+[License "CC0 1.0"]
+
+33. R1e7+ Qxe7 34. Rxe7+ Kxe7 35. Nxc6+ Kd7 36. Nxa7 *
+
+
+[Event "Tactical exercise 75"]
+[Site "https://lichess.org/training/01cmV"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "3qr1k1/1b2bp1p/p3p1pQ/4P3/1p2N3/8/PPr2PPP/2R2RK1 w - - 0 23"]
+[SetUp "1"]
+[Theme "Knight forks"]
+[Level "Intermediate"]
+[PuzzleRating "1683"]
+[License "CC0 1.0"]
+
+23. Nf6+ Bxf6 24. exf6 Qxf6 25. Rxc2 *
+
+
+[Event "Tactical exercise 76"]
+[Site "https://lichess.org/training/006om"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "1r3k2/5p1p/2p1pp2/P2n4/r3N3/P4PK1/2R2P1P/2R5 w - - 10 30"]
+[SetUp "1"]
+[Theme "Knight forks"]
+[Level "Intermediate"]
+[PuzzleRating "1783"]
+[License "CC0 1.0"]
+
+30. Nc5 Rxa5 31. Nd7+ Kg7 32. Nxb8 *
+
+
+[Event "Tactical exercise 77"]
+[Site "https://lichess.org/training/01UH3"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "2r1kb1r/ppq2ppp/2n1p3/3pPn2/N2P4/4BN2/PPR1QPPP/5RK1 b k - 10 14"]
+[SetUp "1"]
+[Theme "Knight forks"]
+[Level "Intermediate"]
+[PuzzleRating "1908"]
+[License "CC0 1.0"]
+
+14... Ncxd4 15. Nxd4 Nxd4 16. Bxd4 Qxc2 17. Qb5+ Qc6 *
+
+
+[Event "Tactical exercise 78"]
+[Site "https://lichess.org/training/01w6U"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "5rk1/1p5p/p2Ppq2/4n1p1/1P1QP1N1/P6P/5Pp1/3R2K1 b - - 1 33"]
+[SetUp "1"]
+[Theme "Knight forks"]
+[Level "Advanced"]
+[PuzzleRating "1995"]
+[License "CC0 1.0"]
+
+33... Nf3+ 34. Kxg2 Qxd4 35. Rxd4 Nxd4 *
+
+
+[Event "Tactical exercise 79"]
+[Site "https://lichess.org/training/00dt1"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "Q7/8/3B4/2p5/1rkn4/K7/8/8 b - - 2 54"]
+[SetUp "1"]
+[Theme "Knight forks"]
+[Level "Advanced"]
+[PuzzleRating "2143"]
+[License "CC0 1.0"]
+
+54... Nb5+ 55. Ka2 Nc3+ 56. Ka1 Rb1# *
+
+
+[Event "Tactical exercise 80"]
+[Site "https://lichess.org/training/01lAW"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "2r1k2r/1b1q2bp/p5p1/2p1PnB1/2QPN3/8/PP4PP/R4RK1 w k - 2 21"]
+[SetUp "1"]
+[Theme "Knight forks"]
+[Level "Advanced"]
+[PuzzleRating "2573"]
+[License "CC0 1.0"]
+
+21. Nd6+ Nxd6 22. exd6 Bxd4+ 23. Qxd4 cxd4 24. Rae1+ Qe6 25. Rxe6+ *
+
+
+[Event "Tactical exercise 81"]
+[Site "https://lichess.org/training/01DXj"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "8/pR6/8/P7/2P2rk1/1P1K4/8/6b1 w - - 1 40"]
+[SetUp "1"]
+[Theme "Pins and skewers"]
+[Level "Beginner"]
+[PuzzleRating "815"]
+[License "CC0 1.0"]
+
+40. Rg7+ Kf5 41. Rxg1 *
+
+
+[Event "Tactical exercise 82"]
+[Site "https://lichess.org/training/01iaw"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "8/p2r3p/4k3/8/4P3/3p2P1/PP3K1P/3B4 w - - 4 33"]
+[SetUp "1"]
+[Theme "Pins and skewers"]
+[Level "Beginner"]
+[PuzzleRating "941"]
+[License "CC0 1.0"]
+
+33. Bg4+ Ke5 34. Bxd7 *
+
+
+[Event "Tactical exercise 83"]
+[Site "https://lichess.org/training/02Z4F"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "6Q1/p7/8/1p6/1P3PK1/P2kq3/8/8 b - - 2 58"]
+[SetUp "1"]
+[Theme "Pins and skewers"]
+[Level "Beginner"]
+[PuzzleRating "1020"]
+[License "CC0 1.0"]
+
+58... Qg1+ 59. Kf5 Qxg8 *
+
+
+[Event "Tactical exercise 84"]
+[Site "https://lichess.org/training/01s5n"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "3r4/p4ppk/2q4p/2NpPb2/1PPQ4/5P2/P6P/3R3K b - - 0 41"]
+[SetUp "1"]
+[Theme "Pins and skewers"]
+[Level "Beginner"]
+[PuzzleRating "1102"]
+[License "CC0 1.0"]
+
+41... dxc4 42. Qxd8 Qxf3+ *
+
+
+[Event "Tactical exercise 85"]
+[Site "https://lichess.org/training/01yds"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "2r3k1/5p2/4b1p1/4P2p/3QKP2/6P1/7P/8 b - - 4 65"]
+[SetUp "1"]
+[Theme "Pins and skewers"]
+[Level "Beginner"]
+[PuzzleRating "1160"]
+[License "CC0 1.0"]
+
+65... Rc4 66. Qxc4 Bxc4 *
+
+
+[Event "Tactical exercise 86"]
+[Site "https://lichess.org/training/003eP"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "6k1/r1b1q3/2p3p1/2Pp4/1P2p1n1/2B1P3/NQ6/2K4R w - - 2 37"]
+[SetUp "1"]
+[Theme "Pins and skewers"]
+[Level "Beginner"]
+[PuzzleRating "1184"]
+[License "CC0 1.0"]
+
+37. Rh8+ Kf7 38. Rh7+ Ke8 39. Rxe7+ *
+
+
+[Event "Tactical exercise 87"]
+[Site "https://lichess.org/training/00ZeT"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "1Q6/3kr3/2q4p/2p1pp1P/2Bb4/1P6/P6K/4R3 w - - 5 44"]
+[SetUp "1"]
+[Theme "Pins and skewers"]
+[Level "Beginner"]
+[PuzzleRating "1280"]
+[License "CC0 1.0"]
+
+44. Bb5 Qxb5 45. Qxb5+ *
+
+
+[Event "Tactical exercise 88"]
+[Site "https://lichess.org/training/01qI9"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "1r6/1n4p1/1P1p1kp1/4p3/2K1P3/5P1P/5BP1/2R5 b - - 12 46"]
+[SetUp "1"]
+[Theme "Pins and skewers"]
+[Level "Beginner"]
+[PuzzleRating "1362"]
+[License "CC0 1.0"]
+
+46... Rc8+ 47. Kb5 Rxc1 *
+
+
+[Event "Tactical exercise 89"]
+[Site "https://lichess.org/training/01pRy"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "6k1/3r2p1/Q1b5/1p1qPp2/5B2/8/1P4PP/6RK b - - 0 44"]
+[SetUp "1"]
+[Theme "Pins and skewers"]
+[Level "Intermediate"]
+[PuzzleRating "1442"]
+[License "CC0 1.0"]
+
+44... Qxg2+ 45. Rxg2 Rd1# *
+
+
+[Event "Tactical exercise 90"]
+[Site "https://lichess.org/training/00M1q"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "2r3k1/2r3p1/p3pqQ1/1p1p4/nP1P4/2P4R/P4PPP/2R3K1 w - - 1 31"]
+[SetUp "1"]
+[Theme "Pins and skewers"]
+[Level "Intermediate"]
+[PuzzleRating "1493"]
+[License "CC0 1.0"]
+
+31. Qh7+ Kf7 32. Rf3 Qxf3 33. gxf3 *
+
+
+[Event "Tactical exercise 91"]
+[Site "https://lichess.org/training/01u1v"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "1qr3k1/1r3ppp/p2p4/b2P4/4PNPP/2P5/PP1Q4/K2R3R b - - 0 23"]
+[SetUp "1"]
+[Theme "Pins and skewers"]
+[Level "Intermediate"]
+[PuzzleRating "1569"]
+[License "CC0 1.0"]
+
+23... Rxb2 24. Qxb2 Bxc3 25. Qxc3 Rxc3 *
+
+
+[Event "Tactical exercise 92"]
+[Site "https://lichess.org/training/00aG8"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "1r3k2/p4ppp/2r5/5N2/P2P4/8/2P2PPP/3Q2K1 b - - 4 23"]
+[SetUp "1"]
+[Theme "Pins and skewers"]
+[Level "Intermediate"]
+[PuzzleRating "1637"]
+[License "CC0 1.0"]
+
+23... Rcb6 24. Kf1 Rb1 25. Qxb1 Rxb1+ *
+
+
+[Event "Tactical exercise 93"]
+[Site "https://lichess.org/training/01FmQ"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "3r2k1/2B1P1pp/1Q3p2/2b5/P3n3/5N2/2q2PPP/5RK1 b - - 0 32"]
+[SetUp "1"]
+[Theme "Pins and skewers"]
+[Level "Intermediate"]
+[PuzzleRating "1718"]
+[License "CC0 1.0"]
+
+32... Qxf2+ 33. Rxf2 Rd1+ 34. Ne1 Rxe1# *
+
+
+[Event "Tactical exercise 94"]
+[Site "https://lichess.org/training/00umX"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "2k3rr/ppp2p2/3B1p2/2pP1q1p/2P5/2N2B1b/PP1Q1PP1/R3R1K1 b - - 0 19"]
+[SetUp "1"]
+[Theme "Pins and skewers"]
+[Level "Intermediate"]
+[PuzzleRating "1800"]
+[License "CC0 1.0"]
+
+19... Qxf3 20. Re8+ Kd7 *
+
+
+[Event "Tactical exercise 95"]
+[Site "https://lichess.org/training/00eak"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "4r1k1/5pp1/5n1p/P5r1/7q/1QP1p1PP/1P3P1K/R3RB2 b - - 1 27"]
+[SetUp "1"]
+[Theme "Pins and skewers"]
+[Level "Intermediate"]
+[PuzzleRating "1935"]
+[License "CC0 1.0"]
+
+27... Ng4+ 28. Kg2 Nxf2 *
+
+
+[Event "Tactical exercise 96"]
+[Site "https://lichess.org/training/0109Y"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "r3r2Q/p2k1pn1/5q2/3p4/1p5P/3B1PR1/PPP2nP1/1K2R3 w - - 7 28"]
+[SetUp "1"]
+[Theme "Pins and skewers"]
+[Level "Advanced"]
+[PuzzleRating "2042"]
+[License "CC0 1.0"]
+
+28. Bb5+ Kd6 29. Bxe8 Rxe8 30. Rxe8 *
+
+
+[Event "Tactical exercise 97"]
+[Site "https://lichess.org/training/01vLC"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "3r2k1/5p2/1p2p2p/q3P3/5P1p/P4Q2/6PK/2R5 w - - 0 35"]
+[SetUp "1"]
+[Theme "Pins and skewers"]
+[Level "Advanced"]
+[PuzzleRating "2126"]
+[License "CC0 1.0"]
+
+35. Qg4+ Kh7 36. Rc7 Rf8 37. Qxe6 *
+
+
+[Event "Tactical exercise 98"]
+[Site "https://lichess.org/training/00bQA"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "r7/4n1k1/2b1R1n1/1p4R1/1P1p3p/3P1PpP/2N3P1/6K1 w - - 1 41"]
+[SetUp "1"]
+[Theme "Pins and skewers"]
+[Level "Advanced"]
+[PuzzleRating "2230"]
+[License "CC0 1.0"]
+
+41. Rxe7+ Kf6 42. Rxg6+ Kxe7 43. Rxc6 Kd7 44. Rc5 *
+
+
+[Event "Tactical exercise 99"]
+[Site "https://lichess.org/training/00DZe"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "8/5k2/7p/p1P1bPpP/Pp2P3/1P1p1K2/5B2/8 b - - 2 47"]
+[SetUp "1"]
+[Theme "Pins and skewers"]
+[Level "Advanced"]
+[PuzzleRating "2378"]
+[License "CC0 1.0"]
+
+47... g4+ 48. Ke3 Bd4+ 49. Kxd3 Bxf2 *
+
+
+[Event "Tactical exercise 100"]
+[Site "https://lichess.org/training/00rnW"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "4r1k1/1rp2ppp/5q2/2R5/8/P2P4/R2Q1PPP/6K1 b - - 0 24"]
+[SetUp "1"]
+[Theme "Pins and skewers"]
+[Level "Advanced"]
+[PuzzleRating "2542"]
+[License "CC0 1.0"]
+
+24... Rb1+ 25. Rc1 Re2 26. Qxe2 Rxc1+ *
+
+
+[Event "Tactical exercise 101"]
+[Site "https://lichess.org/training/01wTd"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "8/5pk1/2q1p1p1/p1BpPnPp/Pp3P2/1P2P3/2Q2K2/8 w - - 4 43"]
+[SetUp "1"]
+[Theme "Discovered attacks"]
+[Level "Beginner"]
+[PuzzleRating "818"]
+[License "CC0 1.0"]
+
+43. Bf8+ Kxf8 44. Qxc6 *
+
+
+[Event "Tactical exercise 102"]
+[Site "https://lichess.org/training/01vlR"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "1r2k1nr/N3pp1p/6p1/8/8/8/PbP2PPP/1RB1K2R b Kk - 1 14"]
+[SetUp "1"]
+[Theme "Discovered attacks"]
+[Level "Beginner"]
+[PuzzleRating "964"]
+[License "CC0 1.0"]
+
+14... Bc3+ 15. Ke2 Rxb1 *
+
+
+[Event "Tactical exercise 103"]
+[Site "https://lichess.org/training/00yIS"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "7k/p5p1/5q1p/8/P1b5/3rQ1RP/6BK/8 w - - 7 43"]
+[SetUp "1"]
+[Theme "Discovered attacks"]
+[Level "Beginner"]
+[PuzzleRating "1050"]
+[License "CC0 1.0"]
+
+43. Qe8+ Bg8 44. Rxd3 *
+
+
+[Event "Tactical exercise 104"]
+[Site "https://lichess.org/training/00UHZ"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "6k1/6p1/pp2np1p/8/2r1NR1P/6P1/1PP5/1K6 w - - 2 33"]
+[SetUp "1"]
+[Theme "Discovered attacks"]
+[Level "Beginner"]
+[PuzzleRating "1110"]
+[License "CC0 1.0"]
+
+33. Nxf6+ gxf6 34. Rxc4 *
+
+
+[Event "Tactical exercise 105"]
+[Site "https://lichess.org/training/00Y6y"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "5k2/5pp1/8/1p2N3/1P6/7P/3nR1PK/2r5 b - - 2 48"]
+[SetUp "1"]
+[Theme "Discovered attacks"]
+[Level "Beginner"]
+[PuzzleRating "1171"]
+[License "CC0 1.0"]
+
+48... Nf1+ 49. Kg1 Ng3+ 50. Kf2 Nxe2 *
+
+
+[Event "Tactical exercise 106"]
+[Site "https://lichess.org/training/02RSU"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "r1r3k1/p4ppp/8/4P3/3PQnq1/5NP1/P4P1P/R4RK1 b - - 0 22"]
+[SetUp "1"]
+[Theme "Discovered attacks"]
+[Level "Beginner"]
+[PuzzleRating "1209"]
+[License "CC0 1.0"]
+
+22... Nh3+ 23. Kg2 Qxe4 *
+
+
+[Event "Tactical exercise 107"]
+[Site "https://lichess.org/training/02Ojk"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "r1bq2k1/pp1nbr1p/2p1pn1p/2Pp1pN1/3P4/2N4P/PPQ1PP2/R3KBR1 w Q - 0 13"]
+[SetUp "1"]
+[Theme "Discovered attacks"]
+[Level "Beginner"]
+[PuzzleRating "1266"]
+[License "CC0 1.0"]
+
+13. Nxe6+ Kh8 14. Nxd8 *
+
+
+[Event "Tactical exercise 108"]
+[Site "https://lichess.org/training/01k4m"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "r1bqr1k1/1p2bppp/p4n2/3p2B1/8/2PB1N1P/PP1NQ1P1/R3R1K1 b - - 5 15"]
+[SetUp "1"]
+[Theme "Discovered attacks"]
+[Level "Beginner"]
+[PuzzleRating "1300"]
+[License "CC0 1.0"]
+
+15... Bc5+ 16. Kh1 Rxe2 *
+
+
+[Event "Tactical exercise 109"]
+[Site "https://lichess.org/training/011J1"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "4R3/5ppk/7p/2p2q2/1B6/3r2P1/5P1P/1Q4K1 b - - 0 35"]
+[SetUp "1"]
+[Theme "Discovered attacks"]
+[Level "Beginner"]
+[PuzzleRating "1366"]
+[License "CC0 1.0"]
+
+35... Rxg3+ 36. fxg3 Qxb1+ *
+
+
+[Event "Tactical exercise 110"]
+[Site "https://lichess.org/training/01dGR"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "6k1/1p3p2/2p1bQPq/p3Pp2/2P5/1P6/5PK1/8 w - - 1 54"]
+[SetUp "1"]
+[Theme "Discovered attacks"]
+[Level "Intermediate"]
+[PuzzleRating "1442"]
+[License "CC0 1.0"]
+
+54. gxf7+ Bxf7 55. Qxh6 *
+
+
+[Event "Tactical exercise 111"]
+[Site "https://lichess.org/training/00Dke"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "5bk1/2Q2p1p/5qp1/p7/P1Bp4/1P5P/2r2PP1/3R2K1 w - - 6 28"]
+[SetUp "1"]
+[Theme "Discovered attacks"]
+[Level "Intermediate"]
+[PuzzleRating "1498"]
+[License "CC0 1.0"]
+
+28. Bxf7+ Kg7 29. Qxc2 *
+
+
+[Event "Tactical exercise 112"]
+[Site "https://lichess.org/training/01rCU"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "8/1p1b2pk/1p5r/8/3B1K2/1P5P/P2R4/8 w - - 3 40"]
+[SetUp "1"]
+[Theme "Discovered attacks"]
+[Level "Intermediate"]
+[PuzzleRating "1595"]
+[License "CC0 1.0"]
+
+40. Bxg7 Kxg7 41. Rxd7+ *
+
+
+[Event "Tactical exercise 113"]
+[Site "https://lichess.org/training/022Uz"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "8/p7/5kpp/b1R2p2/8/1B4P1/P2r1P1P/4K3 b - - 7 36"]
+[SetUp "1"]
+[Theme "Discovered attacks"]
+[Level "Intermediate"]
+[PuzzleRating "1637"]
+[License "CC0 1.0"]
+
+36... Rd5+ 37. Rxa5 Rxa5 *
+
+
+[Event "Tactical exercise 114"]
+[Site "https://lichess.org/training/02BLF"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "3rr1k1/5p2/p2q2pB/1pp1p3/3n2Pb/3R2N1/PP1QB1PP/5RK1 b - - 1 23"]
+[SetUp "1"]
+[Theme "Discovered attacks"]
+[Level "Intermediate"]
+[PuzzleRating "1746"]
+[License "CC0 1.0"]
+
+23... Nxe2+ 24. Qxe2 Qxd3 25. Qxd3 Rxd3 *
+
+
+[Event "Tactical exercise 115"]
+[Site "https://lichess.org/training/021Au"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "3rr3/5bbk/2q3pp/2p1pp2/7P/1PnP1NP1/R1Q2PB1/4R1K1 w - - 0 30"]
+[SetUp "1"]
+[Theme "Discovered attacks"]
+[Level "Intermediate"]
+[PuzzleRating "1828"]
+[License "CC0 1.0"]
+
+30. Ng5+ hxg5 31. Bxc6 *
+
+
+[Event "Tactical exercise 116"]
+[Site "https://lichess.org/training/02EhX"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "r1b1r3/pp1n3p/1k3n2/1B6/4p3/2R2N2/2PP1PPP/5RK1 w - - 2 20"]
+[SetUp "1"]
+[Theme "Discovered attacks"]
+[Level "Intermediate"]
+[PuzzleRating "1884"]
+[License "CC0 1.0"]
+
+20. Rb1 a6 21. Bxd7+ Ka7 22. Bxe8 *
+
+
+[Event "Tactical exercise 117"]
+[Site "https://lichess.org/training/023LV"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "1r3rk1/3b1pnp/3p2p1/4b3/2qBP3/6PP/3QN1BK/1R3R2 w - - 0 23"]
+[SetUp "1"]
+[Theme "Discovered attacks"]
+[Level "Advanced"]
+[PuzzleRating "1997"]
+[License "CC0 1.0"]
+
+23. Rxb8 Rxb8 24. Bxe5 dxe5 25. Qxd7 *
+
+
+[Event "Tactical exercise 118"]
+[Site "https://lichess.org/training/01n09"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "r3k2r/pB2qppp/2pQ4/4n3/1B6/4P1Pb/PPP2P1P/R3K2R b KQkq - 0 15"]
+[SetUp "1"]
+[Theme "Discovered attacks"]
+[Level "Advanced"]
+[PuzzleRating "2140"]
+[License "CC0 1.0"]
+
+15... Nf3+ 16. Ke2 Qxb7 17. Kxf3 c5+ *
+
+
+[Event "Tactical exercise 119"]
+[Site "https://lichess.org/training/00sys"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "r1b1qr2/pp2b1pk/2n1pp2/3p4/2pP3N/2P1P1P1/PP1N1PP1/R2QK2R w KQ - 1 14"]
+[SetUp "1"]
+[Theme "Discovered attacks"]
+[Level "Advanced"]
+[PuzzleRating "2265"]
+[License "CC0 1.0"]
+
+14. Ng6+ Kg8 15. Rh8+ Kf7 16. Qh5 *
+
+
+[Event "Tactical exercise 120"]
+[Site "https://lichess.org/training/01uWs"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "2kr3r/bpp2pp1/2pqbn2/P6p/1N2P3/2PP3P/4BPP1/R1BQK2R b KQ - 0 14"]
+[SetUp "1"]
+[Theme "Discovered attacks"]
+[Level "Advanced"]
+[PuzzleRating "2604"]
+[License "CC0 1.0"]
+
+14... Nxe4 15. dxe4 Qc5 16. O-O Rxd1 *
+
+
+[Event "Tactical exercise 121"]
+[Site "https://lichess.org/training/02MTH"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "6kr/pp6/7p/3P4/6nb/NQP5/PP4PP/4rRK1 b - - 2 28"]
+[SetUp "1"]
+[Theme "Deflection and decoy"]
+[Level "Beginner"]
+[PuzzleRating "957"]
+[License "CC0 1.0"]
+
+28... Bf2+ 29. Kh1 Rxf1# *
+
+
+[Event "Tactical exercise 122"]
+[Site "https://lichess.org/training/01pl8"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "3r4/pR4p1/2p2N1k/4p2p/2B1Pn1N/1P6/P1P2PPP/3R2K1 b - - 0 31"]
+[SetUp "1"]
+[Theme "Deflection and decoy"]
+[Level "Beginner"]
+[PuzzleRating "1069"]
+[License "CC0 1.0"]
+
+31... Rxd1+ 32. Bf1 Ne2+ 33. Kh1 Rxf1# *
+
+
+[Event "Tactical exercise 123"]
+[Site "https://lichess.org/training/01do1"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "5rk1/n2P3p/1p2p1pQ/pP6/q3p1p1/8/5PPP/5RK1 w - - 0 35"]
+[SetUp "1"]
+[Theme "Deflection and decoy"]
+[Level "Beginner"]
+[PuzzleRating "1142"]
+[License "CC0 1.0"]
+
+35. Qxf8+ Kxf8 36. d8=Q+ *
+
+
+[Event "Tactical exercise 124"]
+[Site "https://lichess.org/training/0240A"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "3b4/3P1k2/2pB4/1p1bK1p1/2p3B1/2P5/P4P2/8 b - - 3 47"]
+[SetUp "1"]
+[Theme "Deflection and decoy"]
+[Level "Beginner"]
+[PuzzleRating "1170"]
+[License "CC0 1.0"]
+
+47... Bf6+ 48. Kf5 Be6+ 49. Ke4 Bxg4 *
+
+
+[Event "Tactical exercise 125"]
+[Site "https://lichess.org/training/01osm"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "7r/pp2Rp2/1n4pk/4Q3/3N2q1/8/PP3PPP/5K2 b - - 0 29"]
+[SetUp "1"]
+[Theme "Deflection and decoy"]
+[Level "Beginner"]
+[PuzzleRating "1275"]
+[License "CC0 1.0"]
+
+29... Qd1+ 30. Qe1 Qxd4 31. Qe3+ Qxe3 *
+
+
+[Event "Tactical exercise 126"]
+[Site "https://lichess.org/training/01EMd"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "r6k/3nq1pp/3pBp2/2p1nP2/1p2R2Q/1P5P/r5P1/2B1R1K1 w - - 7 32"]
+[SetUp "1"]
+[Theme "Deflection and decoy"]
+[Level "Beginner"]
+[PuzzleRating "1350"]
+[License "CC0 1.0"]
+
+32. Qxh7+ Kxh7 33. Rh4# *
+
+
+[Event "Tactical exercise 127"]
+[Site "https://lichess.org/training/00ouE"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "2r5/2r3k1/1p2Qp1p/p2p2p1/3P4/4P1P1/PPq2P1R/KR6 b - - 0 30"]
+[SetUp "1"]
+[Theme "Deflection and decoy"]
+[Level "Intermediate"]
+[PuzzleRating "1403"]
+[License "CC0 1.0"]
+
+30... Qxb1+ 31. Kxb1 Rc1# *
+
+
+[Event "Tactical exercise 128"]
+[Site "https://lichess.org/training/01yqX"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "r6r/1p2k3/p1p1bb1p/2q5/2P2p2/3R4/P3QPPP/3R2K1 w - - 0 24"]
+[SetUp "1"]
+[Theme "Deflection and decoy"]
+[Level "Intermediate"]
+[PuzzleRating "1452"]
+[License "CC0 1.0"]
+
+24. Rd7+ Kf8 25. Qxe6 Qe7 26. Rxe7 *
+
+
+[Event "Tactical exercise 129"]
+[Site "https://lichess.org/training/006E1"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "5rk1/R4pp1/1p5p/3Q4/1PPp2q1/3P2P1/5P2/4K3 b - - 0 34"]
+[SetUp "1"]
+[Theme "Deflection and decoy"]
+[Level "Intermediate"]
+[PuzzleRating "1509"]
+[License "CC0 1.0"]
+
+34... Re8+ 35. Kf1 Qh3+ 36. Qg2 Re1+ 37. Kxe1 Qxg2 *
+
+
+[Event "Tactical exercise 130"]
+[Site "https://lichess.org/training/01VXI"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "r3rk2/ppp1n1pQ/6P1/4p1P1/4Ppq1/1PP5/P4P2/RNB1K3 w Q - 1 21"]
+[SetUp "1"]
+[Theme "Deflection and decoy"]
+[Level "Intermediate"]
+[PuzzleRating "1569"]
+[License "CC0 1.0"]
+
+21. Qh8+ Ng8 22. Ba3+ Re7 23. Bxe7+ Kxe7 24. Qxg7+ *
+
+
+[Event "Tactical exercise 131"]
+[Site "https://lichess.org/training/010MJ"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "3r2k1/pR3pp1/8/5p1p/5q2/5n2/PP4R1/6QK w - - 0 30"]
+[SetUp "1"]
+[Theme "Deflection and decoy"]
+[Level "Intermediate"]
+[PuzzleRating "1622"]
+[License "CC0 1.0"]
+
+30. Rxg7+ Kh8 31. Rh7+ Kxh7 32. Rxf7+ Kh8 33. Qg7# *
+
+
+[Event "Tactical exercise 132"]
+[Site "https://lichess.org/training/01lcr"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "2r3k1/5p1p/4pQpP/Bb1p4/p2P4/q2BPP2/1rPK2P1/3R3R b - - 0 25"]
+[SetUp "1"]
+[Theme "Deflection and decoy"]
+[Level "Intermediate"]
+[PuzzleRating "1701"]
+[License "CC0 1.0"]
+
+25... Qxd3+ 26. Ke1 Qxe3# *
+
+
+[Event "Tactical exercise 133"]
+[Site "https://lichess.org/training/023zD"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "1r3rk1/p1p1bppp/3q1n2/2n5/2Q5/2N2NP1/PP1PPP1P/R1B1K2R b KQ - 6 13"]
+[SetUp "1"]
+[Theme "Deflection and decoy"]
+[Level "Intermediate"]
+[PuzzleRating "1766"]
+[License "CC0 1.0"]
+
+13... Rb4 14. Qxb4 Nd3+ 15. exd3 Qxb4 *
+
+
+[Event "Tactical exercise 134"]
+[Site "https://lichess.org/training/02Bzk"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "8/8/8/7P/2n5/2K3P1/p1N5/1k6 b - - 0 63"]
+[SetUp "1"]
+[Theme "Deflection and decoy"]
+[Level "Intermediate"]
+[PuzzleRating "1821"]
+[License "CC0 1.0"]
+
+63... Ne3 64. Nxe3 a1=Q+ *
+
+
+[Event "Tactical exercise 135"]
+[Site "https://lichess.org/training/01Z4Y"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "2r2rk1/5p1p/3p3P/p2Npbq1/1p2Q3/8/PPP5/1K1R3R w - - 2 24"]
+[SetUp "1"]
+[Theme "Deflection and decoy"]
+[Level "Intermediate"]
+[PuzzleRating "1900"]
+[License "CC0 1.0"]
+
+24. Qxf5 Qxf5 25. Ne7+ Kh8 26. Nxf5 *
+
+
+[Event "Tactical exercise 136"]
+[Site "https://lichess.org/training/020Py"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "8/6bk/6p1/3QP1Bp/3N4/Pp6/1q4PP/2r3RK b - - 0 40"]
+[SetUp "1"]
+[Theme "Deflection and decoy"]
+[Level "Intermediate"]
+[PuzzleRating "1942"]
+[License "CC0 1.0"]
+
+40... Rxg1+ 41. Kxg1 Qa1+ 42. Kf2 b2 *
+
+
+[Event "Tactical exercise 137"]
+[Site "https://lichess.org/training/00ziz"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "8/p1p2k1p/Pp5b/1PPP1K2/3P4/8/8/8 w - - 0 46"]
+[SetUp "1"]
+[Theme "Deflection and decoy"]
+[Level "Advanced"]
+[PuzzleRating "2001"]
+[License "CC0 1.0"]
+
+46. d6 cxd6 47. cxb6 *
+
+
+[Event "Tactical exercise 138"]
+[Site "https://lichess.org/training/00IFk"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "r1b4r/ppk2ppp/2p5/6B1/2P5/2n3P1/P1P1B2P/2KR3R w - - 1 17"]
+[SetUp "1"]
+[Theme "Deflection and decoy"]
+[Level "Advanced"]
+[PuzzleRating "2150"]
+[License "CC0 1.0"]
+
+17. Bf4+ Kb6 18. c5+ Kxc5 19. Be3+ *
+
+
+[Event "Tactical exercise 139"]
+[Site "https://lichess.org/training/00VlM"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "1k6/1p2rp1p/1p4b1/1N1B4/2P2R2/3p3P/P2Rr3/2K5 b - - 0 34"]
+[SetUp "1"]
+[Theme "Deflection and decoy"]
+[Level "Advanced"]
+[PuzzleRating "2274"]
+[License "CC0 1.0"]
+
+34... Re1+ 35. Kb2 R7e2 36. Kc3 Rc1+ 37. Kd4 Rxd2 *
+
+
+[Event "Tactical exercise 140"]
+[Site "https://lichess.org/training/00sJ9"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "r3r1k1/p4ppp/2p2n2/1p6/3P1qb1/2NQ2R1/PPB2PP1/R1B3K1 b - - 6 18"]
+[SetUp "1"]
+[Theme "Deflection and decoy"]
+[Level "Advanced"]
+[PuzzleRating "2699"]
+[License "CC0 1.0"]
+
+18... Re1+ 19. Kh2 Rxc1 20. Rxc1 Qh6+ 21. Kg1 Qxc1+ *
+
+
+[Event "Tactical exercise 141"]
+[Site "https://lichess.org/training/0039T"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "1r5r/p3kp2/4p2p/4P3/R4Pp1/6P1/P1P4P/4K2R b K - 2 25"]
+[SetUp "1"]
+[Theme "Defensive tactics"]
+[Level "Beginner"]
+[PuzzleRating "1092"]
+[License "CC0 1.0"]
+
+25... Rb1+ 26. Kf2 Rxh1 27. Rxa7+ Kf8 *
+
+
+[Event "Tactical exercise 142"]
+[Site "https://lichess.org/training/0248u"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "8/8/8/p4p2/2pPkP2/2K5/1P6/8 w - - 1 38"]
+[SetUp "1"]
+[Theme "Defensive tactics"]
+[Level "Beginner"]
+[PuzzleRating "1187"]
+[License "CC0 1.0"]
+
+38. Kxc4 Kxf4 39. d5 Ke5 40. Kc5 f4 41. d6 Ke6 42. Kc6 *
+
+
+[Event "Tactical exercise 143"]
+[Site "https://lichess.org/training/00Gvr"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "8/1b4p1/1k3pPp/4K2P/4PP2/8/8/8 w - - 0 47"]
+[SetUp "1"]
+[Theme "Defensive tactics"]
+[Level "Beginner"]
+[PuzzleRating "1301"]
+[License "CC0 1.0"]
+
+47. Ke6 Bxe4 48. Kf7 *
+
+
+[Event "Tactical exercise 144"]
+[Site "https://lichess.org/training/02HG7"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "5r2/pk2q2p/2p1p3/4Qn2/1P6/8/P4PrP/2R2RK1 w - - 0 31"]
+[SetUp "1"]
+[Theme "Defensive tactics"]
+[Level "Intermediate"]
+[PuzzleRating "1432"]
+[License "CC0 1.0"]
+
+31. Kxg2 Nh4+ 32. Kh1 *
+
+
+[Event "Tactical exercise 145"]
+[Site "https://lichess.org/training/02GU0"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "8/1p6/3k2p1/3P1p1p/1Kr1p2P/P5P1/5P2/8 w - - 0 45"]
+[SetUp "1"]
+[Theme "Defensive tactics"]
+[Level "Intermediate"]
+[PuzzleRating "1503"]
+[License "CC0 1.0"]
+
+45. Kxc4 b6 46. a4 *
+
+
+[Event "Tactical exercise 146"]
+[Site "https://lichess.org/training/01IdQ"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "Q2qr3/1P6/KP6/5k2/8/8/8/8 w - - 1 73"]
+[SetUp "1"]
+[Theme "Defensive tactics"]
+[Level "Intermediate"]
+[PuzzleRating "1615"]
+[License "CC0 1.0"]
+
+73. Qxd8 Rxd8 74. Ka7 *
+
+
+[Event "Tactical exercise 147"]
+[Site "https://lichess.org/training/002Uy"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "8/8/1p6/k7/P7/1KR4r/8/8 b - - 27 64"]
+[SetUp "1"]
+[Theme "Defensive tactics"]
+[Level "Intermediate"]
+[PuzzleRating "1666"]
+[License "CC0 1.0"]
+
+64... Rxc3+ 65. Kxc3 Kxa4 66. Kb2 Kb4 *
+
+
+[Event "Tactical exercise 148"]
+[Site "https://lichess.org/training/00xHQ"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "1r4k1/5p1p/3R2p1/1qN5/1r1Qp3/7P/5PPK/8 w - - 1 36"]
+[SetUp "1"]
+[Theme "Defensive tactics"]
+[Level "Intermediate"]
+[PuzzleRating "1731"]
+[License "CC0 1.0"]
+
+36. Rd8+ Rxd8 37. Qxd8+ Kg7 38. Nd7 *
+
+
+[Event "Tactical exercise 149"]
+[Site "https://lichess.org/training/01ew5"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "8/5p2/4p1p1/1pp1PpP1/P2k1P2/1P4P1/3K4/8 b - - 0 36"]
+[SetUp "1"]
+[Theme "Defensive tactics"]
+[Level "Intermediate"]
+[PuzzleRating "1801"]
+[License "CC0 1.0"]
+
+36... bxa4 37. bxa4 Kc4 38. a5 Kb5 39. Kc3 Kxa5 40. Kc4 Kb6 *
+
+
+[Event "Tactical exercise 150"]
+[Site "https://lichess.org/training/013Kj"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "2r2rk1/pp3p2/4p3/3p2q1/3P4/P1N4Q/1PP5/1R4K1 w - - 0 31"]
+[SetUp "1"]
+[Theme "Defensive tactics"]
+[Level "Intermediate"]
+[PuzzleRating "1839"]
+[License "CC0 1.0"]
+
+31. Kh1 Qg6 32. Rg1 Kg7 33. Rxg6+ *
+
+
+[Event "Tactical exercise 151"]
+[Site "https://lichess.org/training/01Amj"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "8/8/8/2p1K3/p7/1k6/8/2B5 b - - 2 54"]
+[SetUp "1"]
+[Theme "Defensive tactics"]
+[Level "Intermediate"]
+[PuzzleRating "1892"]
+[License "CC0 1.0"]
+
+54... a3 55. Bxa3 Kxa3 56. Kd5 Kb4 *
+
+
+[Event "Tactical exercise 152"]
+[Site "https://lichess.org/training/01iTa"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "8/8/3p4/5k2/2r4B/3pR3/6PK/8 b - - 1 48"]
+[SetUp "1"]
+[Theme "Defensive tactics"]
+[Level "Intermediate"]
+[PuzzleRating "1947"]
+[License "CC0 1.0"]
+
+48... Rxh4+ 49. Kg3 Rd4 50. Re1 d2 51. Rd1 Ke4 52. Kf2 Kd3 *
+
+
+[Event "Tactical exercise 153"]
+[Site "https://lichess.org/training/02DtC"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "8/3R4/p1p1KP2/1pP5/1Pk5/8/8/4r3 w - - 5 67"]
+[SetUp "1"]
+[Theme "Defensive tactics"]
+[Level "Advanced"]
+[PuzzleRating "2022"]
+[License "CC0 1.0"]
+
+67. Kd6 Rf1 68. f7 Kxb4 69. Kxc6 *
+
+
+[Event "Tactical exercise 154"]
+[Site "https://lichess.org/training/00DKr"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "3r1k2/2p1R3/p2p2n1/1p6/1P1P2Q1/7P/5qPK/4R3 b - - 3 42"]
+[SetUp "1"]
+[Theme "Defensive tactics"]
+[Level "Advanced"]
+[PuzzleRating "2120"]
+[License "CC0 1.0"]
+
+42... Nxe7 43. Re4 Ke8 *
+
+
+[Event "Tactical exercise 155"]
+[Site "https://lichess.org/training/01l8G"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "3q2k1/1N3pp1/4p2p/2b1P3/p1p1P3/2B4P/1Q3PP1/6K1 b - - 1 38"]
+[SetUp "1"]
+[Theme "Defensive tactics"]
+[Level "Advanced"]
+[PuzzleRating "2173"]
+[License "CC0 1.0"]
+
+38... Qd1+ 39. Kh2 a3 40. Qa1 Qxa1 41. Bxa1 Bb4 *
+
+
+[Event "Tactical exercise 156"]
+[Site "https://lichess.org/training/01T3Y"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "4k3/p4p2/2b1pPr1/q7/2pP1Q2/8/P1P2PPP/1R4K1 w - - 1 25"]
+[SetUp "1"]
+[Theme "Defensive tactics"]
+[Level "Advanced"]
+[PuzzleRating "2343"]
+[License "CC0 1.0"]
+
+25. Qd6 Rxg2+ 26. Kf1 Rxf2+ 27. Kxf2 Qd2+ 28. Kf1 *
+
+
+[Event "Tactical exercise 157"]
+[Site "https://lichess.org/training/004Ys"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "r4rk1/5pbp/p1n1p1p1/2p3NP/1p1q1B2/3P3Q/PPP3P1/R3R1K1 w - - 3 20"]
+[SetUp "1"]
+[Theme "Defensive tactics"]
+[Level "Advanced"]
+[PuzzleRating "2442"]
+[License "CC0 1.0"]
+
+20. Be3 Qf6 21. Rf1 Qe5 22. hxg6 Qxe3+ 23. Qxe3 *
+
+
+[Event "Tactical exercise 158"]
+[Site "https://lichess.org/training/00GuG"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "8/7p/1KR3k1/8/5p2/5n2/8/8 b - - 1 63"]
+[SetUp "1"]
+[Theme "Defensive tactics"]
+[Level "Advanced"]
+[PuzzleRating "2532"]
+[License "CC0 1.0"]
+
+63... Kf5 64. Kc5 h5 *
+
+
+[Event "Tactical exercise 159"]
+[Site "https://lichess.org/training/01JKz"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "r3r1k1/ppp2ppp/5n2/4q3/8/2Q1B3/PPP4P/2KR2R1 w - - 0 20"]
+[SetUp "1"]
+[Theme "Defensive tactics"]
+[Level "Advanced"]
+[PuzzleRating "2616"]
+[License "CC0 1.0"]
+
+20. Bd4 Qf4+ 21. Kb1 Rad8 22. Rxg7+ Kf8 23. Rgg1 *
+
+
+[Event "Tactical exercise 160"]
+[Site "https://lichess.org/training/01VHY"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "2k5/p1p5/P7/1PP1r3/5p1p/6pP/6P1/2R3K1 w - - 0 40"]
+[SetUp "1"]
+[Theme "Defensive tactics"]
+[Level "Advanced"]
+[PuzzleRating "2766"]
+[License "CC0 1.0"]
+
+40. b6 Kb8 41. b7 Re6 42. Ra1 *
+
+
+[Event "Tactical exercise 161"]
+[Site "https://lichess.org/training/01q4k"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "7k/p4pbp/1p2p1p1/2p1P1P1/2P3qP/PP3b2/5P2/R2Q1K2 w - - 0 33"]
+[SetUp "1"]
+[Theme "Mixed tactics"]
+[Level "Beginner"]
+[PuzzleRating "463"]
+[License "CC0 1.0"]
+
+33. Qd8+ Bf8 34. Qxf8# *
+
+
+[Event "Tactical exercise 162"]
+[Site "https://lichess.org/training/01YDB"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "8/6p1/4k1N1/5R1P/4n1PK/5P2/8/r7 b - - 0 60"]
+[SetUp "1"]
+[Theme "Mixed tactics"]
+[Level "Beginner"]
+[PuzzleRating "583"]
+[License "CC0 1.0"]
+
+60... Rh1# *
+
+
+[Event "Tactical exercise 163"]
+[Site "https://lichess.org/training/02Or9"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "2n2r1k/p1q4p/2P3p1/2Q1b3/3P4/7P/P4PP1/5RK1 w - - 0 25"]
+[SetUp "1"]
+[Theme "Mixed tactics"]
+[Level "Beginner"]
+[PuzzleRating "679"]
+[License "CC0 1.0"]
+
+25. Qxf8# *
+
+
+[Event "Tactical exercise 164"]
+[Site "https://lichess.org/training/01YE9"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "6k1/7p/6p1/1p6/p2pqN2/P3r3/1PP3PP/3QR1K1 b - - 0 35"]
+[SetUp "1"]
+[Theme "Mixed tactics"]
+[Level "Beginner"]
+[PuzzleRating "753"]
+[License "CC0 1.0"]
+
+35... Rxe1+ 36. Qxe1 Qxe1# *
+
+
+[Event "Tactical exercise 165"]
+[Site "https://lichess.org/training/02SY5"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "r1b2rk1/pp1p1ppp/1b4q1/3N4/1P2P3/P4P2/6PP/R2QKB1R w KQ - 2 16"]
+[SetUp "1"]
+[Theme "Mixed tactics"]
+[Level "Beginner"]
+[PuzzleRating "817"]
+[License "CC0 1.0"]
+
+16. Ne7+ Kh8 17. Nxg6+ *
+
+
+[Event "Tactical exercise 166"]
+[Site "https://lichess.org/training/00cl7"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "r5k1/ppp1p1b1/4N1Q1/3pq1Bp/7P/5N2/PPP2rP1/2KR4 b - - 2 17"]
+[SetUp "1"]
+[Theme "Mixed tactics"]
+[Level "Beginner"]
+[PuzzleRating "864"]
+[License "CC0 1.0"]
+
+17... Qxb2# *
+
+
+[Event "Tactical exercise 167"]
+[Site "https://lichess.org/training/00BNd"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "1rr3k1/4ppbp/3p1np1/1b1N4/P2BP3/5P2/P2R2PP/R5K1 w - - 0 22"]
+[SetUp "1"]
+[Theme "Mixed tactics"]
+[Level "Beginner"]
+[PuzzleRating "906"]
+[License "CC0 1.0"]
+
+22. Nxe7+ Kf8 23. Nxc8 *
+
+
+[Event "Tactical exercise 168"]
+[Site "https://lichess.org/training/0198M"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "6rk/p1N2R1p/1n1Q4/2p1p3/8/7P/PPP3PK/4q3 b - - 2 33"]
+[SetUp "1"]
+[Theme "Mixed tactics"]
+[Level "Beginner"]
+[PuzzleRating "942"]
+[License "CC0 1.0"]
+
+33... Qg3+ 34. Kg1 Qxg2# *
+
+
+[Event "Tactical exercise 169"]
+[Site "https://lichess.org/training/00Aae"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "1R6/1P6/4pkp1/5p2/3P4/3KP2p/8/1r6 w - - 0 44"]
+[SetUp "1"]
+[Theme "Mixed tactics"]
+[Level "Beginner"]
+[PuzzleRating "973"]
+[License "CC0 1.0"]
+
+44. Rf8+ Ke7 45. b8=Q Rxb8 46. Rxb8 *
+
+
+[Event "Tactical exercise 170"]
+[Site "https://lichess.org/training/01kih"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "6k1/pp3pp1/1n4p1/2p5/6P1/1B3PKP/PP1r4/4R3 w - - 6 29"]
+[SetUp "1"]
+[Theme "Mixed tactics"]
+[Level "Beginner"]
+[PuzzleRating "1013"]
+[License "CC0 1.0"]
+
+29. Re8+ Kh7 30. Bxf7 *
+
+
+[Event "Tactical exercise 171"]
+[Site "https://lichess.org/training/02WPf"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "8/5pk1/6p1/3P4/3qQ3/2p3pP/2Pr2B1/2R4K b - - 1 36"]
+[SetUp "1"]
+[Theme "Mixed tactics"]
+[Level "Beginner"]
+[PuzzleRating "1047"]
+[License "CC0 1.0"]
+
+36... Rd1+ 37. Qe1 Rxe1+ *
+
+
+[Event "Tactical exercise 172"]
+[Site "https://lichess.org/training/02SDA"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "r2q2rk/1bpnpp2/pp1p1n2/4P1QP/3P4/2NB4/PPP2PP1/R3K2R w KQ - 1 16"]
+[SetUp "1"]
+[Theme "Mixed tactics"]
+[Level "Beginner"]
+[PuzzleRating "1085"]
+[License "CC0 1.0"]
+
+16. Qh6+ Nh7 17. Qxh7# *
+
+
+[Event "Tactical exercise 173"]
+[Site "https://lichess.org/training/02GIh"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "4r1k1/R5p1/1p1qr2p/1P6/2P1p3/3p2P1/3R1P1P/Q5K1 w - - 0 38"]
+[SetUp "1"]
+[Theme "Mixed tactics"]
+[Level "Beginner"]
+[PuzzleRating "1121"]
+[License "CC0 1.0"]
+
+38. Qxg7# *
+
+
+[Event "Tactical exercise 174"]
+[Site "https://lichess.org/training/009f8"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "8/1p4p1/pb2pp1p/3n1k2/3P4/P3BN1P/1P2KPP1/8 w - - 1 27"]
+[SetUp "1"]
+[Theme "Mixed tactics"]
+[Level "Beginner"]
+[PuzzleRating "1149"]
+[License "CC0 1.0"]
+
+27. Nh4+ Ke4 28. f3# *
+
+
+[Event "Tactical exercise 175"]
+[Site "https://lichess.org/training/01gyY"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "8/R1b3r1/8/1pPk4/1P2p3/P3B3/8/4K3 b - - 5 42"]
+[SetUp "1"]
+[Theme "Mixed tactics"]
+[Level "Beginner"]
+[PuzzleRating "1177"]
+[License "CC0 1.0"]
+
+42... Bg3+ 43. Kf1 Rxa7 *
+
+
+[Event "Tactical exercise 176"]
+[Site "https://lichess.org/training/01VmQ"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "5r2/4N3/4b3/2p1k1pp/p1P1p3/1P6/P5PP/3RK3 w - - 0 29"]
+[SetUp "1"]
+[Theme "Mixed tactics"]
+[Level "Beginner"]
+[PuzzleRating "1212"]
+[License "CC0 1.0"]
+
+29. Ng6+ Kf6 30. Nxf8 *
+
+
+[Event "Tactical exercise 177"]
+[Site "https://lichess.org/training/00Us6"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "3r1rk1/p3R2p/2p2p2/1pP5/1n1P1P2/1q4P1/1B2Q2P/2K1R3 w - - 4 33"]
+[SetUp "1"]
+[Theme "Mixed tactics"]
+[Level "Beginner"]
+[PuzzleRating "1253"]
+[License "CC0 1.0"]
+
+33. Qg4+ Kh8 34. Qg7# *
+
+
+[Event "Tactical exercise 178"]
+[Site "https://lichess.org/training/01MOR"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "1k6/1p2R3/2p1B1r1/p1N4p/5r2/8/PPP5/3R3K b - - 3 32"]
+[SetUp "1"]
+[Theme "Mixed tactics"]
+[Level "Beginner"]
+[PuzzleRating "1293"]
+[License "CC0 1.0"]
+
+32... Rh4+ 33. Bh3 Rxh3# *
+
+
+[Event "Tactical exercise 179"]
+[Site "https://lichess.org/training/01nIi"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "r3k2r/p1p1bp2/1np1p2p/2q1P1p1/Q3N3/6B1/PP4PP/R4R1K w kq - 4 19"]
+[SetUp "1"]
+[Theme "Mixed tactics"]
+[Level "Beginner"]
+[PuzzleRating "1339"]
+[License "CC0 1.0"]
+
+19. Nxc5 Nxa4 20. Nxa4 *
+
+
+[Event "Tactical exercise 180"]
+[Site "https://lichess.org/training/01tol"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "4nrk1/2pR2pp/8/p4p2/P5QP/1q6/1B4P1/1K6 w - - 0 28"]
+[SetUp "1"]
+[Theme "Mixed tactics"]
+[Level "Beginner"]
+[PuzzleRating "1380"]
+[License "CC0 1.0"]
+
+28. Rxg7+ Nxg7 29. Qxg7# *
+
+
+[Event "Tactical exercise 181"]
+[Site "https://lichess.org/training/0258R"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "2r1r1k1/pp3ppp/1q2b3/8/8/1BP1nN2/P3Q1PP/3RR2K w - - 8 23"]
+[SetUp "1"]
+[Theme "Mixed tactics"]
+[Level "Intermediate"]
+[PuzzleRating "1424"]
+[License "CC0 1.0"]
+
+23. Qxe3 Qxe3 24. Rxe3 *
+
+
+[Event "Tactical exercise 182"]
+[Site "https://lichess.org/training/00QF0"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "5rk1/4pb2/3p1p1Q/p5p1/P3P2N/1P5P/2r2qPK/3R2R1 w - - 0 31"]
+[SetUp "1"]
+[Theme "Mixed tactics"]
+[Level "Intermediate"]
+[PuzzleRating "1458"]
+[License "CC0 1.0"]
+
+31. Nf5 Qf4+ 32. Kh1 Qxf5 33. exf5 *
+
+
+[Event "Tactical exercise 183"]
+[Site "https://lichess.org/training/01Cqi"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "r3q1r1/1ppn3k/p2p1N1b/3Pp1Bp/1PP4P/5P1Q/P7/2K2RR1 b - - 10 27"]
+[SetUp "1"]
+[Theme "Mixed tactics"]
+[Level "Intermediate"]
+[PuzzleRating "1495"]
+[License "CC0 1.0"]
+
+27... Nxf6 28. Bxh6 Kxh6 *
+
+
+[Event "Tactical exercise 184"]
+[Site "https://lichess.org/training/021Ww"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "8/2kr2p1/5pP1/1p2pP2/pP1NPb2/P4K2/Q2p3r/3R4 b - - 2 42"]
+[SetUp "1"]
+[Theme "Mixed tactics"]
+[Level "Intermediate"]
+[PuzzleRating "1544"]
+[License "CC0 1.0"]
+
+42... Rxd4 43. Qf7+ Rd7 *
+
+
+[Event "Tactical exercise 185"]
+[Site "https://lichess.org/training/00SU7"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "2rqr1k1/B2b1ppp/5n2/8/7Q/3B4/P1P2PPP/R3R1K1 b - - 4 22"]
+[SetUp "1"]
+[Theme "Mixed tactics"]
+[Level "Intermediate"]
+[PuzzleRating "1584"]
+[License "CC0 1.0"]
+
+22... Rxe1+ 23. Rxe1 Qa5 24. Ra1 Qxa7 *
+
+
+[Event "Tactical exercise 186"]
+[Site "https://lichess.org/training/02Smp"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "2r2rk1/pb1nqpp1/1p5p/3N1B2/3Pn3/5N2/PPQ2PPP/2R2RK1 b - - 0 16"]
+[SetUp "1"]
+[Theme "Mixed tactics"]
+[Level "Intermediate"]
+[PuzzleRating "1635"]
+[License "CC0 1.0"]
+
+16... Bxd5 17. Qxc8 Rxc8 18. Rxc8+ Nf8 *
+
+
+[Event "Tactical exercise 187"]
+[Site "https://lichess.org/training/01BeL"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "8/6QR/pr5p/6p1/5p1k/q6P/2P2PPK/8 b - - 7 39"]
+[SetUp "1"]
+[Theme "Mixed tactics"]
+[Level "Intermediate"]
+[PuzzleRating "1680"]
+[License "CC0 1.0"]
+
+39... Qg3+ 40. fxg3+ fxg3+ 41. Kg1 Rb1# *
+
+
+[Event "Tactical exercise 188"]
+[Site "https://lichess.org/training/00hxr"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "r4rk1/pp3pBp/4p3/3p2qB/Q1p5/2PbP3/PP1N1P1P/R3K2R b KQ - 0 15"]
+[SetUp "1"]
+[Theme "Mixed tactics"]
+[Level "Intermediate"]
+[PuzzleRating "1720"]
+[License "CC0 1.0"]
+
+15... Qxh5 16. Qd1 Qxd1+ 17. Rxd1 Kxg7 *
+
+
+[Event "Tactical exercise 189"]
+[Site "https://lichess.org/training/02IwQ"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "r1q2r1k/pppb1Np1/2nb1n1p/4pp2/4P3/1QP3P1/PP1N1PBP/R1B2RK1 b - - 3 13"]
+[SetUp "1"]
+[Theme "Mixed tactics"]
+[Level "Intermediate"]
+[PuzzleRating "1765"]
+[License "CC0 1.0"]
+
+13... Rxf7 14. Qxf7 Be6 15. Qxf6 gxf6 *
+
+
+[Event "Tactical exercise 190"]
+[Site "https://lichess.org/training/02EM7"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "2q5/4Q3/4p1k1/3p2P1/3Pp3/p3P3/5PK1/8 w - - 0 53"]
+[SetUp "1"]
+[Theme "Mixed tactics"]
+[Level "Intermediate"]
+[PuzzleRating "1820"]
+[License "CC0 1.0"]
+
+53. Qf6+ Kh7 54. g6+ Kh6 55. g7+ Kh7 56. Qf8 *
+
+
+[Event "Tactical exercise 191"]
+[Site "https://lichess.org/training/01skO"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "r6k/pp2qr2/4p1Q1/1b1p1p2/3R1R2/2P4P/PP4P1/7K w - - 5 28"]
+[SetUp "1"]
+[Theme "Mixed tactics"]
+[Level "Intermediate"]
+[PuzzleRating "1869"]
+[License "CC0 1.0"]
+
+28. Rh4+ Rh7 29. Rxh7+ Qxh7 30. Qf6+ Kg8 31. Rh4 Qxh4 32. Qxh4 *
+
+
+[Event "Tactical exercise 192"]
+[Site "https://lichess.org/training/01WwV"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "8/8/3K4/4Pk2/p7/1pP5/1P6/8 b - - 1 45"]
+[SetUp "1"]
+[Theme "Mixed tactics"]
+[Level "Intermediate"]
+[PuzzleRating "1916"]
+[License "CC0 1.0"]
+
+45... a3 46. e6 axb2 47. e7 b1=Q *
+
+
+[Event "Tactical exercise 193"]
+[Site "https://lichess.org/training/00dTd"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "3r4/ppp1Q3/1b3P2/3k4/4qp2/P1Pr4/1P3P2/1K2N3 w - - 6 32"]
+[SetUp "1"]
+[Theme "Mixed tactics"]
+[Level "Advanced"]
+[PuzzleRating "1970"]
+[License "CC0 1.0"]
+
+32. Qxd8+ Kc6 33. Nxd3 *
+
+
+[Event "Tactical exercise 194"]
+[Site "https://lichess.org/training/00iQH"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "2r2r2/p4N1k/4q3/3pn1p1/4p1RQ/2P1P2P/PP4P1/5RK1 b - - 0 27"]
+[SetUp "1"]
+[Theme "Mixed tactics"]
+[Level "Advanced"]
+[PuzzleRating "2032"]
+[License "CC0 1.0"]
+
+27... gxh4 28. Ng5+ Kh6 29. Nxe6 Rxf1+ 30. Kxf1 Nxg4 *
+
+
+[Event "Tactical exercise 195"]
+[Site "https://lichess.org/training/02C6o"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "6rk/pR4bp/5q2/8/3p1pQR/7P/PP3P2/7K b - - 1 36"]
+[SetUp "1"]
+[Theme "Mixed tactics"]
+[Level "Advanced"]
+[PuzzleRating "2097"]
+[License "CC0 1.0"]
+
+36... Qc6+ 37. Qg2 f3 38. Qg4 Qxb7 *
+
+
+[Event "Tactical exercise 196"]
+[Site "https://lichess.org/training/02YZG"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "4q2k/pp2B1pp/4K3/2Q1P3/2P5/3r2PP/P7/R6R b - - 8 32"]
+[SetUp "1"]
+[Theme "Mixed tactics"]
+[Level "Advanced"]
+[PuzzleRating "2171"]
+[License "CC0 1.0"]
+
+32... Qd7+ 33. Kf7 Rf3# *
+
+
+[Event "Tactical exercise 197"]
+[Site "https://lichess.org/training/00eGy"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "8/6k1/pp2p3/3pPpp1/PPpP1n1P/2P3K1/2R5/8 b - - 0 39"]
+[SetUp "1"]
+[Theme "Mixed tactics"]
+[Level "Advanced"]
+[PuzzleRating "2249"]
+[License "CC0 1.0"]
+
+39... Nh5+ 40. Kf2 g4 *
+
+
+[Event "Tactical exercise 198"]
+[Site "https://lichess.org/training/00Pgk"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "r2q1rk1/pbp1bp2/1p2pn1Q/5BN1/8/P1N5/1PP3PP/R4RK1 b - - 0 17"]
+[SetUp "1"]
+[Theme "Mixed tactics"]
+[Level "Advanced"]
+[PuzzleRating "2364"]
+[License "CC0 1.0"]
+
+17... Qd4+ 18. Kh1 exf5 *
+
+
+[Event "Tactical exercise 199"]
+[Site "https://lichess.org/training/02I9S"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "1r3rk1/3b1pp1/p1p2b1p/P1Pq4/1P1Np3/2Q1P1R1/1B3P1P/4K1R1 w - - 6 26"]
+[SetUp "1"]
+[Theme "Mixed tactics"]
+[Level "Advanced"]
+[PuzzleRating "2511"]
+[License "CC0 1.0"]
+
+26. Rxg7+ Kh8 27. Nf5 Bxc3+ 28. Bxc3 f6 29. R7g6 Qxf5 30. Rxh6+ Qh7 31. Rxf6 Rxf6 32. Bxf6+ *
+
+
+[Event "Tactical exercise 200"]
+[Site "https://lichess.org/training/01e9g"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "8/7p/1pk3p1/p2p1pP1/P4P1P/1PPK4/8/8 w - - 1 33"]
+[SetUp "1"]
+[Theme "Mixed tactics"]
+[Level "Advanced"]
+[PuzzleRating "2740"]
+[License "CC0 1.0"]
+
+33. Kd4 Kd6 34. c4 dxc4 35. bxc4 Kc6 36. Ke5 Kc5 37. Kf6 Kxc4 38. Kg7 *
+
