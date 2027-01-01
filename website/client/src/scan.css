@@ -1,0 +1,20 @@
+.dialog-body.scan74{display:flex;flex-direction:column;gap:10px;overflow:auto;align-items:stretch}
+.scan74>*{flex:none}.scan74 p{margin:0;line-height:1.35}.scan74 input[hidden]{display:none}
+.scan74 label,.sources74{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.sources74 button,.scan74 select{flex:1;min-height:42px}.sources74 input{width:5em}
+.frame74,.read74{position:relative;width:min(100%,480px);align-self:center}
+.frame74 img{display:block;width:100%}.frame74 svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.read74{aspect-ratio:1;display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(8,1fr)}
+.read74 span{position:relative}.read74 img{width:100%;height:100%;position:absolute;inset:0}.check74{outline:2px solid #ed761c;outline-offset:-2px}
+.grid76{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,155px),1fr));gap:12px}
+.card76{display:grid;gap:6px;align-content:start;min-width:0}
+.card76 .read74{padding:0;border:0;border-radius:5px;overflow:hidden;max-width:265px;justify-self:center}
+.card76 input[type=checkbox]{width:20px;height:20px}
+.card76 select{width:100%;min-width:0;padding:6px}
+.card76 .sources74 button{padding:4px;min-width:56px}
+.scan74 .rights76{font-size:.92em;border-left:3px solid #6998b9;padding-left:10px}
+.guided76 button,.brush76 button{padding:0;min-height:0;position:relative;border-radius:0;color:#182732;font-size:1.25rem}
+.guided76 img,.brush76 img{width:90%;height:90%;position:absolute;inset:5%}
+.brush76{display:grid;grid-template-columns:repeat(6,1fr);gap:3px}
+.brush76 button{height:44px;background:#dce8ef}
+.scan74 button[aria-pressed=true]{outline:3px solid #2b81be;outline-offset:-3px}

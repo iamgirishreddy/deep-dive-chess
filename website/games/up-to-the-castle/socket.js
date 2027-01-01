@@ -61,7 +61,7 @@ function openSocket(){
 }
 async function call(data){
  const ws=await openSocket(),id=++nextId,then=Date.now()
- const auth=['join'].includes(data.op)?undefined:coachKey
+ const auth=data.op==='join'||race?.host===false&&['sync','leave'].includes(data.op)?undefined:coachKey
  let handle
  try{
  const o=await new Promise((resolve,reject)=>{

@@ -41,3 +41,35 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #2d
 .actions .open-board:hover{background:#113f87}
 .hero .actions{gap:10px 25px}
 @media(max-width:640px){.hero .actions .open-board{min-height:46px;padding:0 13px}.hero .actions{gap:6px 14px}.hero .actions .play{width:158px;margin:0}}
+
+header .bar>nav{gap:clamp(12px,1.55vw,24px)}
+.hero .actions{gap:10px 14px}
+.games-link{border:1px solid #1759bb;border-radius:10px;display:inline-flex;align-items:center;padding:0 16px;min-height:54px;color:#154e9f;background:#ffffffb0}
+.games-link:hover{background:#fff}
+.arcade{padding:42px 0;border-bottom:1px solid #d4deed}
+.arcade>div:first-child{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.arcade h2{font-size:clamp(24px,3vw,34px);margin:0}
+.arcade>div:first-child a{white-space:nowrap;font-size:15px;font-weight:650}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:20px}
+.tiles a{display:flex;align-items:center;gap:12px;background:#f2f6fc;border:1px solid #dbe6f4;border-radius:15px;padding:17px 12px;text-decoration:none;font-size:14px;color:#455d77;line-height:1.4}
+.tiles strong{display:block;font-size:18px;margin-bottom:6px}
+.tiles a:hover,.tiles a:focus-visible{border-color:#1759bb}
+.tiles img{background:#bdd8ed;border-radius:12px;padding:4px;flex:none}
+.tiles a:nth-child(2) img{background:#fee3ac}.tiles a:nth-child(3) img{background:#b8e2d7}.tiles a:last-child img{background:#e0d7fb}
+@media(max-width:1080px){.tiles{grid-template-columns:1fr 1fr}header .bar>nav a{font-size:14px}}
+@media(max-width:640px){.games-link{min-height:46px;padding:0 10px}.hero .actions{font-size:14px;gap:8px}.tiles{grid-template-columns:1fr}.tiles a{padding:12px}.arcade{padding:26px 0}}
+
+header nav a,footer nav a,.brand,.actions a,.arcade a,.social a,
+header nav a:hover,footer nav a:hover,.brand:hover,.actions a:hover,.arcade a:hover,.social a:hover{ text-decoration:none }
+header nav a:hover,footer nav a:hover,.brand:hover{color:#8fdcfb}
+.social a,.arcade>div:first-child a{font-weight:600}
+.social a:hover,.arcade>div:first-child a:hover{color:#0a3979}
+header a:focus-visible,footer a:focus-visible,.actions a:focus-visible,.arcade a:focus-visible,.social a:focus-visible{outline:3px solid #559ce8;outline-offset:4px}
+footer nav a,header nav a{white-space:nowrap}
+footer nav{display:grid;grid-template-columns:repeat(4,max-content);gap:12px 24px}
+@media(max-width:640px){footer nav{grid-template-columns:repeat(2,max-content);gap:12px 30px}.social{gap:10px 20px;font-size:15px}}
+@media(min-width:1001px) and (max-width:1140px){header .bar>nav{gap:12px}header .brand{font-size:18px;gap:8px}}
+.arcade .tiles img{width:44px;height:44px;flex:0 0 44px;object-fit:contain}
+.arcade .tiles a{min-width:0;overflow-wrap:normal}
+.arcade .tiles span{min-width:0;flex:1}
+@media(min-width:1081px) and (max-width:1200px){.arcade .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}

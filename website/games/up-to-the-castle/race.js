@@ -226,7 +226,8 @@ function renderReport(){
  }
 }
 $('openLibrary').onclick=library
-function lockAccess(){
+async function lockAccess(){
+ try{await castleAccount('logout')}catch{alert('Sign out failed. Try again.');return}
  sessionStorage.removeItem('castleHostV7');sessionStorage.removeItem('castleRoomV7')
  location.replace('/games/up-to-the-castle/')
 }
@@ -236,8 +237,57 @@ function unlock(admin=false){
  coach=true;$('home').classList.remove('locked')
  $('coachLogin').hidden=true;$('insights').hidden=!admin
 }
-$('coachLogin').onclick=e=>{
+async function castleAccount(op,data={}){
+ const response=await fetch('/.netlify/functions/account',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({op,...data})})
+ const value=await response.json()
+ if(!response.ok)throw Error(value.error||'Sign in again.')
+ return value
+}
+let castleAuthAttempt=0
+$('coachLogin').onclick=async e=>{
  e.preventDefault()
+ const attempt=++castleAuthAttempt
+ roomBox('Host a race','<p>Hosts sign in with Google. Racers only need a room code.</p><div id="castleGoogle" style="display:flex;justify-content:center"></div><p id="err" role="alert">Checking access…</p>')
+ const panel=$('castleGoogle'),err=$('err')
+ const active=()=>attempt===castleAuthAttempt&&panel.isConnected
+ action('Back',()=>{castleAuthAttempt++;home()})
+ try{
+ coachKey=''
+ const service=await call({op:'role'})
+ if(!active())return
+ if(!service.google){legacyCastleAccess();return}
+ const {user,client}=await castleAccount('status')
+ if(!active())return
+ err.textContent=''
+ if(!user){
+ if(!window.google?.accounts?.id)await new Promise((resolve,reject)=>{
+ const script=document.createElement('script')
+ script.src='https://accounts.google.com/gsi/client'
+ script.onload=resolve;script.onerror=()=>reject(Error('Allow Google sign-in in this browser and try again.'))
+ document.head.append(script)
+ })
+ if(!active())return
+ google.accounts.id.initialize({client_id:client,callback:async({credential})=>{
+ if(!active())return
+ try{await castleAccount('login',{credential});if(active())$('coachLogin').click()}catch(e){err.textContent=e.message}
+ }})
+ google.accounts.id.renderButton(panel,{theme:'outline',size:'large'})
+ return
+ }
+ action('Sign out',lockAccess)
+ if(user.disabled)throw Error('Hosting is suspended. Contact Deep Dive Chess.')
+ if(wantsOwner&&!user.owner)throw Error('Only admins can open insights.')
+ const {ticket}=await castleAccount('castleTicket')
+ if(!active())return
+ coachKey='G:'+ticket
+ const status=await call({op:'role'})
+ if(!active())return
+ if(!status.coach||wantsOwner&&!status.admin)throw Error('Sign in again to host.')
+ sessionStorage.castleHostV7=coachKey
+ unlock(status.admin);home();if(wantsOwner)insights();else setup(true)
+ }catch(e){if(active()){coachKey='';err.textContent=e.message}}
+}
+function legacyCastleAccess(){
  roomBox('Coach access','<p>Enter your private coach or owner key. Players only need a room code.</p><input type="password" id="coachPass" placeholder="Coach key" autocomplete="off"><p id="err"></p>')
  action('Back',home)
  action('Unlock',async()=>{
@@ -249,11 +299,11 @@ $('coachLogin').onclick=e=>{
 }
 const panelName=new URLSearchParams(location.search).get('panel'),wantsOwner=panelName==='insights',wantsHost=panelName==='host'||wantsOwner
 $('insights').onclick=insights
-if(coachKey)call({op:'role'}).then(status=>{
+if(coachKey&&!code)call({op:'role'}).then(status=>{
  if(status.coach&&(!wantsOwner||status.admin)){unlock(status.admin);if(wantsHost&&!code&&!sessionStorage.castleRoomV7){home();wantsOwner?insights():setup(true)}}
- else if(wantsHost)$('coachLogin').click()
+ else if(wantsHost&&!code&&!sessionStorage.castleRoomV7)$('coachLogin').click()
 }).catch(()=>{if(wantsHost)$('coachLogin').click()})
-else if(wantsHost)$('coachLogin').click()
+else if(wantsHost&&!code&&!sessionStorage.castleRoomV7)$('coachLogin').click()
 $('options').onclick=()=>setup(true,'',false,true)
 $('start').onclick=()=>setup(true,'',false,true)
 const fullButton=$('fullScreen')

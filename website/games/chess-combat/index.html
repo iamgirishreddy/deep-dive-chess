@@ -1,0 +1,55 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Chess Combat · Deep Dive Chess</title><link rel="stylesheet" href="combat.css?v=4"><script defer src="../up-to-the-castle/kit.js"></script><script defer src="account.js?v=4"></script><script defer src="combat.js?v=4"></script></head>
+<body><header><a href="/games/">‹ &nbsp; Chess Activity</a><strong>CHESS <em>COMBAT</em></strong><button id="sound">Sound on</button></header>
+<main><div id="side"><section id="stage"><div id="hud"><div><b id="left">Azure Knight</b><i><u></u></i></div><strong id="vs">VS</strong><div><b id="right">Ember Rook</b><i><u></u></i></div></div>
+<svg viewBox="0 0 720 330" id="scene" aria-label="Azure Knight faces Ember Rook on a moonlit bridge" role="img">
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#10132f"/><stop offset=".46" stop-color="#574182"/><stop offset=".82" stop-color="#f08984"/><stop offset="1" stop-color="#ffd69b"/></linearGradient>
+<linearGradient id="floor" x2="0" y2="1"><stop stop-color="#6b5688"/><stop offset="1" stop-color="#191733"/></linearGradient>
+<radialGradient id="halo"><stop stop-color="#fff7ad"/><stop offset="1" stop-color="#ff8e8900"/></radialGradient>
+<g id="spire"><path d="M0 0h60v180H0zM-12 0L8-11l22-53 22 53L72 0ZM29-53V-95h2v42" fill="currentColor"/><path fill="#ffb383" d="M13 15h5v19h-5zm15 0h5v19h-5zm15 0h5v19h-5z"/><path fill="#d15a81" d="M31-93l38 9-38 6z"/></g>
+<g id="castle" color="#342655"><use href="#spire" transform="translate(2 164)"/><use href="#spire" transform="translate(75 185) scale(.58)"/><use href="#spire" transform="translate(265 227) scale(.46)"/><path fill="currentColor" d="M0 218H120v-8h15v8h23v-8h15v8h23v-8h15v8h23v-8h15v8h21v48H0z"/></g>
+<g id="fighter" stroke="#130f2b" stroke-width="4" stroke-linejoin="round">
+<path fill="var(--mid)" d="M-19-98Q-53-90-70-62T-125-24L-86-28-97-13Q-40-13-17-43Z"/><path stroke="none" fill="var(--light)" d="M-31-83Q-76-25-105-32Q-56-37-31-83"/>
+<path fill="#23203d" d="M-24-53L-43-15l23 7 24-23 16 21 23-5-14-41Z"/>
+<path fill="var(--mid)" d="M-42-30l23 7-3 20h-35q-2-9 12-14ZM14-23l25-7 3 14q14 1 14 13H17Z"/>
+<path fill="var(--light)" d="M-43-29l24 4-1 7-24-4zM14-25l26-6 2 7-27 6Z"/>
+<path fill="var(--mid)" d="M-33-94Q0-113 32-91L22-46H-23Z"/><path fill="var(--light)" d="M-28-92L3-84 30-95 26-76 4-61-24-75Z"/>
+<path fill="#ffbf51" d="M-25-56H26L29-46H-28ZM4-87l9 11-9 11-9-11Z"/>
+<path fill="var(--mid)" d="M-42-81l-12 22 11 14 19-10 1-24zM25-83l21 13 15-6 7 21-27 9-19-14"/>
+<path fill="var(--light)" d="M-24-94q-29-9-35 18l26 12 16-13ZM21-94q28-5 30 16l-21 13-14-14Z"/>
+<path fill="#262242" d="M-54-57l17-6 9 15-16 9ZM47-73l19-6 8 16-17 9Z"/>
+<g class="blade"><path fill="#f6ffff" d="M60-80l24-58 13-14 1 21-28 56Z"/><path fill="var(--light)" stroke="none" d="M95-142L68-79l-5-2z"/><path fill="#ffd177" d="M49-87l35 15-5 8-35-15Z"/></g>
+<path fill="var(--mid)" d="M-27-106Q-39-147 0-151Q38-151 39-116L28-91 4-84-22-93Z"/>
+<path fill="#151228" d="M-10-119L34-123 35-110 13-98-10-106Z"/>
+<path fill="#fff9b7" stroke="none" d="M-4-115L16-111Q8-101-4-115M33-117l-11 6q9 4 11-6"/>
+<path fill="var(--light)" d="M-29-119Q-33-150 0-151Q31-150 39-123L18-117-6-121-7-98-22-91Z"/>
+<path fill="var(--mid)" d="M-9-101l27 4 16-9-3 17-14 8-24-6Z"/><path stroke-width="3" d="M8-96v9m8-10v10m8-12v9"/>
+</g></defs>
+<path fill="url(#sky)" d="M0 0H720V330H0z"/><circle cx="360" cy="146" r="160" fill="url(#halo)"/><circle cx="360" cy="146" r="63" fill="#fff1c1"/>
+<path fill="#ffc1b3" opacity=".55" d="M108 133l227 3-147 4zm241 20 276-6-147 9zm-144 19 203-2-92 6z"/>
+<path fill="#765182" d="M0 210l186-76 76 91 64-37 42 26 90-62 53 57 88-90 121 84v77H0Z"/>
+<use href="#castle"/><use href="#castle" transform="translate(720 0) scale(-1 1)"/>
+<path fill="#211a3a" d="M0 245h720v85H0z"/><path fill="url(#floor)" stroke="#f5afab" stroke-width="3" d="M-3 252H723V317H-3Z"/>
+<path stroke="#241e44" stroke-width="3" opacity=".65" d="M0 273h720M0 299h720M360 253v63m-85-63-55 63m-30-63L80 316m25-63L-6 296m451-43 55 63m30-63 110 63m-25-63 111 43"/>
+<g id="stars"></g>
+<g transform="translate(175 282)" class="blue"><ellipse rx="76" ry="11" fill="#120f28aa"/><g id="a"><g class="idle"><use href="#fighter"/><path stroke="#10132c" stroke-width="4" fill="#39e4f1" d="M-1-143Q-29-191-73-151l19-3-27 36q46-5 56-27l12 9Z"/><path fill="#ffdc8f" d="M-12-142l8-12 14 3-2 12Z"/></g></g></g>
+<g transform="translate(545 282) scale(-1 1)" class="red"><ellipse rx="76" ry="11" fill="#120f28aa"/><g id="b"><g class="idle"><use href="#fighter"/><path fill="#d9374e" stroke="#10132c" stroke-width="4" d="M-25-137l-11-29 16-2 4 11 10-1-1-12h15l2 12 10 1 3-11 14 2-9 29Z"/><path fill="#ffdf89" d="M-24-143h51v6h-51z"/></g></g></g>
+</svg><div id="hit"></div></section><div id="stand" hidden></div></div>
+<section id="panel"><div id="home"><small>DEEP DIVE CHESS</small><h1>CHESS<br><em>COMBAT</em></h1><p>Race the clock. Solve full lines to strike.</p>
+<div id="gate"></div><div class="choices"><button id="solo">Solo battle</button><button id="join">Join battle</button><button id="create">Create battle</button><button id="top">World top 20</button></div>
+<div id="setup" hidden>
+<label id="roleRow">Your role<select id="role"><option value="host">Host only</option><option value="play">Play and host</option></select></label>
+<label id="kindRow">Competition<select id="kind"><option value="free">Free-for-all</option><option value="teams">Team A vs B</option></select></label>
+<label id="codeRow">Room code<input id="code" inputmode="numeric" maxlength="6" placeholder="6 digits"></label>
+<label id="nickRow">Nickname<input id="nick" maxlength="18" placeholder="Auto if blank"></label>
+<label id="wishRow">If teams<select id="wish"><option value="">Any team</option><option value="A">Prefer A</option><option value="B">Prefer B</option></select></label>
+<label id="levelRow">Difficulty<select id="level"></select></label>
+<label id="lengthRow">Minutes<select id="minutes"><option>1</option><option>2</option><option selected>3</option><option>5</option><option>10</option></select></label>
+<label id="roundRow">Format<select id="rounds"><option value="1">Single battle</option><option value="3">3 rounds</option></select></label>
+<label id="fighter">Fighter<select id="hero"></select></label>
+<label id="ranking"><input id="publish" type="checkbox">Show my best solo round with my game nickname</label>
+<p id="about"></p><button class="gold" id="play"></button></div>
+<p id="msg" role="status"></p><button id="history">History</button> <button id="duel">Pass &amp; play</button><br><a class="credits" href="../about.html">Credits</a> · Lichess puzzles · CC0</div>
+<div id="game" hidden><div id="bar"><b id="turn"></b><span id="time"></span><button id="pause" aria-label="Pause">Ⅱ</button></div><div id="board"></div><div id="note" role="status"></div><div id="tools"><span id="combo"></span><button id="pass">Skip puzzle</button></div></div>
+<div id="end" hidden></div></section></main>
+<dialog id="modal"></dialog></body></html>

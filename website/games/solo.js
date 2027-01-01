@@ -13,7 +13,7 @@ function redraw(){
  for(const [i,b] of [...get('grid').children].entries()){
   const at=path.indexOf(i),placed=at>=0,show=tour?last===i:placed
   b.className=[(i+(i>>3))%2?'dark':'',tour&&placed?'visited':'',tour&&last===i?'current':'',!tour&&bad.includes(i)?'bad':'',hints&&tour&&path.length&&moves.includes(i)?'good':''].join(' ')
-  b.innerHTML=show?'<img alt="" src="/games/up-to-the-castle/pieces/w'+(tour?'N':'Q')+'.svg">':placed?at+1:''
+  b.innerHTML=show?'<img alt="" src="/games/up-to-the-castle/pieces/w'+(tour?'n':'q')+'.svg">':placed?at+1:''
   b.setAttribute('aria-label','abcdefgh'[i%8]+(8-(i>>3))+(show?tour?' knight':' queen':placed?' visited':'')+(tour&&moves.includes(i)?' available':''))
  }
 }

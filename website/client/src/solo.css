@@ -1,0 +1,7 @@
+.room80:has(.solo84){display:flex;flex-direction:column;overflow:hidden;background:#11243a;padding-bottom:env(safe-area-inset-bottom,0px)}
+.room80:has(.solo84) .bar80{flex:none}
+.room80 .body80:has(.solo84){width:100%;max-width:none;flex:1;min-height:0;margin:0;padding:0;overflow:hidden}
+.solo84{display:block;width:100%;flex:1;min-height:0;border:0;background:#11243a}
+.pack84{padding:24px;display:grid;gap:14px;background:#fff;border-radius:16px;color:#142e44;margin:28px auto;max-width:440px;line-height:1.5}
+.pack84 strong{font-size:23px}.pack84 button{background:#0c5185;color:white;padding:16px;border-radius:10px}
+@supports not selector(:has(*)){.solo84{position:fixed;inset:64px 0 0;height:calc(100% - 64px)}}

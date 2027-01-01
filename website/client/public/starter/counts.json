@@ -1,0 +1,30 @@
+{
+  "legends": {
+    "name": "Legendary Players",
+    "count": 111
+  },
+  "tactics": {
+    "name": "Tactical Training",
+    "count": 200
+  },
+  "endings": {
+    "name": "Essential Endgames",
+    "count": 30
+  },
+  "worlds": {
+    "name": "World Championships",
+    "count": 37
+  },
+  "openings": {
+    "name": "Opening Fundamentals",
+    "count": 30
+  },
+  "skills": {
+    "name": "Calculation Practice",
+    "count": 600
+  },
+  "finishes": {
+    "name": "Games to Checkmate",
+    "count": 100
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "private": true,
+  "dependencies": {
+    "@netlify/blobs": "11.1.15",
+    "chessops": "0.15.0",
+    "google-auth-library": "11.4.1"
+  },
+  "name": "ddc-website",
+  "scripts": {
+    "build": "node validate.mjs && npm --prefix client ci --include=dev --no-audit --no-fund && npm --prefix client run build && node assemble.mjs && npm test",
+    "test": "node verify.mjs"
+  }
+}

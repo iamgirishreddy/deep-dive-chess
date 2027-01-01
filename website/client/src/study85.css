@@ -1,0 +1,29 @@
+.app-shell header button.brand:enabled, :root[data-theme=dark] .app-shell header button.brand:enabled{
+ box-sizing:border-box;min-width:40px;width:auto;min-height:40px;height:auto;padding:6px 10px;
+ border:1px solid #759fcb80;background:#203e60;border-radius:11px;justify-content:center;gap:7px;color:#f4f9ff;line-height:1.15
+}
+.app-shell header button.brand:enabled:active{background:#365e88}
+@media(max-width:460px){.app-shell header button.brand:enabled b{font-size:14px}.brand-end{display:none}}
+@media(max-width:350px){.app-shell header button.brand b{display:none}}
+.app-shell .tools-sheet .tool-grid section[data-group]>div{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.app-shell .tools-sheet .tool-grid section[data-group] button{display:flex;align-items:center;justify-content:flex-start;gap:7px;min-width:0;text-align:left;min-height:46px;padding:7px;font-size:.88rem;line-height:1.2;word-break:normal;overflow-wrap:normal;border-radius:10px}
+.app-shell .tools-sheet .tool-grid section button span{flex:none;display:grid;place-items:center;width:24px;height:26px}
+.tools-sheet .tool-grid h3{font-size:.91rem;padding-top:4px}
+@media(max-width:350px){.app-shell .tools-sheet .tool-grid section[data-group] button{font-size:13px;gap:4px;padding:4px}}
+.leela85:focus{outline:2px solid #589deb;border-radius:8px}
+.training85{display:grid;gap:10px;grid-template-columns:minmax(0,1fr);overflow-wrap:anywhere}
+.training85 details>*:not(summary){width:100%;margin-top:8px}
+.training85 .squares85{width:min(100%,55dvh);aspect-ratio:1;justify-self:center;display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(8,1fr);border-radius:6px;overflow:hidden}
+.app-shell .training85 .squares85 button{display:grid;place-items:center;border:0;padding:0;min-height:0;min-width:0;height:100%;width:100%;border-radius:0;background:#e0edf7!important}
+.app-shell .training85 .squares85 button:is(:nth-child(16n+2),:nth-child(16n+4),:nth-child(16n+6),:nth-child(16n+8),:nth-child(16n+9),:nth-child(16n+11),:nth-child(16n+13),:nth-child(16n+15)){background:#829ebc!important}
+.app-shell .training85 .squares85 button[aria-pressed=true]{box-shadow:inset 0 0 0 4px #ffc74d}
+.squares85 img{width:92%;height:92%;pointer-events:none}
+@media(max-width:380px){header .boards78 .boardsLabel85{display:none}}
+.training85 label:has(input[type=checkbox]){display:flex;align-items:center;gap:8px;font-size:.89rem}.training85 input[type=checkbox]{width:19px;min-width:19px;height:19px}
+.training85 .progress86{display:grid;gap:8px;border:1px solid #809bbc80;border-radius:12px;padding:12px}.training85 select,.training85 input{min-width:0;max-width:100%}.training85 details>small{display:block;line-height:1.4}
+.training85 .choices86{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.app-shell .training85 label:has(select){display:grid;gap:4px;font-size:.85rem;font-weight:600;min-width:0}
+.app-shell .training85 label select{width:100%;height:42px;padding:6px 9px;border-radius:9px;font:inherit;text-overflow:ellipsis}
+:root[data-theme=dark] .app-shell .training85 label select{background:#203959;color:#f1f7ff;border-color:#567797;color-scheme:dark}
+.training85 details>summary{padding:5px 0;cursor:pointer}
+.training85 .progress86 strong{font-size:.91rem}

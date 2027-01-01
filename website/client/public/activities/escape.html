@@ -1,0 +1,788 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><title>The Great Escape · Deep Dive Chess</title><style>*{box-sizing:border-box} [hidden]{display:none!important}body{margin:0;background:radial-gradient(ellipse at 72% 24%,#233952,#091427 70%);color:#ffefd1;font:16px/1.45 system-ui,sans-serif;min-height:100dvh;display:grid;place-items:center}main{display:grid;grid-template-columns:minmax(310px,370px) auto;gap:clamp(20px,5vw,85px);align-items:center;padding:18px}aside{min-width:0}header,footer,.line,#pieces{display:flex;align-items:center;justify-content:space-between;gap:8px}header,.tag{font-size:12px;letter-spacing:2px;color:#66dfd3}a{color:#8ff4df;text-underline-offset:4px}header a{font:600 15px system-ui;letter-spacing:0;text-decoration:none}h1{font:700 clamp(37px,4.2vw,62px)/1 Georgia;letter-spacing:-2px;margin:28px 0 14px}i{color:#ffbf71}h2{font-size:19px;margin:14px 0 9px}p,#thanks{color:#c1d2e5;font-size:15px;margin:12px 0}button,select{font:inherit;font-weight:650;color:#fff3dd;background:#192e49;border:1px solid #435774;border-radius:12px;cursor:pointer;padding:11px;touch-action:manipulation}button:hover,button:focus-visible,button[aria-pressed=true]{border-color:#79efdc;background:#245161}#pieces button{flex:1;font-size:12px;padding:7px 1px}#pieces img{display:block;width:38px;margin:auto}#rule,#record{color:#82e5d5;font-size:14px;min-height:21px}label{font-size:14px}select{display:block;width:100%;margin-top:4px}.line>*{flex:auto;min-width:0}.line b:last-child{text-align:right}.tick{display:flex;align-items:center;gap:7px;margin:15px 0}input{accent-color:#70dfd6;width:18px;height:18px}.go{width:100%;background:#ffbf71;color:#182539;border:0;padding:14px;font-size:18px;box-shadow:inset 0 -4px #dc8e4d}.go:hover,.go:focus-visible{background:#ffda99}footer button,#menu{font-size:14px;background:none;border:none;padding:10px 0;color:#adbed7}footer{border-top:1px solid #ffffff25;margin-top:14px}
+section{position:relative;width:min(56vw,71dvh,670px);overflow:hidden;border-radius:22px;box-shadow:0 12px 45px #0006;background:#132438}canvas{display:block;width:100%;aspect-ratio:600/780;touch-action:none;outline:none;cursor:pointer}#notice{position:absolute;top:3%;left:50%;transform:translateX(-50%);border-radius:24px;background:#071932e8;width:max-content;max-width:94%;padding:7px 16px;pointer-events:none;font-size:14px;text-align:center;font-weight:650}#notice:empty{display:none}#panel{position:absolute;inset:0;background:#061126ab;display:grid;place-items:center;overflow:auto;padding:12px}article{padding:24px;border:1px solid #99c9db66;border-radius:18px;background:#102138;width:min(100%,380px);text-align:center}article h2{font:700 30px Georgia}.meter{height:8px;border-radius:9px;background:#274367;overflow:hidden;margin:20px 0 10px}#progress{background:#67e5c8;height:100%}#topic{font:700 30px Georgia}
+@media(max-width:800px),(orientation:portrait){
+main{display:flex;flex-direction:column;width:min(100%,540px);padding:12px;gap:10px}aside{width:100%}h1{margin:12px 0;font-size:36px}p{margin:6px 0}section{width:min(100%,64dvh)}footer{margin:5px 0}#rule{margin:6px 0}.tick{margin:8px 0}body.active header,body.active h1,body.active footer,body.active #tip,body.active #topic{display:none}body.active main{padding:4px 8px;gap:6px}#flight{display:grid;grid-template-columns:1fr auto;gap:6px;font-size:12px;align-items:center}#flight .line:last-child{grid-area:1/2/4/3}#flight button{padding:10px 7px}.tag{letter-spacing:1px;font-size:11px}.meter{margin:0}body.active section{width:min(100%,calc((100dvh - 85px)*.769))}article{padding:14px}article p,#thanks{font-size:14px}body:not(.active) section{order:-1;height:19dvh}body:not(.active) canvas{transform:translateY(-6%)}body:not(.active) #notice{display:none}
+}
+@media(orientation:landscape) and (max-height:580px){body.active main{display:grid;grid-template-columns:1fr auto;width:100%;padding:5px 16px}body.active section{width:74dvh}body.active #flight{display:block}body.active #topic,body.active #tip{display:block;font-size:15px}.meter{margin:10px 0}article{padding:10px}article h2{font-size:20px}}
+
+.legend{display:flex;gap:16px;font-size:14px;font-weight:650;margin:16px 0 22px}
+.legend span:first-child{color:#76f2db}.legend span:nth-child(2){color:#ff9388}.legend span:last-child{color:#ffcb70}
+
+#progress{transition:width .16s ease}#notice{font-variant-numeric:tabular-nums}
+#pieces button[aria-pressed=true]{box-shadow:inset 0 -3px #6ae6d7}
+@media(max-width:800px),(orientation:portrait){.legend{display:none}}
+@media(prefers-reduced-motion:reduce){#progress{transition:none}}
+#nick{display:block;width:100%;padding:12px;border:1px solid #435774;background:#192e49;color:#fff;border-radius:12px;margin-top:4px;height:46px;font:16px system-ui}#nick::placeholder{color:#bbc9df}#setup .line label{width:50%}#leaders{flex:0 0 auto;font-size:14px;padding:7px 14px}.fine,#stats,#status{font-size:13px;color:#a7c3da}#stats{margin:10px 0;color:#95e8db;white-space:pre-line}#real{display:block;text-decoration:none;margin:12px 0}#results button,#results~#primary{padding:9px;font-size:14px}#results:not([hidden])~#primary{background:#223b53;box-shadow:none;color:#fef0d7;margin-top:8px}#credit{display:block;text-align:left;font-size:11px;color:#a6b7cf;margin-top:10px}#panel{align-items:safe center}article{max-width:100%;margin:auto}article h2{margin:6px auto}dialog{background:#11243a;color:#ffefd1;border:1px solid #49617a;border-radius:18px;width:min(94%,410px);max-height:85dvh}dialog::backdrop{background:#020c1dcc}ol{padding-left:32px}li{padding:6px 0;border-bottom:1px solid #ffffff1c;font-size:14px}li b{float:right;color:#80e6cc}#status{display:block;overflow-wrap:anywhere}#submit{margin-top:8px}button:disabled{opacity:.6}#notice{font-size:13px}#panel #menu{display:block;margin:auto}
+@media(max-width:480px){article h2{font-size:23px}#real{font-size:16px;padding:11px}#panel{padding:5px}article{padding:10px}#credit{margin:2px}#stats{font-size:12px;margin:5px 0}#panel p{font-size:13px}}
+#real{border-radius:12px;text-align:center}#credit a,#real{font-variant-emoji:text}#panel article{min-width:0}#chapter{line-height:1.3}#notice{transition:opacity .3s}
+#record{white-space:pre-line}#demo{background:none;color:#92eadd;font-size:14px;padding:7px 12px;margin-top:6px}.wake{display:block;margin:12px auto 20px;filter:drop-shadow(0 0 6px #ffe3a2);animation:step 1.5s ease-in-out both}@keyframes step{0%{transform:translateY(-9px) scale(.76)}60%,100%{transform:translateY(10px) scale(1.18)}}@media(prefers-reduced-motion:reduce){.wake{animation:none}}
+#panel{background:rgba(3,11,25,.68);padding:10px}
+article,dialog{background:linear-gradient(165deg,#1a344c,#0e2035 63%);border:1px solid #688498;border-radius:22px;box-shadow:0 16px 40px #02091270}
+article{position:relative;width:min(100%,398px);padding:22px}
+#dismiss,#close{border:0;color:#e6f1ff;background:#ffffff0e;border-radius:50%;height:38px;width:38px;font:26px/1 system-ui;padding:0;flex:none}
+#dismiss{position:absolute;right:9px;top:9px}
+#dismiss:hover,#close:hover{background:#31546f}
+#label{padding:0 24px;letter-spacing:.7px;font-size:12px;text-transform:uppercase;color:#8be9d4}
+article #result{font:700 34px/1.05 Georgia;margin:14px 0 8px}
+#message{line-height:1.45;margin:8px auto;color:#dfebf8;text-wrap:balance}
+#stats:has(div){display:grid;grid-template-columns:repeat(3,1fr);margin:16px 0 12px;gap:4px;border-radius:12px;background:#07192c88;padding:10px 4px;color:#b3cee0;font-size:12px}
+#stats div+div{border-left:1px solid #ffffff20}
+#stats strong{display:block;color:#fff1d6;font-size:19px;line-height:1.25;font-variant-numeric:tabular-nums}
+#stats small{grid-column:1/-1;color:#82edd2;font-size:12px}
+#results #real{background:#ffc372;box-shadow:inset 0 -3px #d89244;margin:10px 0 6px;font-size:17px;color:#17263c;padding:13px 4px}
+#results #real:hover{background:#ffda9d}
+#results .line button{background:transparent;color:#9beddc;border:none;font-weight:550;min-height:40px}
+#results .line button:hover{background:#ffffff0c}
+#results:not([hidden])~#primary{border:1px solid #45617d;background:#19324c;margin:3px 0;min-height:42px}
+#panel #menu{color:#dae4f4}
+#credit{border-top:1px solid #ffffff1a;padding-top:9px;margin-top:4px;color:#adbed5}
+@media(max-width:500px),(max-height:680px){
+#panel{padding:6px}article{padding:14px}#label{font-size:10px;letter-spacing:.3px}
+article #result{font-size:27px;margin:9px 0 4px}
+#stats:has(div){margin:8px 0;padding:6px 0}
+#results #real{font-size:16px;padding:11px 2px;margin:6px 0 1px}
+#panel #menu{padding:7px 0}#credit{padding-top:5px}
+}
+.boost{color:#8af0df;background:#153747;border-color:#357277}
+#boost,#apply,#export{width:100%;margin:9px 0}
+#retune{width:100%;margin:3px 0}
+#booster{padding:20px;border-color:#477680}
+#booster .x{padding:0;border:0;background:#ffffff12;border-radius:50%;flex:0 0 36px;height:36px;font-size:24px}
+#booster h2{font:700 27px Georgia;margin:4px 0 16px}
+#booster small,#booster p{color:#bbd4e3;font-size:13px;display:block}
+#booster #slider{width:100%;height:28px;margin:2px 0;cursor:pointer}
+#normal{font-size:13px;text-align:center;color:#84e7d9}
+#booster .line small:last-child{text-align:right}
+#booster button:not(.go,.x),#flight button{font-size:14px;padding:10px 7px}
+.speedline{display:flex;align-items:center;justify-content:space-between;margin-top:18px}
+#booster .speedline button{font-size:24px;width:46px;height:46px;line-height:1}
+#rate{font:700 38px Georgia;color:#ffca80}
+#stage{font-size:15px}
+#castle{position:absolute;inset:0;background:linear-gradient(#05183355,#0c2037 85%);display:grid;align-content:center;justify-items:center}
+#castle h2{font:700 30px Georgia;color:#ffda95}
+.arch{display:flex;width:130px;height:166px;border-radius:80px 80px 0 0;border:8px solid #d5ae73;box-shadow:0 0 60px #fff3b7;background:radial-gradient(white,#ffcc66);overflow:hidden}
+.arch span{width:50%;height:100%;border:3px solid #452d23;background:repeating-linear-gradient(90deg,#6f3824 0 9px,#a8683b 10px 15px)}
+.open .arch span{animation:gateOpen 1.3s .2s both}
+.open .arch span+span{animation-name:rightGate}
+@keyframes gateOpen{to{transform:translateX(-105%)}}
+@keyframes rightGate{to{transform:translateX(105%)}}
+#guide{margin:10px 0}body:has(#assist option:not([value="0"]):checked) .legend{display:none}
+@media(max-width:800px),(orientation:portrait){
+#flight .line:last-child{gap:4px}#flight button{font-size:12px;padding:10px 6px}#chapter{letter-spacing:0}
+#flight #tune{max-width:76px;line-height:1.2}
+#flight .line b{font-size:11px}
+#booster{padding:14px}
+#booster .line{gap:5px}
+}
+@media(prefers-reduced-motion:reduce){.arch span{display:none}}
+canvas,button,summary,select,a{-webkit-tap-highlight-color:transparent}
+#scene{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;display:block;background:#102138;contain:paint}
+#scene:focus:not(:focus-visible){outline:none}
+#scene:focus-visible{outline:2px solid #72e7d2;outline-offset:-2px}
+#setup .line label{flex:1 1 0;min-width:0}
+#setup select,#setup #nick{width:100%;height:44px;font-size:15px;padding:8px}
+#variants{display:block;margin-top:9px}
+#unlock,#guide,#privacy{margin:8px 0;color:#c2d4e8}
+#unlock{color:#95e5d6}
+#forever{display:block;background:#146459;border:1px solid #79dfcc;width:100%;margin:6px 0}
+#setup h2{margin:10px 0 7px}
+#record{margin:5px 0}
+body.active #flight .line{font-variant-numeric:tabular-nums}
+@media(max-width:800px),(orientation:portrait){
+ body:not(.active) section{height:clamp(76px,13dvh,145px)}
+ #setup select,#setup #nick{font-size:16px}
+ #setup .line label{font-size:13px}
+ body:not(.active) h1{margin:8px 0 4px}
+ #guide,#unlock{font-size:13px;line-height:1.35}
+ #boost{margin:6px 0}
+}
+@media(max-width:365px){#setup .line{gap:6px}#setup select,#setup #nick{padding:3px}#setup .line label{font-size:12px}#chapter{font-size:10px}}
+</style></head>
+<body><main>
+<aside><header><span>SOLO</span><b>DEEP DIVE CHESS</b></header>
+<h1>The Great <i>Escape</i></h1>
+<div id="setup">
+<h2>Choose your piece</h2><div id="pieces"></div>
+<p id="rule"></p>
+<div class="line"><label>Player level<select id="assist"><option value="0">Baby</option><option value="1">Racer</option><option value="2">Pro</option></select></label>
+<label>Speed<select id="tempo"><option value="0">Normal · 1×</option><option value="0.8">Fast · 1.8×</option><option value="1.5">Fastest · 2.5×</option></select></label></div>
+<p class="fine" id="guide"></p>
+<div class="line"><label>Adventure<select id="course"><option value="story">The Great Escape</option><option value="chapter" disabled>The Awakening · Locked</option><option value="forever" disabled>Run Forever · Locked</option></select></label><label>Nickname (optional)<input id="nick" maxlength="16" placeholder="Guest" autocomplete="off"></label></div>
+<label id="variants" hidden>Run Forever course<select id="variant"><option value="mix">Mixed · both chapters</option><option value="escape">Escape only</option><option value="hunt">Awakening only</option></select></label>
+<p class="fine" id="unlock"></p>
+<button class="go" id="play" disabled>Start escape →</button>
+<div class="line"><p id="record"></p><button id="leaders">Top 20</button></div><p class="fine" id="privacy">Use a made-up name. Progress is saved in this browser.</p></div>
+<div id="flight" hidden><div class="tag" id="chapter"></div><h2 id="topic"></h2>
+<div class="meter" role="progressbar" aria-label="Ranks crossed" aria-valuemin="0" aria-valuemax="18"><div id="progress"></div></div>
+<div class="line"><b id="rows"></b><b id="taken"></b></div>
+<p id="tip"></p><div class="legend"><span>● Safe</span><span>◆ Attacked</span><span>▰ Checkpoint</span></div>
+<div class="line"><button id="pause">Ⅱ Pause</button></div></div>
+<footer><button id="how">How to play</button><button id="sound">Sound on</button><button id="credits">Credits</button></footer>
+</aside>
+<section><canvas width="600" height="780" id="scene" tabindex="0" aria-label="Rolling chessboard. Select a destination for your white piece."></canvas>
+<div id="notice" role="status"></div>
+<div id="castle" hidden><div class="arch"><span></span><span></span></div><h2>The Great Escape</h2><p>The gates are open!</p></div><div id="panel" hidden><article role="dialog" aria-labelledby="result"><button id="dismiss" aria-label="Close dialog">×</button><div class="tag" id="label"></div><h2 id="result"></h2><p id="message"></p>
+<div id="stats"></div><div id="results" hidden><a class="go" id="real" target="_blank" rel="noopener noreferrer" href="https://lichess.org/">Play a game on Lichess ↗︎</a>
+<div class="line"><button id="share">Save card</button><button id="top">Top 20</button></div>
+<button id="forever" hidden>Run Forever →</button><button id="submit" hidden>Post score publicly</button><small id="status"></small></div>
+<div id="thanks" hidden>Inspired by <strong>ChessPursuit</strong> by Saturnyn · js13kGames 2015<br><a href="https://play.js13kgames.com/chesspursuit/" target="_blank" rel="noopener noreferrer">Play the original game ↗</a><p>Chess pieces by Colin M. L. Burnett via Lichess. <a href="castle/credits.txt" target="_blank" rel="noopener">Credits & licences</a></p></div>
+<button class="go" id="primary"></button><button id="menu">Choose another piece</button><small id="credit" hidden>Inspired by <a href="https://play.js13kgames.com/chesspursuit/" target="_blank" rel="noopener noreferrer">ChessPursuit ↗︎</a> · Saturnyn</small></article></div></section>
+</main>
+
+<dialog id="table"><div class="line"><h2>Top 20</h2><button id="close" aria-label="Close leaderboard">×</button></div>
+<div class="line"><button id="all">All time</button><button id="week">This week</button></div>
+<p id="scope"></p><ol id="scores"></ol><p id="mine"></p></dialog>
+<script>(()=>{
+const layouts={"K":[[[[20,"P"],[26,"P"],[21,"P"],[42,"P"],[52,"P"],[61,"P"],[66,"P"],[90,"P"],[101,"P"],[89,"P"],[109,"P"],[115,"P"],[137,"P"],[148,"P"],[138,"P"],[48,"P"],[35,"P"],[80,"P"]],[[21,"P"],[27,"P"],[22,"P"],[42,"P"],[52,"P"],[60,"P"],[66,"P"],[89,"P"],[99,"P"],[88,"P"],[117,"P"],[123,"P"],[138,"P"],[149,"P"],[112,"P"],[95,"P"],[73,"P"],[61,"P"]],[[17,"P"],[27,"P"],[16,"P"],[37,"P"],[42,"P"],[57,"P"],[68,"P"],[93,"P"],[98,"P"],[94,"P"],[105,"P"],[116,"P"],[140,"P"],[145,"P"],[60,"P"],[43,"P"],[38,"P"]],[[18,"P"],[29,"P"],[17,"P"],[44,"P"],[50,"P"],[66,"P"],[77,"P"],[92,"P"],[98,"P"],[93,"P"],[106,"P"],[116,"P"],[140,"P"],[146,"P"],[61,"P"],[56,"P"],[94,"P"]],[[17,"P"],[28,"P"],[16,"P"],[44,"P"],[50,"P"],[58,"P"],[68,"P"],[93,"P"],[98,"P"],[94,"P"],[106,"P"],[116,"P"],[141,"P"],[146,"P"],[113,"P"],[71,"P"],[26,"P"],[87,"P"]],[[21,"P"],[27,"P"],[22,"P"],[33,"P"],[44,"P"],[60,"P"],[65,"P"],[90,"P"],[101,"P"],[89,"P"],[109,"P"],[114,"P"],[137,"P"],[148,"P"],[127,"P"],[85,"P"],[56,"P"],[141,"P"]],[[20,"P"],[25,"P"],[21,"P"],[42,"P"],[53,"P"],[69,"P"],[75,"P"],[89,"P"],[99,"P"],[88,"P"],[109,"P"],[114,"P"],[138,"P"],[148,"P"],[54,"P"],[24,"P"],[96,"P"],[76,"P"]],[[17,"P"],[28,"P"],[16,"P"],[44,"P"],[50,"P"],[66,"P"],[77,"P"],[84,"P"],[90,"P"],[105,"P"],[115,"P"],[141,"P"],[147,"P"],[45,"P"],[120,"P"],[40,"P"],[34,"P"]]],[[[20,"P"],[26,"P"],[21,"P"],[34,"P"],[45,"P"],[60,"P"],[66,"P"],[90,"P"],[101,"P"],[89,"P"],[108,"P"],[113,"P"],[137,"P"],[148,"P"],[64,"B"],[111,"P"],[56,"P"],[24,"P"]],[[17,"P"],[28,"P"],[16,"P"],[45,"P"],[50,"P"],[57,"P"],[67,"P"],[85,"P"],[90,"P"],[105,"P"],[116,"P"],[141,"P"],[146,"P"],[132,"P"],[71,"B"],[125,"P"],[87,"B"]],[[18,"P"],[28,"P"],[17,"P"],[36,"P"],[41,"P"],[66,"P"],[77,"P"],[93,"P"],[98,"P"],[94,"P"],[106,"P"],[117,"P"],[141,"P"],[147,"P"],[67,"P"],[33,"P"],[133,"P"],[116,"P"]],[[20,"P"],[26,"P"],[21,"P"],[42,"P"],[53,"P"],[61,"P"],[66,"P"],[89,"P"],[100,"P"],[88,"P"],[109,"P"],[115,"P"],[137,"P"],[147,"P"],[105,"B"],[97,"B"],[83,"P"],[43,"P"]],[[20,"P"],[26,"P"],[21,"P"],[34,"P"],[44,"P"],[68,"P"],[73,"P"],[90,"P"],[100,"P"],[89,"P"],[117,"P"],[123,"P"],[138,"P"],[149,"P"],[37,"P"],[71,"B"],[64,"B"],[107,"P"]],[[20,"P"],[25,"P"],[21,"P"],[34,"P"],[44,"P"],[69,"P"],[75,"P"],[89,"P"],[100,"P"],[88,"P"],[108,"P"],[113,"P"],[137,"P"],[147,"P"],[71,"B"],[76,"B"],[101,"P"],[24,"P"]],[[21,"P"],[27,"P"],[22,"P"],[33,"P"],[43,"P"],[60,"P"],[66,"P"],[81,"P"],[92,"P"],[108,"P"],[113,"P"],[137,"P"],[147,"P"],[109,"B"],[28,"P"],[84,"P"],[75,"B"]],[[21,"P"],[27,"P"],[22,"P"],[42,"P"],[52,"P"],[60,"P"],[66,"P"],[90,"P"],[101,"B"],[89,"P"],[116,"P"],[121,"P"],[137,"P"],[148,"P"],[106,"B"],[61,"P"]]],[[[20,"P"],[26,"N"],[21,"P"],[42,"P"],[52,"N"],[69,"P"],[74,"P"],[82,"P"],[92,"P"],[109,"P"],[115,"P"],[138,"P"],[149,"N"],[100,"B"],[33,"P"],[132,"P"],[139,"P"],[121,"N"]],[[18,"P"],[29,"P"],[17,"P"],[45,"P"],[50,"P"],[58,"P"],[69,"B"],[93,"P"],[99,"P"],[94,"P"],[105,"P"],[115,"P"],[141,"P"],[146,"P"],[116,"P"],[104,"P"],[76,"B"],[118,"P"]],[[21,"P"],[27,"N"],[22,"P"],[33,"P"],[43,"N"],[60,"P"],[65,"N"],[90,"P"],[100,"N"],[89,"P"],[116,"P"],[122,"N"],[137,"P"],[147,"P"],[94,"B"],[88,"B"],[39,"P"],[104,"N"]],[[21,"P"],[26,"P"],[22,"P"],[42,"P"],[53,"N"],[69,"P"],[75,"P"],[90,"P"],[100,"P"],[89,"P"],[108,"P"],[113,"N"],[138,"P"],[148,"P"],[95,"B"],[82,"B"],[134,"P"],[133,"N"],[96,"B"]],[[17,"P"],[27,"P"],[16,"P"],[44,"P"],[49,"N"],[65,"P"],[75,"N"],[84,"P"],[90,"N"],[114,"P"],[124,"P"],[141,"P"],[147,"N"],[50,"P"],[100,"N"],[48,"P"],[79,"N"]],[[20,"P"],[25,"P"],[21,"P"],[33,"P"],[44,"N"],[69,"P"],[75,"N"],[90,"P"],[101,"P"],[89,"P"],[108,"P"],[113,"P"],[137,"P"],[147,"P"],[81,"P"],[98,"N"],[67,"B"],[142,"N"],[91,"B"]],[[18,"P"],[28,"N"],[17,"P"],[44,"P"],[50,"N"],[65,"P"],[75,"N"],[92,"P"],[98,"N"],[93,"P"],[113,"P"],[124,"P"],[140,"P"],[146,"P"],[120,"P"],[91,"P"],[36,"N"],[108,"B"]],[[21,"P"],[26,"P"],[22,"P"],[33,"P"],[44,"P"],[69,"P"],[75,"P"],[90,"P"],[100,"P"],[89,"P"],[108,"P"],[114,"P"],[137,"P"],[147,"P"],[67,"P"],[93,"B"],[43,"P"],[130,"N"],[103,"B"]]],[[[17,"P"],[27,"P"],[16,"P"],[37,"P"],[43,"N"],[65,"P"],[75,"N"],[85,"P"],[90,"P"],[105,"P"],[116,"N"],[141,"P"],[146,"P"],[44,"P"],[103,"R"],[109,"P"],[68,"P"],[99,"P"],[81,"B"],[89,"P"],[93,"P"],[95,"P"]],[[17,"P"],[27,"P"],[16,"P"],[37,"P"],[42,"N"],[66,"P"],[77,"P"],[84,"P"],[89,"P"],[114,"P"],[124,"P"],[141,"N"],[146,"P"],[70,"B"],[32,"N"],[58,"R"],[135,"N"],[109,"P"],[90,"P"],[93,"P"],[95,"P"]],[[20,"P"],[25,"P"],[21,"P"],[41,"P"],[52,"P"],[69,"P"],[74,"P"],[82,"P"],[92,"P"],[108,"P"],[113,"P"],[137,"P"],[148,"P"],[89,"P"],[70,"B"],[106,"R"],[100,"P"],[127,"P"],[124,"P"],[90,"P"],[93,"P"],[95,"P"]],[[18,"P"],[28,"N"],[17,"P"],[44,"P"],[50,"P"],[66,"P"],[77,"P"],[84,"P"],[90,"P"],[105,"P"],[116,"N"],[141,"P"],[147,"P"],[130,"P"],[75,"P"],[89,"R"],[113,"N"],[97,"P"],[103,"P"],[88,"P"],[93,"P"],[94,"P"]],[[17,"P"],[27,"P"],[16,"P"],[37,"P"],[43,"N"],[66,"P"],[77,"P"],[85,"P"],[91,"P"],[106,"P"],[117,"P"],[140,"P"],[145,"P"],[90,"P"],[89,"P"],[111,"R"],[135,"P"],[63,"R"],[93,"P"],[95,"P"]],[[17,"P"],[28,"P"],[16,"P"],[36,"P"],[41,"P"],[65,"P"],[75,"P"],[92,"P"],[98,"P"],[93,"P"],[106,"P"],[116,"P"],[140,"P"],[146,"P"],[129,"P"],[35,"P"],[99,"R"],[25,"N"],[121,"P"],[34,"P"],[88,"P"],[90,"P"],[94,"P"]],[[17,"P"],[28,"N"],[16,"P"],[45,"P"],[50,"P"],[65,"P"],[76,"P"],[84,"P"],[90,"P"],[105,"P"],[115,"P"],[141,"P"],[146,"P"],[140,"P"],[96,"B"],[75,"R"],[34,"P"],[142,"P"],[89,"P"],[93,"P"],[95,"P"]],[[17,"P"],[28,"P"],[16,"P"],[45,"P"],[51,"N"],[66,"P"],[77,"N"],[93,"P"],[99,"P"],[94,"P"],[106,"P"],[116,"N"],[141,"P"],[146,"P"],[88,"P"],[50,"N"],[32,"N"],[35,"P"],[70,"P"],[71,"R"],[90,"P"]]],[[[21,"P"],[27,"P"],[22,"P"],[42,"P"],[53,"P"],[60,"P"],[65,"N"],[90,"P"],[100,"N"],[89,"P"],[108,"P"],[114,"N"],[137,"P"],[147,"N"],[128,"N"],[73,"B"],[72,"P"],[79,"B"],[49,"P"],[81,"B"],[87,"R"],[93,"P"],[95,"P"]],[[21,"P"],[26,"N"],[22,"P"],[41,"P"],[52,"N"],[61,"P"],[66,"N"],[81,"P"],[91,"N"],[108,"P"],[113,"P"],[138,"P"],[149,"P"],[110,"P"],[30,"P"],[132,"P"],[111,"R"],[125,"P"],[102,"N"],[88,"P"],[90,"P"],[93,"P"],[94,"P"]],[[20,"P"],[26,"P"],[21,"P"],[34,"P"],[45,"N"],[60,"P"],[66,"P"],[89,"P"],[99,"P"],[88,"P"],[109,"P"],[115,"N"],[137,"P"],[148,"P"],[35,"P"],[59,"N"],[58,"B"],[64,"P"],[103,"R"],[90,"P"],[93,"P"],[95,"P"]],[[17,"P"],[27,"N"],[16,"P"],[37,"P"],[43,"P"],[66,"P"],[77,"P"],[85,"P"],[90,"P"],[105,"P"],[116,"N"],[140,"P"],[145,"N"],[92,"B"],[106,"P"],[29,"P"],[75,"R"],[72,"N"],[83,"P"],[55,"P"],[89,"P"],[93,"P"],[95,"P"]],[[17,"P"],[28,"P"],[16,"P"],[37,"P"],[43,"P"],[57,"P"],[67,"N"],[92,"P"],[97,"P"],[93,"P"],[114,"P"],[124,"N"],[140,"P"],[146,"P"],[112,"P"],[88,"P"],[56,"R"],[63,"R"],[119,"P"],[111,"P"],[90,"P"],[94,"P"]],[[17,"P"],[28,"P"],[16,"P"],[36,"P"],[41,"N"],[66,"P"],[77,"P"],[85,"P"],[91,"P"],[113,"P"],[124,"P"],[140,"P"],[145,"P"],[88,"P"],[86,"P"],[31,"N"],[90,"P"],[126,"N"],[79,"R"],[93,"P"],[94,"P"]],[[17,"P"],[28,"P"],[16,"P"],[37,"P"],[43,"P"],[57,"P"],[67,"P"],[93,"P"],[99,"N"],[94,"P"],[105,"P"],[116,"N"],[140,"P"],[145,"P"],[68,"R"],[82,"P"],[133,"P"],[102,"R"],[61,"R"],[101,"R"],[33,"P"],[88,"P"],[90,"P"]],[[21,"P"],[27,"N"],[22,"P"],[42,"P"],[53,"N"],[69,"P"],[75,"P"],[89,"P"],[100,"P"],[88,"P"],[108,"P"],[114,"P"],[138,"P"],[149,"N"],[130,"N"],[140,"P"],[56,"R"],[80,"B"],[125,"P"],[90,"P"],[93,"P"],[95,"P"]]],[[[18,"P"],[29,"P"],[17,"P"],[45,"P"],[51,"P"],[46,"P"],[57,"P"],[68,"P"],[84,"P"],[90,"P"],[106,"P"],[116,"P"],[141,"P"],[147,"P"],[94,"P"],[91,"B"],[37,"P"],[107,"R"],[79,"B"],[103,"B"],[88,"P"],[93,"P"]],[[18,"P"],[29,"P"],[17,"P"],[45,"P"],[50,"P"],[46,"P"],[58,"P"],[69,"P"],[85,"P"],[91,"N"],[106,"P"],[116,"N"],[141,"P"],[146,"P"],[99,"B"],[56,"P"],[97,"R"],[94,"P"],[88,"P"],[63,"R"],[90,"P"],[93,"P"]],[[17,"P"],[28,"P"],[16,"P"],[44,"P"],[49,"P"],[45,"P"],[66,"P"],[76,"N"],[92,"P"],[98,"P"],[93,"P"],[113,"P"],[123,"P"],[141,"P"],[146,"P"],[73,"N"],[67,"P"],[39,"P"],[91,"P"],[63,"R"],[107,"R"],[88,"P"],[90,"P"],[94,"P"]],[[21,"P"],[27,"N"],[22,"P"],[33,"P"],[43,"P"],[68,"P"],[73,"P"],[81,"P"],[92,"P"],[108,"P"],[113,"N"],[137,"P"],[148,"P"],[67,"R"],[125,"P"],[93,"P"],[143,"P"],[80,"B"],[63,"B"],[72,"R"],[89,"P"],[90,"P"],[95,"P"]],[[20,"P"],[26,"P"],[21,"P"],[41,"P"],[52,"P"],[40,"P"],[68,"P"],[74,"P"],[90,"P"],[100,"P"],[89,"P"],[109,"P"],[114,"P"],[137,"P"],[147,"P"],[105,"B"],[95,"P"],[103,"R"],[51,"P"],[57,"P"],[44,"P"],[93,"P"]],[[20,"P"],[25,"P"],[21,"P"],[42,"P"],[53,"P"],[41,"P"],[69,"P"],[75,"N"],[81,"P"],[92,"P"],[109,"P"],[115,"N"],[137,"P"],[147,"P"],[141,"P"],[70,"N"],[125,"N"],[85,"P"],[74,"R"],[80,"R"],[67,"B"],[89,"P"],[90,"P"],[93,"P"],[95,"P"]],[[20,"P"],[25,"P"],[21,"P"],[34,"P"],[44,"P"],[61,"B"],[67,"P"],[82,"P"],[93,"P"],[117,"P"],[122,"N"],[137,"P"],[147,"P"],[143,"P"],[141,"N"],[86,"P"],[78,"B"],[97,"R"],[37,"P"],[89,"P"],[90,"P"],[95,"P"]],[[20,"P"],[26,"N"],[21,"P"],[33,"P"],[44,"N"],[60,"P"],[66,"P"],[82,"R"],[92,"P"],[108,"P"],[114,"N"],[138,"P"],[148,"P"],[83,"B"],[79,"N"],[132,"P"],[42,"P"],[64,"R"],[135,"P"],[89,"P"],[90,"P"],[93,"P"],[95,"P"]]],[[[18,"P"],[29,"P"],[17,"P"],[36,"P"],[42,"P"],[58,"P"],[69,"P"],[84,"P"],[90,"P"],[106,"P"],[116,"N"],[141,"P"],[147,"N"],[92,"B"],[112,"P"],[131,"P"],[93,"P"],[41,"P"],[111,"R"],[123,"P"],[85,"Q"],[88,"P"],[94,"P"]],[[21,"P"],[26,"P"],[22,"P"],[34,"P"],[44,"N"],[68,"P"],[73,"N"],[90,"P"],[100,"B"],[89,"P"],[109,"P"],[115,"P"],[137,"P"],[148,"P"],[111,"P"],[46,"P"],[135,"P"],[98,"R"],[119,"P"],[99,"Q"],[93,"P"],[95,"P"]],[[20,"P"],[26,"P"],[21,"P"],[33,"P"],[44,"P"],[61,"P"],[66,"N"],[81,"P"],[91,"P"],[109,"R"],[114,"P"],[138,"P"],[149,"P"],[94,"P"],[107,"P"],[83,"B"],[87,"R"],[124,"N"],[67,"P"],[40,"N"],[88,"P"],[90,"P"],[93,"P"]],[[21,"P"],[26,"P"],[22,"P"],[33,"P"],[43,"P"],[60,"P"],[65,"P"],[82,"P"],[92,"R"],[117,"P"],[122,"N"],[137,"P"],[147,"P"],[84,"R"],[32,"N"],[105,"P"],[94,"P"],[30,"P"],[59,"R"],[88,"P"],[90,"P"],[93,"P"]],[[21,"P"],[26,"P"],[22,"P"],[34,"P"],[45,"N"],[68,"P"],[73,"N"],[82,"P"],[92,"N"],[117,"P"],[123,"N"],[137,"P"],[148,"P"],[120,"N"],[99,"B"],[76,"R"],[75,"B"],[94,"R"],[56,"B"],[89,"P"],[90,"P"],[93,"P"],[95,"P"]],[[21,"P"],[27,"N"],[22,"P"],[34,"N"],[44,"N"],[61,"P"],[67,"P"],[82,"P"],[92,"P"],[108,"P"],[113,"P"],[137,"P"],[148,"P"],[77,"B"],[90,"P"],[110,"B"],[91,"R"],[76,"R"],[89,"P"],[93,"P"],[95,"P"]],[[21,"P"],[26,"N"],[22,"P"],[41,"P"],[51,"P"],[40,"P"],[68,"P"],[73,"P"],[90,"P"],[100,"P"],[89,"P"],[117,"P"],[123,"P"],[137,"P"],[147,"P"],[74,"B"],[87,"R"],[132,"P"],[27,"P"],[33,"P"],[72,"N"],[131,"P"],[93,"P"],[95,"P"]],[[18,"P"],[28,"N"],[17,"P"],[44,"P"],[49,"N"],[45,"P"],[57,"P"],[67,"P"],[93,"P"],[99,"N"],[94,"P"],[106,"R"],[117,"P"],[141,"P"],[147,"N"],[103,"N"],[84,"N"],[125,"N"],[95,"R"],[88,"P"],[133,"P"],[90,"P"]]],[[[18,"P"],[28,"P"],[17,"P"],[44,"P"],[49,"P"],[45,"P"],[57,"P"],[68,"P"],[85,"P"],[90,"P"],[105,"P"],[115,"N"],[141,"P"],[146,"P"],[137,"P"],[76,"B"],[48,"N"],[64,"R"],[95,"P"],[118,"P"],[43,"P"],[92,"B"],[42,"N"],[89,"P"],[93,"P"]],[[20,"P"],[25,"P"],[21,"P"],[34,"P"],[44,"N"],[61,"P"],[67,"P"],[82,"P"],[93,"P"],[116,"P"],[122,"P"],[138,"P"],[148,"P"],[62,"R"],[54,"P"],[73,"P"],[125,"P"],[66,"P"],[56,"R"],[58,"R"],[90,"P"],[68,"P"],[88,"P"],[94,"P"]],[[18,"P"],[29,"P"],[17,"P"],[45,"P"],[50,"N"],[46,"P"],[66,"N"],[76,"P"],[93,"P"],[98,"P"],[94,"P"],[113,"P"],[123,"P"],[140,"P"],[145,"P"],[55,"P"],[49,"P"],[95,"R"],[84,"B"],[117,"N"],[56,"B"],[52,"P"],[88,"P"],[90,"P"]],[[21,"P"],[26,"N"],[22,"P"],[41,"P"],[51,"P"],[40,"P"],[61,"P"],[67,"P"],[89,"P"],[99,"N"],[88,"P"],[117,"P"],[122,"P"],[137,"P"],[147,"P"],[79,"N"],[65,"N"],[91,"P"],[66,"P"],[73,"R"],[38,"P"],[75,"B"],[123,"N"],[33,"P"],[90,"P"],[93,"P"],[95,"P"]],[[18,"P"],[28,"N"],[17,"P"],[37,"P"],[43,"P"],[57,"P"],[68,"P"],[85,"P"],[90,"P"],[105,"P"],[116,"P"],[140,"P"],[145,"P"],[70,"P"],[66,"N"],[93,"P"],[51,"P"],[136,"P"],[48,"P"],[101,"R"],[88,"P"],[94,"P"]],[[20,"P"],[26,"P"],[21,"P"],[34,"P"],[44,"P"],[69,"P"],[75,"P"],[89,"P"],[99,"N"],[88,"P"],[117,"P"],[123,"P"],[137,"P"],[148,"P"],[93,"P"],[104,"P"],[40,"P"],[106,"R"],[111,"N"],[71,"B"],[90,"P"],[95,"P"]],[[17,"P"],[27,"P"],[16,"P"],[36,"P"],[42,"P"],[65,"P"],[75,"P"],[92,"P"],[97,"P"],[93,"P"],[113,"P"],[123,"P"],[141,"P"],[146,"P"],[104,"B"],[96,"P"],[140,"P"],[111,"B"],[64,"R"],[89,"N"],[57,"R"],[127,"N"],[71,"B"],[88,"P"],[90,"P"],[94,"P"]],[[18,"P"],[29,"P"],[17,"P"],[37,"P"],[43,"P"],[57,"P"],[67,"N"],[93,"P"],[98,"N"],[94,"P"],[113,"P"],[124,"P"],[141,"P"],[146,"P"],[66,"R"],[96,"N"],[82,"P"],[105,"P"],[126,"P"],[107,"N"],[102,"N"],[24,"N"],[88,"P"],[90,"P"]]]],"N":[[[[21,"P"],[26,"P"],[22,"P"],[33,"P"],[43,"P"],[68,"P"],[73,"P"],[89,"P"],[99,"P"],[88,"P"],[117,"P"],[123,"P"],[137,"P"],[148,"P"],[29,"P"],[100,"P"],[97,"P"],[77,"P"],[75,"P"],[76,"P"],[83,"P"],[84,"P"]],[[20,"P"],[26,"P"],[21,"P"],[33,"P"],[43,"P"],[60,"P"],[65,"P"],[82,"P"],[92,"P"],[108,"P"],[114,"P"],[137,"P"],[148,"P"],[94,"P"],[100,"P"],[39,"P"],[132,"P"],[67,"P"],[68,"P"],[75,"P"],[76,"P"]],[[18,"P"],[28,"P"],[17,"P"],[45,"P"],[50,"P"],[66,"P"],[77,"P"],[93,"P"],[99,"P"],[94,"P"],[113,"P"],[124,"P"],[140,"P"],[145,"P"],[46,"P"],[74,"P"],[125,"P"],[118,"P"],[59,"P"],[60,"P"],[67,"P"],[68,"P"]],[[18,"P"],[29,"P"],[17,"P"],[37,"P"],[42,"P"],[57,"P"],[67,"P"],[92,"P"],[98,"P"],[93,"P"],[105,"P"],[115,"P"],[140,"P"],[145,"P"],[126,"P"],[54,"P"],[69,"P"],[59,"P"],[60,"P"],[68,"P"]],[[21,"P"],[27,"P"],[22,"P"],[33,"P"],[43,"P"],[61,"P"],[66,"P"],[81,"P"],[92,"P"],[109,"P"],[115,"P"],[137,"P"],[147,"P"],[100,"P"],[143,"P"],[132,"P"],[67,"P"],[91,"P"],[99,"P"]],[[18,"P"],[29,"P"],[17,"P"],[44,"P"],[49,"P"],[65,"P"],[76,"P"],[93,"P"],[98,"P"],[94,"P"],[113,"P"],[123,"P"],[141,"P"],[146,"P"],[129,"P"],[95,"P"],[75,"P"],[83,"P"],[84,"P"]],[[21,"P"],[26,"P"],[22,"P"],[42,"P"],[53,"P"],[68,"P"],[74,"P"],[82,"P"],[92,"P"],[108,"P"],[114,"P"],[137,"P"],[148,"P"],[115,"P"],[45,"P"],[101,"P"],[65,"P"],[67,"P"],[75,"P"],[76,"P"]],[[20,"P"],[25,"P"],[21,"P"],[33,"P"],[43,"P"],[61,"P"],[66,"P"],[82,"P"],[92,"P"],[108,"P"],[114,"P"],[138,"P"],[149,"P"],[111,"P"],[54,"P"],[80,"P"],[55,"P"],[91,"P"],[99,"P"],[100,"P"]]],[[[20,"P"],[26,"P"],[21,"P"],[33,"P"],[44,"P"],[68,"P"],[74,"P"],[82,"P"],[92,"P"],[117,"P"],[123,"P"],[137,"P"],[147,"P"],[97,"B"],[113,"P"],[94,"B"],[130,"P"],[59,"P"],[60,"P"],[67,"P"]],[[18,"P"],[29,"P"],[17,"P"],[37,"P"],[42,"P"],[58,"P"],[69,"P"],[93,"P"],[99,"P"],[94,"P"],[105,"P"],[116,"P"],[140,"P"],[145,"P"],[110,"B"],[91,"P"],[132,"P"],[75,"P"],[76,"P"],[83,"P"],[84,"P"]],[[20,"P"],[26,"P"],[21,"P"],[33,"P"],[43,"P"],[60,"P"],[65,"P"],[82,"P"],[93,"P"],[117,"P"],[123,"P"],[138,"P"],[149,"P"],[107,"B"],[88,"B"],[59,"P"],[111,"B"],[67,"P"],[68,"P"]],[[20,"P"],[26,"P"],[21,"P"],[33,"P"],[44,"P"],[68,"P"],[73,"P"],[89,"P"],[100,"P"],[88,"P"],[117,"P"],[123,"P"],[137,"P"],[148,"P"],[48,"P"],[74,"P"],[91,"P"],[69,"P"],[92,"P"],[99,"P"]],[[21,"P"],[26,"P"],[22,"P"],[41,"P"],[52,"P"],[60,"P"],[65,"P"],[81,"P"],[91,"P"],[109,"P"],[114,"P"],[137,"P"],[148,"P"],[29,"P"],[93,"B"],[132,"P"],[75,"P"],[76,"P"],[83,"P"],[84,"P"]],[[21,"P"],[26,"P"],[22,"P"],[33,"P"],[43,"P"],[68,"P"],[73,"P"],[82,"P"],[93,"P"],[108,"P"],[113,"P"],[138,"P"],[148,"P"],[52,"P"],[67,"P"],[103,"P"],[101,"B"],[83,"P"],[84,"P"],[91,"P"],[92,"P"]],[[18,"P"],[29,"P"],[17,"P"],[44,"P"],[49,"P"],[66,"P"],[76,"P"],[93,"P"],[99,"P"],[94,"P"],[114,"P"],[125,"P"],[141,"P"],[147,"P"],[75,"B"],[104,"B"],[91,"P"],[92,"P"],[100,"P"]],[[17,"P"],[27,"P"],[16,"P"],[45,"P"],[50,"P"],[65,"P"],[75,"P"],[93,"P"],[98,"B"],[94,"P"],[114,"P"],[125,"P"],[141,"P"],[146,"P"],[35,"P"],[134,"P"],[63,"P"],[59,"P"],[60,"P"],[67,"P"],[68,"P"]]],[[[21,"P"],[26,"P"],[22,"P"],[33,"P"],[44,"N"],[61,"P"],[67,"P"],[81,"P"],[91,"P"],[116,"P"],[121,"P"],[137,"P"],[148,"P"],[82,"B"],[106,"N"],[134,"N"],[49,"N"],[133,"N"],[68,"P"],[75,"P"],[76,"P"]],[[17,"P"],[27,"P"],[16,"P"],[44,"P"],[50,"P"],[65,"P"],[75,"N"],[92,"P"],[98,"N"],[93,"B"],[114,"P"],[124,"N"],[140,"P"],[146,"P"],[61,"P"],[84,"P"],[131,"P"],[59,"B"],[83,"P"],[91,"P"]],[[20,"P"],[25,"P"],[21,"P"],[42,"P"],[53,"P"],[61,"P"],[66,"B"],[81,"P"],[91,"P"],[116,"P"],[122,"P"],[137,"P"],[147,"N"],[34,"P"],[106,"B"],[129,"P"],[83,"P"],[84,"P"],[92,"P"]],[[20,"P"],[25,"N"],[21,"P"],[42,"P"],[52,"P"],[68,"P"],[73,"P"],[82,"P"],[93,"N"],[109,"P"],[115,"P"],[137,"P"],[148,"P"],[66,"P"],[102,"P"],[95,"N"],[111,"P"],[75,"P"],[76,"P"],[83,"P"],[84,"P"]],[[18,"P"],[29,"P"],[17,"P"],[45,"P"],[51,"P"],[66,"P"],[76,"N"],[93,"P"],[98,"N"],[94,"P"],[114,"P"],[125,"N"],[141,"P"],[147,"N"],[119,"P"],[67,"P"],[58,"P"],[108,"P"],[112,"P"],[91,"P"],[92,"P"],[99,"P"],[100,"P"]],[[18,"P"],[28,"P"],[17,"P"],[36,"P"],[41,"N"],[66,"P"],[77,"N"],[85,"P"],[91,"P"],[114,"P"],[124,"P"],[140,"P"],[145,"N"],[69,"P"],[88,"B"],[139,"N"],[62,"B"],[132,"N"],[92,"P"],[99,"P"],[100,"P"]],[[18,"P"],[29,"P"],[17,"P"],[36,"P"],[41,"N"],[65,"P"],[76,"P"],[84,"P"],[89,"N"],[113,"P"],[124,"P"],[140,"P"],[146,"P"],[107,"B"],[68,"B"],[75,"P"],[47,"P"],[35,"N"],[83,"P"]],[[18,"P"],[29,"P"],[17,"P"],[44,"P"],[50,"P"],[66,"P"],[77,"P"],[93,"P"],[98,"P"],[94,"P"],[114,"P"],[125,"N"],[140,"P"],[146,"P"],[34,"P"],[133,"P"],[92,"P"],[32,"P"],[75,"P"],[76,"P"],[83,"P"],[84,"P"]]],[[[17,"P"],[27,"P"],[16,"P"],[36,"P"],[41,"P"],[65,"P"],[76,"P"],[84,"P"],[90,"P"],[113,"P"],[124,"N"],[141,"P"],[147,"N"],[74,"P"],[49,"P"],[92,"B"],[43,"P"],[99,"R"],[54,"N"],[75,"P"],[83,"P"]],[[21,"P"],[26,"P"],[22,"P"],[42,"N"],[53,"P"],[60,"P"],[65,"P"],[82,"P"],[92,"P"],[108,"P"],[113,"P"],[137,"P"],[147,"N"],[98,"B"],[83,"R"],[28,"P"],[79,"P"],[25,"N"],[67,"P"],[68,"P"],[75,"P"],[76,"P"]],[[17,"P"],[28,"P"],[16,"P"],[36,"P"],[41,"P"],[65,"P"],[75,"P"],[84,"P"],[90,"P"],[105,"P"],[116,"N"],[141,"P"],[146,"P"],[132,"N"],[78,"R"],[133,"P"],[61,"B"],[128,"N"],[108,"R"],[76,"P"],[83,"P"]],[[21,"P"],[27,"P"],[22,"P"],[34,"P"],[45,"P"],[69,"P"],[74,"P"],[82,"P"],[93,"P"],[117,"P"],[123,"P"],[137,"P"],[147,"P"],[140,"N"],[110,"R"],[44,"N"],[62,"P"],[86,"B"],[43,"P"],[91,"P"],[92,"P"],[99,"P"],[100,"P"]],[[21,"P"],[27,"N"],[22,"P"],[34,"P"],[44,"P"],[68,"P"],[73,"P"],[81,"P"],[91,"N"],[108,"P"],[114,"P"],[138,"P"],[148,"P"],[67,"P"],[94,"P"],[127,"N"],[63,"B"],[90,"R"],[93,"B"],[59,"P"],[60,"P"]],[[17,"P"],[27,"P"],[16,"P"],[45,"P"],[51,"P"],[58,"P"],[69,"N"],[85,"P"],[90,"N"],[106,"P"],[116,"N"],[140,"P"],[146,"P"],[81,"P"],[78,"P"],[112,"P"],[62,"R"],[104,"B"],[91,"P"],[92,"P"],[99,"P"],[100,"P"]],[[20,"P"],[26,"P"],[21,"P"],[41,"P"],[52,"N"],[68,"P"],[74,"P"],[81,"P"],[92,"P"],[116,"P"],[121,"P"],[137,"P"],[147,"P"],[109,"N"],[71,"R"],[33,"P"],[50,"P"],[105,"P"],[75,"P"],[76,"P"],[83,"P"],[84,"P"]],[[20,"P"],[25,"P"],[21,"P"],[34,"P"],[44,"P"],[60,"P"],[65,"N"],[81,"P"],[91,"P"],[108,"P"],[113,"N"],[137,"P"],[147,"P"],[75,"P"],[61,"R"],[143,"P"],[55,"P"],[95,"B"],[58,"B"],[76,"P"],[83,"P"],[84,"P"]]],[[[18,"P"],[28,"P"],[17,"P"],[44,"P"],[49,"P"],[65,"P"],[75,"P"],[93,"P"],[99,"P"],[94,"P"],[113,"P"],[124,"P"],[140,"P"],[146,"P"],[129,"P"],[83,"P"],[78,"R"],[96,"B"],[64,"Q"],[76,"P"],[100,"R"],[84,"P"]],[[17,"P"],[28,"P"],[16,"P"],[37,"P"],[43,"P"],[65,"P"],[76,"N"],[84,"P"],[89,"N"],[105,"P"],[116,"P"],[141,"P"],[147,"N"],[48,"N"],[59,"P"],[113,"N"],[134,"P"],[98,"P"],[82,"R"],[81,"Q"],[60,"P"],[67,"P"],[68,"P"]],[[20,"P"],[25,"P"],[21,"P"],[41,"P"],[52,"P"],[60,"P"],[65,"P"],[90,"P"],[101,"P"],[89,"P"],[117,"P"],[123,"N"],[137,"P"],[148,"P"],[51,"P"],[107,"Q"],[105,"P"],[67,"Q"],[37,"P"],[109,"B"],[83,"P"],[84,"P"],[91,"P"],[92,"P"]],[[20,"P"],[25,"P"],[21,"P"],[41,"P"],[52,"N"],[60,"P"],[65,"P"],[81,"P"],[91,"N"],[117,"P"],[123,"P"],[138,"P"],[149,"N"],[88,"Q"],[73,"Q"],[90,"R"],[43,"N"],[59,"R"],[67,"P"],[68,"P"],[75,"P"],[76,"P"]],[[18,"P"],[28,"P"],[17,"P"],[37,"P"],[43,"N"],[57,"Q"],[67,"P"],[92,"P"],[98,"P"],[93,"B"],[106,"P"],[116,"P"],[141,"P"],[147,"N"],[46,"P"],[60,"P"],[139,"N"],[61,"P"],[68,"P"],[75,"P"],[76,"P"]],[[17,"P"],[27,"P"],[16,"P"],[45,"P"],[51,"P"],[57,"P"],[68,"P"],[92,"P"],[98,"P"],[93,"P"],[114,"P"],[124,"P"],[141,"P"],[147,"P"],[52,"P"],[94,"P"],[135,"P"],[74,"N"],[79,"Q"],[95,"B"],[67,"P"],[75,"P"],[76,"P"]],[[18,"P"],[28,"P"],[17,"P"],[36,"P"],[42,"N"],[57,"P"],[68,"B"],[92,"P"],[97,"P"],[93,"P"],[113,"P"],[123,"P"],[141,"P"],[147,"P"],[137,"P"],[103,"R"],[72,"P"],[105,"P"],[24,"P"],[91,"P"],[99,"P"],[100,"P"]],[[21,"P"],[26,"P"],[22,"P"],[34,"P"],[45,"N"],[60,"P"],[65,"P"],[82,"P"],[92,"P"],[117,"P"],[122,"P"],[138,"P"],[149,"P"],[110,"R"],[39,"P"],[93,"Q"],[69,"P"],[41,"N"],[119,"P"],[83,"P"],[84,"P"],[91,"P"]]],[[[18,"P"],[29,"P"],[17,"P"],[36,"P"],[41,"P"],[66,"P"],[76,"P"],[93,"P"],[99,"N"],[94,"P"],[114,"P"],[125,"P"],[141,"P"],[147,"P"],[137,"P"],[120,"N"],[60,"P"],[75,"B"],[107,"B"],[111,"B"],[62,"R"],[59,"P"],[67,"P"],[68,"P"]],[[21,"P"],[27,"P"],[22,"P"],[41,"P"],[51,"P"],[40,"P"],[68,"P"],[73,"N"],[82,"P"],[93,"N"],[117,"P"],[123,"N"],[137,"P"],[148,"P"],[71,"R"],[35,"P"],[81,"P"],[110,"R"],[100,"B"],[83,"P"],[84,"P"],[91,"P"],[92,"P"]],[[18,"P"],[29,"N"],[17,"P"],[37,"P"],[42,"N"],[58,"P"],[69,"P"],[84,"P"],[90,"N"],[105,"P"],[116,"N"],[141,"P"],[146,"P"],[49,"N"],[85,"B"],[64,"P"],[78,"R"],[50,"P"],[41,"P"],[71,"R"],[67,"P"],[68,"P"],[75,"P"],[76,"P"]],[[17,"P"],[27,"N"],[16,"P"],[44,"P"],[49,"P"],[45,"P"],[57,"P"],[67,"P"],[92,"P"],[98,"B"],[93,"P"],[114,"P"],[125,"P"],[141,"P"],[147,"N"],[82,"B"],[33,"N"],[69,"P"],[64,"R"],[70,"P"],[59,"P"],[60,"P"],[68,"P"]],[[20,"P"],[25,"P"],[21,"P"],[33,"P"],[44,"P"],[68,"P"],[74,"N"],[90,"P"],[100,"P"],[89,"P"],[108,"P"],[113,"P"],[137,"P"],[148,"P"],[129,"N"],[43,"P"],[61,"B"],[76,"N"],[66,"R"],[73,"R"],[119,"P"],[91,"P"],[92,"P"],[99,"P"]],[[20,"P"],[25,"N"],[21,"P"],[42,"P"],[53,"N"],[41,"P"],[68,"P"],[74,"N"],[82,"P"],[93,"N"],[108,"P"],[114,"P"],[138,"P"],[149,"P"],[65,"B"],[61,"N"],[132,"N"],[55,"P"],[76,"P"],[89,"R"],[81,"B"],[75,"P"],[83,"P"],[84,"P"]],[[17,"P"],[27,"N"],[16,"P"],[36,"P"],[41,"P"],[66,"R"],[77,"P"],[93,"P"],[99,"P"],[94,"P"],[106,"P"],[117,"P"],[140,"P"],[145,"P"],[118,"N"],[100,"R"],[123,"P"],[142,"N"],[90,"P"],[59,"B"],[67,"P"],[68,"P"],[75,"P"],[76,"P"]],[[17,"P"],[27,"N"],[16,"P"],[44,"P"],[49,"P"],[45,"P"],[65,"P"],[75,"P"],[84,"P"],[89,"P"],[114,"P"],[125,"P"],[141,"P"],[146,"P"],[69,"B"],[82,"B"],[106,"R"],[29,"N"],[66,"P"],[117,"P"],[31,"P"],[91,"P"],[92,"P"],[99,"P"],[100,"P"]]],[[[20,"P"],[25,"P"],[21,"P"],[33,"P"],[43,"P"],[61,"P"],[66,"Q"],[81,"P"],[92,"P"],[116,"P"],[121,"N"],[138,"P"],[148,"P"],[78,"R"],[107,"P"],[84,"P"],[106,"B"],[85,"P"],[108,"R"],[117,"N"],[83,"P"],[91,"P"]],[[18,"P"],[28,"N"],[17,"P"],[36,"P"],[42,"P"],[66,"P"],[77,"P"],[85,"P"],[90,"N"],[106,"P"],[117,"N"],[141,"P"],[147,"P"],[98,"Q"],[104,"B"],[82,"B"],[99,"R"],[108,"B"],[135,"P"],[34,"P"],[53,"N"],[75,"P"],[76,"P"],[83,"P"],[84,"P"]],[[17,"P"],[27,"P"],[16,"P"],[37,"P"],[43,"P"],[57,"P"],[68,"P"],[93,"P"],[99,"P"],[94,"P"],[106,"P"],[117,"P"],[141,"P"],[146,"P"],[97,"R"],[80,"B"],[46,"N"],[71,"P"],[108,"B"],[83,"P"],[84,"P"],[91,"P"],[92,"P"]],[[20,"P"],[26,"P"],[21,"P"],[33,"P"],[43,"P"],[61,"B"],[67,"P"],[82,"P"],[93,"P"],[109,"R"],[114,"P"],[138,"P"],[149,"P"],[111,"N"],[55,"P"],[79,"P"],[104,"R"],[63,"N"],[100,"Q"],[68,"P"],[75,"P"],[76,"P"]],[[21,"P"],[26,"P"],[22,"P"],[41,"P"],[51,"P"],[40,"P"],[68,"P"],[73,"P"],[89,"P"],[99,"P"],[88,"P"],[117,"P"],[123,"P"],[137,"P"],[147,"P"],[67,"P"],[106,"P"],[65,"R"],[108,"N"],[131,"N"],[29,"P"],[75,"P"],[76,"P"]],[[18,"P"],[29,"P"],[17,"P"],[36,"P"],[41,"P"],[65,"P"],[76,"P"],[84,"P"],[90,"P"],[113,"P"],[123,"P"],[140,"P"],[145,"P"],[68,"P"],[77,"N"],[57,"B"],[86,"Q"],[67,"P"],[102,"P"],[129,"P"],[75,"P"]],[[21,"P"],[26,"P"],[22,"P"],[33,"P"],[43,"P"],[68,"B"],[73,"N"],[89,"P"],[100,"N"],[88,"P"],[109,"P"],[115,"N"],[138,"P"],[148,"P"],[77,"Q"],[110,"P"],[69,"P"],[78,"R"],[95,"N"],[106,"P"],[119,"N"],[75,"P"],[76,"P"],[83,"P"],[84,"P"]],[[17,"P"],[27,"P"],[16,"P"],[45,"P"],[50,"P"],[46,"P"],[57,"P"],[67,"P"],[84,"P"],[90,"N"],[114,"N"],[125,"N"],[141,"P"],[147,"P"],[72,"N"],[48,"N"],[87,"B"],[68,"Q"],[60,"B"],[76,"P"],[75,"P"],[83,"P"]]],[[[17,"P"],[28,"P"],[16,"P"],[37,"P"],[43,"P"],[57,"P"],[67,"P"],[85,"P"],[91,"N"],[114,"P"],[124,"P"],[141,"P"],[146,"P"],[142,"P"],[96,"B"],[53,"N"],[116,"N"],[75,"N"],[133,"P"],[81,"R"],[88,"R"],[59,"P"],[60,"P"],[68,"P"]],[[17,"P"],[27,"N"],[16,"P"],[37,"P"],[43,"N"],[58,"P"],[68,"P"],[93,"P"],[98,"P"],[94,"R"],[114,"P"],[125,"N"],[140,"P"],[146,"P"],[61,"N"],[107,"N"],[62,"B"],[70,"N"],[64,"P"],[83,"P"],[84,"P"],[91,"P"],[92,"P"]],[[21,"P"],[26,"P"],[22,"P"],[41,"P"],[52,"N"],[40,"P"],[68,"P"],[74,"P"],[82,"P"],[93,"P"],[108,"P"],[113,"N"],[138,"P"],[149,"P"],[34,"P"],[128,"P"],[126,"N"],[84,"B"],[140,"N"],[78,"N"],[69,"R"],[107,"N"],[59,"P"],[60,"P"],[67,"P"]],[[21,"P"],[27,"P"],[22,"P"],[42,"P"],[53,"N"],[41,"P"],[69,"P"],[74,"P"],[90,"P"],[100,"N"],[89,"P"],[116,"P"],[121,"N"],[137,"P"],[147,"P"],[105,"P"],[96,"P"],[65,"R"],[92,"N"],[106,"R"],[118,"N"],[29,"P"],[59,"P"],[60,"P"],[67,"P"],[68,"P"]],[[18,"P"],[29,"P"],[17,"P"],[44,"P"],[50,"P"],[45,"P"],[57,"P"],[68,"P"],[85,"P"],[90,"N"],[105,"P"],[116,"N"],[141,"P"],[146,"P"],[104,"P"],[51,"N"],[110,"B"],[75,"B"],[58,"P"],[88,"R"],[102,"P"],[72,"P"],[79,"B"],[91,"P"],[92,"P"],[99,"P"],[100,"P"]],[[21,"P"],[26,"P"],[22,"P"],[33,"P"],[43,"P"],[68,"P"],[73,"P"],[89,"P"],[100,"P"],[88,"P"],[109,"P"],[115,"N"],[138,"P"],[149,"N"],[45,"P"],[81,"R"],[122,"N"],[111,"P"],[98,"P"],[116,"P"],[92,"P"],[83,"N"],[59,"P"],[60,"P"],[67,"P"]],[[18,"P"],[28,"N"],[17,"P"],[36,"P"],[42,"P"],[57,"P"],[67,"P"],[85,"P"],[90,"P"],[114,"P"],[124,"P"],[141,"P"],[147,"P"],[136,"N"],[45,"N"],[106,"P"],[92,"B"],[135,"P"],[76,"P"],[73,"N"],[77,"R"],[75,"P"],[83,"P"],[84,"P"]],[[20,"P"],[25,"P"],[21,"P"],[41,"P"],[51,"N"],[40,"P"],[69,"P"],[74,"N"],[90,"P"],[100,"N"],[89,"P"],[108,"P"],[113,"P"],[138,"P"],[149,"P"],[85,"B"],[123,"N"],[117,"P"],[36,"P"],[105,"R"],[64,"P"],[124,"P"],[79,"P"],[83,"P"],[84,"P"],[91,"P"],[92,"P"]]]],"B":[[[[17,"P"],[27,"P"],[16,"P"],[36,"P"],[41,"P"],[65,"P"],[75,"P"],[93,"P"],[99,"P"],[94,"P"],[106,"P"],[117,"P"],[140,"P"],[145,"P"],[136,"P"],[58,"P"],[113,"P"],[114,"P"],[51,"P"],[100,"P"]],[[21,"P"],[27,"P"],[22,"P"],[42,"P"],[53,"P"],[69,"P"],[74,"P"],[90,"P"],[100,"P"],[89,"P"],[117,"P"],[122,"P"],[137,"P"],[147,"P"],[38,"P"],[72,"P"],[120,"P"],[26,"P"],[51,"P"],[98,"P"]],[[20,"P"],[26,"P"],[21,"P"],[41,"P"],[52,"P"],[69,"P"],[74,"P"],[90,"P"],[101,"P"],[89,"P"],[108,"P"],[114,"P"],[138,"P"],[149,"P"],[27,"P"],[94,"P"],[78,"P"],[123,"P"],[51,"P"],[99,"P"]],[[17,"P"],[28,"P"],[16,"P"],[37,"P"],[42,"P"],[58,"P"],[69,"P"],[85,"P"],[90,"P"],[114,"P"],[125,"P"],[141,"P"],[146,"P"],[92,"P"],[101,"P"],[136,"P"],[52,"P"],[100,"P"]],[[18,"P"],[28,"P"],[17,"P"],[44,"P"],[50,"P"],[57,"P"],[68,"P"],[93,"P"],[98,"P"],[94,"P"],[113,"P"],[123,"P"],[140,"P"],[146,"P"],[133,"P"],[59,"P"],[131,"P"],[126,"P"],[52,"P"],[99,"P"]],[[20,"P"],[25,"P"],[21,"P"],[42,"P"],[52,"P"],[60,"P"],[65,"P"],[81,"P"],[92,"P"],[116,"P"],[121,"P"],[138,"P"],[149,"P"],[39,"P"],[98,"P"],[55,"P"],[62,"P"],[51,"P"],[99,"P"]],[[20,"P"],[25,"P"],[21,"P"],[41,"P"],[52,"P"],[61,"P"],[67,"P"],[90,"P"],[100,"P"],[89,"P"],[117,"P"],[123,"P"],[137,"P"],[148,"P"],[115,"P"],[42,"P"],[24,"P"],[72,"P"],[51,"P"],[99,"P"]],[[20,"P"],[26,"P"],[21,"P"],[41,"P"],[52,"P"],[61,"P"],[66,"P"],[81,"P"],[92,"P"],[108,"P"],[113,"P"],[138,"P"],[149,"P"],[83,"P"],[55,"P"],[59,"P"],[137,"P"],[50,"P"],[98,"P"]]],[[[21,"P"],[26,"P"],[22,"P"],[34,"P"],[44,"P"],[69,"P"],[75,"P"],[89,"P"],[99,"P"],[88,"P"],[108,"P"],[114,"P"],[138,"P"],[149,"P"],[78,"P"],[41,"P"],[131,"P"],[82,"B"],[52,"P"],[98,"P"]],[[20,"P"],[26,"P"],[21,"P"],[42,"P"],[53,"P"],[69,"P"],[74,"P"],[90,"P"],[101,"P"],[89,"P"],[117,"P"],[123,"P"],[138,"P"],[148,"P"],[86,"P"],[72,"P"],[29,"P"],[31,"P"],[50,"P"],[99,"P"]],[[20,"P"],[25,"P"],[21,"P"],[42,"P"],[53,"P"],[69,"P"],[75,"P"],[89,"P"],[99,"P"],[88,"P"],[108,"P"],[114,"P"],[138,"P"],[148,"P"],[101,"P"],[31,"P"],[30,"P"],[52,"P"],[100,"P"]],[[21,"P"],[27,"P"],[22,"P"],[34,"P"],[44,"P"],[69,"P"],[75,"P"],[89,"P"],[99,"P"],[88,"P"],[108,"P"],[114,"P"],[138,"P"],[149,"P"],[36,"P"],[93,"B"],[98,"B"],[97,"B"],[51,"P"],[100,"P"]],[[17,"P"],[28,"P"],[16,"P"],[44,"P"],[50,"P"],[65,"P"],[75,"P"],[93,"P"],[98,"P"],[94,"P"],[106,"P"],[117,"P"],[140,"P"],[146,"P"],[99,"P"],[70,"B"],[72,"P"]],[[21,"P"],[27,"P"],[22,"P"],[42,"P"],[53,"P"],[69,"P"],[75,"P"],[82,"P"],[92,"P"],[116,"P"],[122,"P"],[138,"P"],[148,"P"],[51,"P"],[96,"P"],[117,"P"],[100,"P"],[52,"P"],[99,"P"]],[[17,"P"],[28,"P"],[16,"P"],[44,"P"],[49,"P"],[66,"P"],[77,"P"],[93,"P"],[98,"P"],[94,"P"],[106,"P"],[117,"P"],[140,"P"],[146,"P"],[54,"P"],[131,"P"],[99,"P"],[107,"P"],[52,"P"]],[[17,"P"],[27,"P"],[16,"P"],[45,"P"],[51,"P"],[66,"P"],[76,"P"],[84,"P"],[89,"P"],[114,"P"],[124,"P"],[141,"P"],[146,"P"],[37,"P"],[67,"P"],[58,"B"],[74,"P"],[100,"P"]]],[[[20,"P"],[26,"P"],[21,"P"],[42,"P"],[52,"P"],[68,"P"],[73,"P"],[90,"P"],[101,"P"],[89,"P"],[108,"P"],[114,"N"],[138,"P"],[149,"P"],[63,"P"],[70,"P"],[91,"B"],[97,"P"],[51,"P"],[98,"P"],[83,"N"]],[[20,"P"],[26,"P"],[21,"P"],[34,"P"],[44,"P"],[69,"P"],[75,"P"],[82,"P"],[93,"N"],[108,"P"],[114,"N"],[137,"P"],[147,"N"],[129,"P"],[32,"P"],[80,"B"],[73,"P"],[135,"N"],[52,"P"],[98,"P"],[83,"N"]],[[21,"P"],[26,"P"],[22,"P"],[42,"P"],[53,"P"],[60,"P"],[66,"P"],[82,"P"],[92,"N"],[117,"P"],[122,"N"],[138,"P"],[149,"P"],[111,"N"],[108,"P"],[65,"B"],[54,"N"],[52,"P"],[100,"P"],[83,"N"]],[[17,"P"],[27,"P"],[16,"P"],[45,"P"],[51,"N"],[57,"P"],[67,"P"],[84,"P"],[89,"P"],[106,"P"],[116,"P"],[141,"P"],[147,"P"],[85,"P"],[44,"N"],[75,"N"],[49,"N"],[96,"N"],[52,"P"],[99,"P"],[83,"N"]],[[18,"P"],[29,"P"],[17,"P"],[44,"P"],[50,"P"],[65,"P"],[75,"P"],[85,"P"],[91,"P"],[113,"P"],[123,"P"],[141,"P"],[147,"N"],[51,"P"],[106,"P"],[45,"P"],[128,"P"],[125,"N"],[99,"P"],[83,"N"]],[[20,"P"],[26,"P"],[21,"P"],[42,"P"],[53,"N"],[68,"P"],[74,"N"],[82,"P"],[92,"N"],[117,"P"],[122,"P"],[138,"P"],[148,"P"],[60,"P"],[81,"B"],[123,"P"],[75,"B"],[51,"P"],[100,"P"],[84,"N"]],[[20,"P"],[25,"P"],[21,"P"],[42,"P"],[52,"P"],[61,"P"],[66,"P"],[82,"P"],[92,"P"],[109,"P"],[115,"P"],[138,"P"],[149,"P"],[120,"N"],[89,"P"],[86,"N"],[105,"P"],[83,"N"],[98,"P"]],[[21,"P"],[26,"N"],[22,"P"],[34,"P"],[45,"P"],[68,"P"],[73,"P"],[81,"P"],[92,"P"],[108,"P"],[113,"N"],[137,"P"],[147,"P"],[86,"B"],[142,"P"],[102,"P"],[107,"B"],[50,"P"],[99,"P"],[83,"N"]]],[[[20,"P"],[25,"P"],[21,"P"],[34,"P"],[45,"P"],[69,"P"],[75,"P"],[81,"P"],[91,"P"],[116,"P"],[121,"N"],[138,"P"],[149,"P"],[126,"N"],[68,"R"],[143,"P"],[109,"P"],[83,"N"],[130,"P"],[50,"P"],[100,"P"]],[[18,"P"],[28,"P"],[17,"P"],[36,"P"],[42,"N"],[66,"P"],[77,"P"],[85,"P"],[90,"N"],[106,"P"],[117,"N"],[141,"P"],[146,"P"],[100,"N"],[24,"P"],[91,"R"],[134,"P"],[52,"P"],[96,"P"],[50,"P"],[98,"P"],[83,"N"]],[[20,"P"],[26,"P"],[21,"P"],[42,"P"],[52,"P"],[68,"P"],[73,"P"],[81,"P"],[92,"P"],[116,"P"],[121,"N"],[138,"P"],[149,"P"],[87,"R"],[45,"P"],[65,"R"],[89,"P"],[75,"B"],[100,"P"],[83,"N"]],[[20,"P"],[26,"P"],[21,"P"],[41,"P"],[52,"P"],[61,"P"],[66,"P"],[89,"P"],[99,"P"],[88,"P"],[117,"P"],[123,"N"],[138,"P"],[149,"N"],[60,"B"],[62,"P"],[81,"B"],[108,"R"],[111,"B"],[51,"P"],[84,"N"]],[[18,"P"],[28,"P"],[17,"P"],[36,"P"],[41,"N"],[57,"P"],[68,"P"],[92,"P"],[98,"N"],[93,"P"],[105,"P"],[115,"P"],[141,"P"],[146,"P"],[70,"P"],[66,"B"],[88,"R"],[112,"P"],[137,"P"],[40,"P"],[51,"P"],[100,"P"],[83,"N"]],[[18,"P"],[29,"P"],[17,"P"],[37,"P"],[42,"P"],[58,"P"],[68,"P"],[92,"P"],[98,"P"],[93,"R"],[105,"P"],[116,"P"],[140,"P"],[146,"P"],[142,"N"],[54,"N"],[51,"P"],[100,"P"],[83,"N"]],[[17,"P"],[28,"N"],[16,"P"],[37,"P"],[43,"P"],[58,"P"],[68,"P"],[84,"P"],[89,"P"],[105,"P"],[116,"P"],[141,"P"],[147,"P"],[71,"R"],[139,"P"],[81,"P"],[101,"B"],[27,"P"],[98,"P"],[52,"P"],[99,"P"],[83,"N"]],[[20,"P"],[26,"N"],[21,"P"],[34,"P"],[44,"P"],[69,"P"],[74,"P"],[82,"P"],[92,"N"],[117,"P"],[122,"P"],[138,"P"],[149,"P"],[56,"B"],[77,"B"],[97,"R"],[62,"P"],[70,"B"],[45,"N"],[52,"P"],[98,"P"],[83,"N"]]],[[[21,"P"],[26,"N"],[22,"P"],[42,"P"],[52,"P"],[68,"P"],[74,"P"],[82,"B"],[92,"N"],[117,"N"],[122,"N"],[137,"P"],[147,"N"],[107,"R"],[79,"P"],[63,"Q"],[88,"B"],[109,"P"],[50,"P"],[99,"P"],[83,"N"]],[[20,"P"],[26,"P"],[21,"P"],[41,"P"],[51,"P"],[60,"P"],[65,"N"],[82,"P"],[93,"P"],[108,"P"],[113,"N"],[138,"P"],[149,"P"],[107,"R"],[69,"P"],[115,"N"],[95,"Q"],[140,"P"],[58,"N"],[66,"P"],[50,"P"],[100,"P"],[84,"N"]],[[21,"P"],[26,"P"],[22,"P"],[33,"P"],[43,"P"],[68,"P"],[74,"P"],[82,"P"],[92,"P"],[116,"P"],[121,"P"],[138,"P"],[149,"P"],[98,"B"],[58,"R"],[77,"Q"],[84,"N"],[104,"B"],[110,"N"],[52,"P"],[99,"P"]],[[20,"P"],[26,"N"],[21,"P"],[33,"P"],[44,"P"],[69,"P"],[75,"P"],[82,"P"],[93,"P"],[116,"P"],[122,"N"],[137,"P"],[148,"P"],[79,"P"],[83,"P"],[95,"P"],[92,"P"],[84,"N"],[61,"B"],[70,"Q"],[52,"P"],[100,"P"]],[[20,"P"],[25,"N"],[21,"P"],[42,"P"],[53,"P"],[68,"P"],[73,"P"],[90,"P"],[101,"N"],[89,"P"],[116,"P"],[122,"P"],[138,"P"],[149,"N"],[31,"P"],[81,"B"],[39,"P"],[106,"B"],[82,"B"],[96,"Q"],[51,"P"],[98,"P"],[83,"N"]],[[17,"P"],[28,"P"],[16,"P"],[37,"P"],[42,"P"],[65,"P"],[75,"P"],[85,"P"],[91,"N"],[114,"P"],[124,"P"],[140,"P"],[145,"P"],[98,"Q"],[32,"P"],[108,"P"],[111,"P"],[102,"P"],[24,"N"],[67,"P"],[52,"P"],[100,"P"],[84,"N"]],[[17,"P"],[27,"P"],[16,"P"],[37,"P"],[42,"P"],[57,"P"],[68,"N"],[84,"P"],[90,"N"],[106,"P"],[117,"P"],[141,"P"],[147,"P"],[111,"P"],[105,"Q"],[75,"N"],[83,"N"],[127,"P"],[51,"P"],[98,"P"]],[[17,"P"],[27,"P"],[16,"P"],[45,"P"],[51,"P"],[57,"P"],[67,"R"],[84,"P"],[89,"P"],[105,"P"],[115,"N"],[140,"P"],[146,"P"],[78,"Q"],[74,"P"],[61,"B"],[69,"R"],[103,"N"],[50,"P"],[99,"P"],[83,"N"]]],[[[18,"P"],[29,"P"],[17,"P"],[45,"P"],[50,"N"],[46,"P"],[66,"P"],[76,"P"],[85,"P"],[90,"B"],[114,"P"],[124,"N"],[140,"P"],[145,"P"],[56,"R"],[91,"P"],[87,"B"],[104,"B"],[111,"B"],[51,"P"],[98,"P"],[84,"N"]],[[20,"P"],[26,"P"],[21,"P"],[33,"P"],[44,"N"],[69,"P"],[75,"N"],[82,"P"],[92,"P"],[117,"P"],[123,"P"],[137,"P"],[147,"P"],[79,"B"],[70,"B"],[56,"P"],[57,"B"],[87,"R"],[93,"B"],[73,"R"],[52,"P"],[100,"P"],[83,"N"]],[[18,"P"],[28,"P"],[17,"P"],[44,"P"],[49,"N"],[45,"P"],[57,"P"],[68,"P"],[92,"P"],[98,"P"],[93,"P"],[114,"P"],[124,"P"],[140,"P"],[145,"P"],[81,"B"],[87,"R"],[113,"N"],[30,"N"],[96,"B"],[86,"P"],[51,"P"],[99,"P"],[83,"N"]],[[20,"P"],[26,"P"],[21,"P"],[34,"P"],[44,"P"],[69,"P"],[75,"P"],[81,"P"],[92,"N"],[116,"P"],[121,"P"],[138,"P"],[149,"P"],[101,"R"],[106,"N"],[111,"B"],[52,"P"],[66,"P"],[99,"R"],[123,"P"],[51,"P"],[100,"P"],[83,"N"]],[[21,"P"],[27,"P"],[22,"P"],[41,"P"],[52,"P"],[40,"P"],[61,"P"],[66,"P"],[81,"P"],[92,"P"],[116,"P"],[121,"P"],[138,"P"],[148,"P"],[107,"B"],[111,"B"],[89,"B"],[115,"N"],[72,"R"],[96,"B"],[50,"P"],[99,"P"],[83,"N"]],[[21,"P"],[27,"P"],[22,"P"],[33,"P"],[44,"P"],[61,"P"],[66,"P"],[89,"P"],[100,"P"],[88,"P"],[109,"P"],[115,"P"],[138,"P"],[148,"P"],[76,"B"],[71,"P"],[105,"R"],[130,"N"],[110,"P"],[77,"R"],[30,"P"],[51,"P"],[83,"N"]],[[18,"P"],[28,"N"],[17,"P"],[44,"P"],[49,"P"],[45,"P"],[57,"P"],[67,"R"],[84,"P"],[89,"N"],[106,"P"],[116,"P"],[141,"P"],[146,"P"],[65,"N"],[110,"B"],[98,"P"],[104,"P"],[102,"R"],[51,"P"],[100,"P"],[83,"N"]],[[21,"P"],[26,"P"],[22,"P"],[42,"P"],[52,"N"],[41,"P"],[69,"P"],[75,"P"],[90,"P"],[100,"P"],[89,"P"],[108,"P"],[114,"P"],[138,"P"],[148,"P"],[36,"P"],[66,"P"],[117,"P"],[86,"P"],[103,"P"],[60,"R"],[50,"P"],[84,"N"]]],[[[21,"P"],[26,"P"],[22,"P"],[34,"P"],[44,"P"],[69,"P"],[74,"P"],[81,"P"],[91,"P"],[117,"P"],[123,"P"],[138,"P"],[149,"P"],[65,"R"],[96,"B"],[129,"P"],[121,"N"],[66,"B"],[131,"N"],[143,"P"],[36,"P"],[52,"P"],[98,"P"],[83,"N"]],[[17,"P"],[28,"N"],[16,"P"],[45,"P"],[51,"P"],[46,"P"],[65,"P"],[76,"P"],[85,"P"],[90,"P"],[113,"P"],[123,"P"],[140,"P"],[145,"P"],[24,"P"],[82,"P"],[89,"B"],[103,"N"],[120,"P"],[69,"B"],[88,"R"],[97,"R"],[52,"P"],[100,"P"],[84,"N"]],[[21,"P"],[26,"N"],[22,"P"],[41,"P"],[51,"P"],[40,"P"],[60,"P"],[66,"P"],[90,"P"],[100,"P"],[89,"P"],[109,"P"],[114,"P"],[138,"P"],[148,"P"],[117,"N"],[81,"R"],[104,"P"],[103,"R"],[93,"P"],[102,"R"],[42,"P"],[82,"B"],[98,"P"],[84,"N"]],[[20,"P"],[26,"P"],[21,"P"],[42,"P"],[52,"P"],[41,"P"],[69,"P"],[75,"P"],[90,"P"],[100,"P"],[89,"P"],[109,"P"],[114,"P"],[138,"P"],[148,"P"],[61,"B"],[120,"P"],[128,"P"],[63,"R"],[71,"P"],[118,"P"],[134,"P"],[106,"R"],[83,"N"]],[[20,"P"],[26,"P"],[21,"P"],[41,"P"],[52,"P"],[40,"P"],[69,"P"],[74,"P"],[82,"P"],[93,"P"],[108,"P"],[113,"P"],[137,"P"],[148,"P"],[139,"P"],[88,"Q"],[92,"R"],[117,"N"],[129,"P"],[99,"P"],[36,"N"],[96,"P"],[50,"P"],[100,"P"],[84,"N"]],[[20,"P"],[26,"N"],[21,"P"],[33,"P"],[43,"N"],[68,"P"],[74,"P"],[82,"P"],[93,"P"],[116,"P"],[121,"N"],[137,"P"],[147,"N"],[128,"P"],[138,"P"],[59,"Q"],[65,"R"],[61,"B"],[83,"N"],[104,"N"],[51,"P"],[98,"P"]],[[20,"P"],[26,"P"],[21,"P"],[41,"P"],[52,"P"],[40,"P"],[69,"P"],[74,"P"],[82,"P"],[93,"P"],[108,"P"],[113,"N"],[138,"P"],[148,"P"],[109,"P"],[76,"R"],[116,"P"],[124,"P"],[60,"P"],[135,"P"],[114,"N"],[61,"R"],[100,"P"],[84,"N"]],[[20,"P"],[25,"P"],[21,"P"],[41,"P"],[52,"P"],[40,"P"],[69,"P"],[75,"N"],[82,"B"],[92,"P"],[108,"P"],[114,"N"],[137,"P"],[147,"N"],[59,"B"],[104,"B"],[90,"R"],[100,"P"],[134,"P"],[33,"P"],[26,"P"],[51,"P"],[98,"P"],[83,"N"]]],[[[20,"P"],[26,"N"],[21,"P"],[41,"P"],[52,"P"],[40,"P"],[69,"R"],[75,"P"],[89,"P"],[99,"P"],[88,"P"],[117,"P"],[123,"P"],[138,"P"],[149,"N"],[57,"N"],[91,"P"],[78,"B"],[122,"P"],[63,"N"],[74,"P"],[140,"N"],[50,"P"],[98,"P"],[84,"N"]],[[17,"P"],[28,"N"],[16,"P"],[44,"P"],[49,"P"],[45,"P"],[57,"P"],[68,"P"],[85,"P"],[90,"N"],[105,"P"],[115,"N"],[140,"P"],[145,"P"],[64,"P"],[58,"B"],[121,"N"],[91,"P"],[79,"R"],[73,"R"],[130,"P"],[98,"B"],[50,"P"],[99,"P"],[83,"N"]],[[17,"P"],[27,"P"],[16,"P"],[45,"P"],[50,"N"],[46,"P"],[58,"N"],[69,"B"],[85,"P"],[91,"P"],[106,"P"],[117,"P"],[140,"P"],[145,"P"],[75,"P"],[25,"N"],[81,"B"],[89,"R"],[74,"R"],[66,"R"],[52,"P"],[100,"P"],[83,"N"]],[[21,"P"],[26,"N"],[22,"P"],[33,"P"],[43,"P"],[69,"P"],[74,"N"],[90,"P"],[100,"P"],[89,"P"],[117,"P"],[123,"P"],[138,"P"],[148,"P"],[142,"P"],[83,"R"],[63,"P"],[102,"R"],[51,"P"],[37,"P"],[86,"P"],[134,"N"],[52,"P"],[84,"N"]],[[21,"P"],[26,"N"],[22,"P"],[42,"P"],[53,"N"],[41,"P"],[61,"P"],[67,"P"],[89,"P"],[100,"P"],[88,"P"],[109,"P"],[115,"N"],[138,"P"],[149,"N"],[140,"P"],[112,"N"],[59,"P"],[90,"R"],[83,"P"],[101,"N"],[99,"P"],[137,"N"],[52,"P"],[98,"P"],[84,"N"]],[[17,"P"],[27,"P"],[16,"P"],[37,"P"],[43,"P"],[65,"R"],[76,"P"],[85,"P"],[90,"P"],[106,"P"],[116,"P"],[141,"P"],[147,"N"],[72,"B"],[58,"P"],[129,"N"],[34,"P"],[94,"B"],[53,"N"],[50,"P"],[99,"P"],[83,"N"]],[[17,"P"],[28,"P"],[16,"P"],[45,"P"],[51,"P"],[46,"P"],[65,"P"],[75,"P"],[92,"P"],[97,"P"],[93,"P"],[113,"P"],[123,"P"],[141,"P"],[147,"N"],[130,"N"],[73,"N"],[32,"P"],[81,"R"],[107,"R"],[63,"B"],[87,"P"],[120,"N"],[50,"P"],[99,"P"],[83,"N"]],[[17,"P"],[27,"P"],[16,"P"],[45,"P"],[50,"P"],[46,"P"],[66,"P"],[77,"P"],[84,"P"],[90,"N"],[113,"P"],[123,"P"],[141,"P"],[146,"P"],[102,"R"],[94,"R"],[117,"P"],[39,"P"],[31,"P"],[29,"N"],[126,"P"],[103,"B"],[52,"P"],[99,"P"],[83,"N"]]]],"R":[[[[18,"P"],[29,"P"],[17,"P"],[45,"P"],[50,"P"],[57,"P"],[67,"P"],[92,"P"],[97,"P"],[93,"P"],[106,"P"],[116,"P"],[140,"P"],[145,"P"],[126,"P"],[104,"P"],[136,"P"],[125,"P"],[75,"P"],[76,"P"],[77,"P"],[84,"P"]],[[17,"P"],[28,"P"],[16,"P"],[37,"P"],[42,"P"],[66,"P"],[77,"P"],[84,"P"],[89,"P"],[113,"P"],[124,"P"],[140,"P"],[146,"P"],[137,"P"],[91,"P"],[92,"P"],[58,"P"],[75,"P"],[76,"P"]],[[18,"P"],[28,"P"],[17,"P"],[44,"P"],[50,"P"],[57,"P"],[67,"P"],[93,"P"],[98,"P"],[94,"P"],[113,"P"],[123,"P"],[141,"P"],[146,"P"],[55,"P"],[61,"P"],[125,"P"],[91,"P"],[76,"P"],[77,"P"],[78,"P"],[85,"P"]],[[17,"P"],[28,"P"],[16,"P"],[37,"P"],[42,"P"],[58,"P"],[68,"P"],[85,"P"],[90,"P"],[105,"P"],[115,"P"],[140,"P"],[145,"P"],[111,"P"],[123,"P"],[135,"P"],[120,"P"],[74,"P"],[75,"P"],[76,"P"],[83,"P"]],[[21,"P"],[26,"P"],[22,"P"],[33,"P"],[44,"P"],[69,"P"],[74,"P"],[82,"P"],[92,"P"],[117,"P"],[122,"P"],[138,"P"],[149,"P"],[102,"P"],[94,"P"],[75,"P"],[76,"P"],[83,"P"]],[[17,"P"],[27,"P"],[16,"P"],[36,"P"],[42,"P"],[65,"P"],[76,"P"],[85,"P"],[90,"P"],[113,"P"],[123,"P"],[140,"P"],[145,"P"],[24,"P"],[110,"P"],[136,"P"],[105,"P"],[75,"P"],[77,"P"],[84,"P"]],[[18,"P"],[29,"P"],[17,"P"],[37,"P"],[42,"P"],[57,"P"],[67,"P"],[85,"P"],[90,"P"],[105,"P"],[115,"P"],[140,"P"],[145,"P"],[30,"P"],[76,"P"],[34,"P"],[127,"P"],[75,"P"],[77,"P"],[84,"P"]],[[20,"P"],[25,"P"],[21,"P"],[42,"P"],[53,"P"],[68,"P"],[73,"P"],[82,"P"],[93,"P"],[109,"P"],[114,"P"],[138,"P"],[149,"P"],[105,"P"],[118,"P"],[120,"P"],[75,"P"],[76,"P"],[77,"P"],[84,"P"]]],[[[17,"P"],[28,"P"],[16,"P"],[45,"P"],[50,"P"],[57,"P"],[67,"P"],[84,"P"],[89,"P"],[106,"P"],[116,"P"],[141,"P"],[146,"P"],[114,"P"],[143,"P"],[63,"P"],[118,"P"],[74,"P"],[75,"P"],[76,"P"],[83,"P"]],[[20,"P"],[25,"P"],[21,"P"],[33,"P"],[44,"P"],[60,"P"],[65,"P"],[90,"P"],[100,"P"],[89,"P"],[117,"P"],[123,"P"],[137,"P"],[147,"P"],[67,"B"],[93,"P"],[87,"B"],[74,"P"],[75,"P"],[76,"P"],[83,"P"]],[[20,"P"],[26,"P"],[21,"P"],[33,"P"],[44,"P"],[61,"P"],[66,"P"],[89,"P"],[100,"P"],[88,"B"],[116,"P"],[122,"P"],[138,"P"],[148,"P"],[98,"B"],[87,"P"],[107,"P"],[76,"P"],[77,"P"],[78,"P"],[85,"P"]],[[17,"P"],[28,"P"],[16,"P"],[45,"P"],[50,"P"],[57,"P"],[67,"P"],[92,"P"],[98,"P"],[93,"P"],[106,"P"],[117,"P"],[140,"P"],[146,"P"],[104,"P"],[59,"B"],[79,"B"],[74,"P"],[75,"P"],[76,"P"],[83,"P"]],[[18,"P"],[29,"P"],[17,"P"],[44,"P"],[49,"P"],[57,"P"],[67,"P"],[85,"P"],[91,"P"],[105,"P"],[115,"P"],[141,"P"],[147,"P"],[77,"P"],[74,"B"],[116,"P"],[75,"P"],[76,"P"],[84,"P"]],[[20,"P"],[25,"P"],[21,"P"],[42,"P"],[52,"P"],[61,"P"],[67,"P"],[81,"P"],[92,"P"],[109,"P"],[115,"P"],[137,"P"],[147,"P"],[104,"B"],[85,"P"],[57,"B"],[70,"B"],[74,"P"],[75,"P"],[76,"P"],[83,"P"]],[[18,"P"],[28,"P"],[17,"P"],[45,"P"],[50,"P"],[65,"P"],[75,"P"],[84,"P"],[89,"P"],[105,"P"],[116,"P"],[141,"P"],[147,"P"],[76,"P"],[31,"P"],[107,"P"],[53,"P"],[74,"P"],[83,"P"]],[[18,"P"],[29,"P"],[17,"P"],[45,"P"],[50,"P"],[57,"P"],[67,"P"],[84,"P"],[89,"P"],[114,"P"],[124,"P"],[141,"P"],[146,"P"],[132,"P"],[111,"P"],[110,"B"],[53,"P"],[74,"P"],[75,"P"],[76,"P"],[83,"P"]]],[[[18,"P"],[28,"P"],[17,"P"],[44,"P"],[50,"P"],[57,"P"],[67,"P"],[93,"P"],[99,"P"],[94,"P"],[114,"P"],[125,"P"],[141,"P"],[147,"P"],[105,"P"],[92,"P"],[97,"P"],[98,"N"],[76,"P"],[77,"P"],[78,"P"],[85,"P"]],[[20,"P"],[26,"P"],[21,"P"],[41,"P"],[52,"N"],[60,"P"],[65,"B"],[81,"P"],[92,"P"],[108,"P"],[113,"P"],[137,"P"],[147,"P"],[110,"B"],[83,"B"],[70,"B"],[127,"P"],[75,"P"],[76,"P"],[77,"P"],[84,"P"]],[[20,"P"],[25,"P"],[21,"P"],[33,"P"],[44,"N"],[61,"P"],[67,"N"],[81,"P"],[91,"P"],[117,"P"],[123,"P"],[137,"P"],[147,"N"],[52,"P"],[41,"P"],[110,"P"],[79,"N"],[76,"P"],[77,"P"],[78,"P"],[85,"P"]],[[21,"P"],[27,"N"],[22,"P"],[34,"P"],[45,"P"],[68,"P"],[73,"N"],[82,"P"],[92,"P"],[116,"P"],[121,"N"],[137,"P"],[147,"P"],[26,"P"],[88,"B"],[86,"P"],[124,"P"],[76,"P"],[77,"P"],[78,"P"],[85,"P"]],[[21,"P"],[26,"P"],[22,"P"],[34,"P"],[45,"P"],[61,"P"],[67,"P"],[89,"P"],[100,"P"],[88,"P"],[117,"P"],[123,"N"],[138,"P"],[148,"P"],[56,"P"],[119,"P"],[79,"P"],[137,"P"],[80,"N"],[76,"P"],[77,"P"],[78,"P"],[85,"P"]],[[20,"P"],[25,"P"],[21,"P"],[33,"P"],[44,"P"],[69,"P"],[75,"P"],[82,"P"],[93,"P"],[109,"P"],[115,"P"],[137,"P"],[147,"N"],[121,"P"],[84,"B"],[52,"P"],[126,"P"],[135,"P"],[74,"P"],[76,"P"],[83,"P"]],[[17,"P"],[28,"P"],[16,"P"],[36,"P"],[41,"P"],[66,"P"],[77,"P"],[84,"P"],[90,"P"],[113,"P"],[123,"P"],[141,"P"],[147,"N"],[64,"B"],[111,"B"],[72,"P"],[75,"P"],[76,"P"]],[[21,"P"],[26,"P"],[22,"P"],[42,"P"],[52,"P"],[61,"P"],[67,"N"],[81,"P"],[92,"P"],[109,"P"],[115,"P"],[138,"N"],[148,"P"],[124,"N"],[88,"P"],[68,"N"],[96,"B"],[76,"P"],[77,"P"],[78,"P"],[85,"P"]]],[[[20,"P"],[26,"N"],[21,"P"],[33,"P"],[44,"P"],[68,"P"],[74,"P"],[89,"P"],[100,"P"],[88,"P"],[109,"P"],[115,"N"],[137,"P"],[147,"N"],[90,"P"],[108,"R"],[124,"P"],[143,"N"],[73,"B"],[99,"B"],[75,"P"],[76,"P"],[83,"P"]],[[21,"P"],[26,"N"],[22,"P"],[33,"P"],[44,"P"],[60,"P"],[66,"P"],[90,"P"],[100,"R"],[89,"P"],[117,"P"],[123,"N"],[138,"P"],[148,"P"],[75,"P"],[134,"N"],[115,"P"],[116,"N"],[74,"P"],[76,"P"],[83,"P"]],[[20,"P"],[26,"P"],[21,"P"],[33,"P"],[44,"P"],[61,"P"],[67,"P"],[90,"P"],[101,"N"],[89,"P"],[109,"P"],[115,"P"],[137,"P"],[147,"N"],[87,"P"],[135,"P"],[63,"R"],[72,"B"],[78,"B"],[74,"P"],[75,"P"],[76,"P"],[83,"P"]],[[17,"P"],[28,"N"],[16,"P"],[36,"P"],[41,"N"],[57,"P"],[67,"P"],[84,"P"],[89,"P"],[113,"P"],[124,"N"],[141,"P"],[146,"P"],[58,"B"],[65,"P"],[76,"P"],[97,"P"],[66,"R"],[74,"P"],[75,"P"],[83,"P"]],[[18,"P"],[29,"P"],[17,"P"],[44,"P"],[50,"N"],[58,"P"],[69,"P"],[85,"P"],[90,"P"],[114,"P"],[125,"P"],[140,"P"],[145,"N"],[95,"R"],[54,"P"],[105,"R"],[73,"N"],[118,"P"],[92,"P"],[75,"P"],[76,"P"],[77,"P"],[84,"P"]],[[17,"P"],[28,"P"],[16,"P"],[44,"P"],[49,"P"],[58,"P"],[69,"N"],[92,"P"],[98,"P"],[93,"P"],[105,"P"],[115,"N"],[141,"P"],[147,"P"],[101,"R"],[57,"B"],[142,"N"],[102,"B"],[126,"P"],[56,"B"],[74,"P"],[75,"P"],[76,"P"],[83,"P"]],[[20,"P"],[26,"N"],[21,"P"],[33,"P"],[44,"P"],[61,"P"],[67,"P"],[90,"P"],[101,"N"],[89,"P"],[108,"P"],[113,"P"],[138,"P"],[148,"P"],[126,"N"],[54,"N"],[109,"N"],[105,"R"],[71,"B"],[75,"P"],[76,"P"],[77,"P"],[84,"P"]],[[20,"P"],[25,"N"],[21,"P"],[41,"P"],[51,"N"],[60,"P"],[66,"P"],[89,"P"],[99,"P"],[88,"P"],[108,"P"],[114,"P"],[137,"P"],[147,"P"],[44,"P"],[45,"P"],[87,"P"],[67,"B"],[86,"R"],[75,"P"],[76,"P"],[77,"P"],[84,"P"]]],[[[20,"P"],[25,"P"],[21,"P"],[42,"P"],[52,"P"],[69,"P"],[74,"P"],[81,"P"],[91,"N"],[116,"P"],[121,"P"],[138,"P"],[148,"P"],[92,"B"],[66,"R"],[60,"B"],[80,"P"],[123,"P"],[93,"P"],[75,"P"],[76,"P"],[77,"P"],[84,"P"]],[[18,"P"],[29,"P"],[17,"P"],[36,"P"],[42,"P"],[57,"P"],[68,"N"],[93,"P"],[98,"R"],[94,"P"],[113,"P"],[124,"P"],[141,"P"],[146,"P"],[99,"B"],[69,"Q"],[62,"B"],[92,"R"],[76,"P"],[77,"P"],[78,"P"],[85,"P"]],[[18,"P"],[29,"P"],[17,"P"],[45,"P"],[50,"N"],[57,"P"],[67,"N"],[93,"P"],[98,"N"],[94,"P"],[105,"P"],[116,"N"],[141,"P"],[147,"P"],[129,"P"],[109,"R"],[73,"B"],[78,"N"],[120,"P"],[83,"B"],[81,"B"],[75,"P"],[76,"P"],[77,"P"],[84,"P"]],[[18,"P"],[29,"P"],[17,"P"],[36,"P"],[42,"P"],[65,"P"],[75,"P"],[92,"P"],[97,"B"],[93,"P"],[114,"P"],[124,"P"],[141,"P"],[146,"P"],[74,"P"],[61,"P"],[129,"P"],[86,"R"],[88,"Q"],[91,"Q"],[76,"P"],[83,"P"]],[[18,"P"],[28,"P"],[17,"P"],[37,"P"],[43,"P"],[66,"P"],[76,"P"],[85,"P"],[90,"B"],[106,"P"],[116,"P"],[141,"P"],[146,"P"],[97,"R"],[126,"P"],[38,"P"],[62,"R"],[98,"P"],[107,"B"],[74,"P"],[75,"P"],[83,"P"]],[[17,"P"],[28,"P"],[16,"P"],[44,"P"],[49,"P"],[66,"P"],[77,"P"],[85,"P"],[91,"P"],[106,"P"],[116,"P"],[141,"P"],[146,"P"],[82,"R"],[90,"Q"],[102,"R"],[75,"P"],[120,"P"],[114,"P"],[76,"P"],[84,"P"]],[[18,"P"],[29,"P"],[17,"P"],[45,"P"],[51,"N"],[65,"R"],[76,"P"],[92,"P"],[97,"P"],[93,"P"],[114,"P"],[125,"P"],[141,"P"],[147,"P"],[72,"Q"],[48,"P"],[99,"B"],[77,"P"],[128,"P"],[78,"P"],[85,"P"]],[[21,"P"],[27,"P"],[22,"P"],[42,"P"],[52,"P"],[60,"P"],[65,"P"],[90,"P"],[101,"P"],[89,"P"],[117,"P"],[122,"P"],[138,"P"],[148,"P"],[96,"N"],[30,"P"],[67,"Q"],[93,"R"],[62,"R"],[70,"R"],[74,"Q"],[75,"P"],[76,"P"],[77,"P"],[84,"P"]]],[[[18,"P"],[28,"N"],[17,"P"],[45,"P"],[51,"P"],[46,"P"],[65,"P"],[75,"P"],[93,"P"],[99,"N"],[94,"P"],[105,"P"],[116,"N"],[140,"P"],[145,"P"],[84,"B"],[71,"P"],[62,"B"],[87,"R"],[136,"P"],[47,"P"],[74,"P"],[76,"P"],[83,"P"]],[[18,"P"],[29,"P"],[17,"P"],[37,"P"],[42,"P"],[58,"P"],[68,"R"],[84,"P"],[89,"N"],[113,"P"],[124,"P"],[140,"P"],[145,"P"],[106,"B"],[139,"P"],[92,"B"],[111,"P"],[104,"B"],[76,"P"],[74,"P"],[75,"P"],[83,"P"]],[[18,"P"],[28,"P"],[17,"P"],[44,"P"],[50,"N"],[45,"P"],[66,"P"],[77,"P"],[92,"P"],[97,"P"],[93,"P"],[113,"P"],[123,"P"],[140,"P"],[145,"P"],[91,"B"],[80,"R"],[116,"N"],[75,"P"],[26,"P"],[96,"R"],[76,"P"],[84,"P"]],[[17,"P"],[28,"N"],[16,"P"],[37,"P"],[43,"P"],[58,"P"],[69,"P"],[84,"P"],[89,"N"],[105,"P"],[116,"P"],[140,"P"],[145,"N"],[110,"B"],[126,"P"],[81,"B"],[61,"R"],[90,"B"],[139,"P"],[104,"R"],[74,"P"],[75,"P"],[76,"P"],[83,"P"]],[[18,"P"],[29,"P"],[17,"P"],[36,"P"],[41,"P"],[58,"P"],[68,"N"],[84,"P"],[90,"N"],[106,"P"],[117,"P"],[140,"P"],[146,"P"],[46,"N"],[81,"B"],[47,"P"],[78,"P"],[104,"R"],[137,"P"],[62,"B"],[76,"P"],[77,"P"],[85,"P"]],[[21,"P"],[27,"P"],[22,"P"],[34,"P"],[44,"P"],[69,"P"],[75,"P"],[81,"P"],[91,"P"],[116,"P"],[122,"P"],[137,"P"],[147,"P"],[106,"P"],[94,"P"],[83,"P"],[74,"P"],[90,"P"],[133,"N"],[65,"R"],[76,"P"]],[[20,"P"],[26,"P"],[21,"P"],[33,"P"],[43,"P"],[61,"P"],[67,"P"],[82,"P"],[93,"P"],[109,"P"],[115,"N"],[137,"P"],[147,"N"],[103,"R"],[95,"B"],[101,"B"],[77,"P"],[94,"R"],[102,"P"],[100,"B"],[76,"P"],[78,"P"],[85,"P"]],[[18,"P"],[28,"P"],[17,"P"],[45,"P"],[50,"P"],[46,"P"],[66,"P"],[77,"B"],[92,"P"],[98,"P"],[93,"P"],[105,"P"],[116,"P"],[141,"P"],[147,"N"],[61,"R"],[132,"P"],[57,"B"],[70,"P"],[107,"B"],[74,"P"],[75,"P"],[76,"P"],[83,"P"]]],[[[18,"P"],[29,"P"],[17,"P"],[44,"P"],[50,"P"],[45,"P"],[66,"P"],[76,"P"],[92,"P"],[97,"P"],[93,"P"],[105,"P"],[115,"N"],[140,"P"],[145,"N"],[111,"N"],[139,"P"],[95,"B"],[78,"R"],[101,"P"],[62,"Q"],[94,"P"],[75,"P"],[77,"P"],[84,"P"]],[[17,"P"],[27,"N"],[16,"P"],[44,"P"],[49,"N"],[45,"P"],[65,"P"],[76,"P"],[92,"P"],[97,"N"],[93,"P"],[114,"P"],[125,"N"],[141,"P"],[146,"P"],[102,"B"],[85,"Q"],[59,"R"],[106,"R"],[105,"B"],[46,"P"],[123,"N"],[74,"P"],[75,"P"],[83,"P"]],[[21,"P"],[26,"N"],[22,"P"],[33,"P"],[43,"P"],[61,"P"],[66,"P"],[90,"R"],[100,"P"],[89,"P"],[117,"P"],[122,"N"],[138,"P"],[148,"P"],[94,"R"],[91,"Q"],[108,"P"],[101,"R"],[80,"B"],[42,"P"],[87,"N"],[74,"P"],[75,"P"],[76,"P"],[83,"P"]],[[17,"P"],[27,"N"],[16,"P"],[44,"P"],[50,"N"],[45,"P"],[66,"P"],[76,"P"],[92,"P"],[97,"P"],[93,"P"],[114,"P"],[125,"N"],[140,"P"],[146,"P"],[96,"R"],[78,"Q"],[111,"R"],[32,"P"],[46,"P"],[71,"Q"],[86,"R"],[74,"P"],[75,"P"],[83,"P"]],[[21,"P"],[26,"P"],[22,"P"],[42,"P"],[52,"P"],[41,"P"],[61,"P"],[67,"P"],[82,"P"],[93,"N"],[117,"P"],[123,"N"],[138,"P"],[149,"P"],[127,"P"],[136,"P"],[105,"B"],[130,"P"],[35,"P"],[69,"B"],[91,"R"],[48,"P"],[76,"P"],[77,"P"],[78,"P"],[85,"P"]],[[20,"P"],[26,"P"],[21,"P"],[41,"P"],[52,"P"],[40,"P"],[61,"P"],[67,"P"],[82,"P"],[92,"P"],[109,"P"],[115,"P"],[138,"P"],[149,"P"],[100,"Q"],[91,"P"],[60,"B"],[142,"P"],[56,"B"],[96,"R"],[75,"P"],[76,"P"],[77,"P"],[84,"P"]],[[18,"P"],[28,"N"],[17,"P"],[45,"P"],[50,"P"],[46,"P"],[57,"B"],[68,"P"],[84,"R"],[90,"P"],[114,"P"],[124,"N"],[140,"P"],[146,"P"],[61,"Q"],[75,"P"],[95,"Q"],[32,"P"],[107,"B"],[29,"P"],[74,"P"],[76,"P"],[83,"P"]],[[17,"P"],[27,"N"],[16,"P"],[37,"P"],[43,"P"],[65,"P"],[75,"P"],[85,"P"],[91,"Q"],[106,"P"],[116,"P"],[141,"P"],[146,"P"],[100,"B"],[63,"B"],[97,"B"],[57,"P"],[62,"P"],[55,"P"],[99,"P"],[76,"P"],[77,"P"],[84,"P"]]],[[[17,"P"],[28,"P"],[16,"P"],[44,"P"],[49,"N"],[45,"P"],[66,"P"],[76,"P"],[85,"P"],[90,"P"],[105,"R"],[116,"P"],[140,"P"],[145,"N"],[96,"B"],[43,"P"],[109,"N"],[106,"B"],[61,"B"],[62,"N"],[111,"B"],[69,"B"],[77,"P"],[78,"P"]],[[17,"P"],[28,"P"],[16,"P"],[44,"P"],[49,"P"],[45,"P"],[58,"P"],[69,"N"],[92,"R"],[98,"P"],[93,"P"],[106,"P"],[116,"P"],[141,"P"],[147,"P"],[61,"N"],[123,"P"],[56,"P"],[97,"B"],[132,"N"],[74,"B"],[25,"P"],[75,"P"],[76,"P"],[77,"P"],[84,"P"]],[[21,"P"],[26,"P"],[22,"P"],[41,"P"],[52,"P"],[40,"P"],[61,"P"],[66,"N"],[81,"N"],[91,"P"],[108,"P"],[113,"N"],[138,"P"],[149,"P"],[88,"N"],[69,"B"],[76,"P"],[98,"P"],[78,"R"],[39,"N"],[93,"P"],[75,"P"],[77,"P"],[84,"P"]],[[17,"P"],[28,"P"],[16,"P"],[45,"P"],[50,"P"],[46,"P"],[66,"P"],[76,"P"],[93,"P"],[99,"P"],[94,"P"],[105,"P"],[115,"P"],[141,"P"],[146,"P"],[72,"B"],[90,"N"],[57,"N"],[114,"N"],[102,"B"],[100,"R"],[74,"N"],[97,"P"],[77,"P"],[78,"P"],[85,"P"]],[[18,"P"],[29,"P"],[17,"P"],[36,"P"],[41,"N"],[58,"P"],[69,"P"],[93,"P"],[99,"P"],[94,"P"],[106,"P"],[117,"N"],[140,"P"],[145,"P"],[111,"P"],[76,"P"],[133,"N"],[88,"P"],[73,"R"],[100,"R"],[134,"N"],[130,"P"],[81,"N"],[75,"P"],[77,"P"],[84,"P"]],[[18,"P"],[29,"P"],[17,"P"],[45,"P"],[51,"N"],[46,"P"],[65,"P"],[76,"P"],[84,"P"],[90,"P"],[106,"P"],[116,"P"],[140,"P"],[145,"P"],[118,"N"],[66,"R"],[53,"P"],[83,"R"],[132,"N"],[111,"B"],[75,"P"],[77,"P"]],[[21,"P"],[27,"N"],[22,"P"],[41,"P"],[52,"N"],[40,"P"],[68,"P"],[74,"N"],[81,"P"],[92,"N"],[116,"P"],[122,"N"],[137,"P"],[147,"P"],[65,"P"],[82,"P"],[67,"P"],[101,"P"],[117,"N"],[53,"N"],[59,"R"],[75,"P"],[56,"R"],[76,"P"],[77,"P"],[84,"P"]],[[17,"P"],[28,"P"],[16,"P"],[37,"P"],[42,"P"],[66,"P"],[77,"P"],[93,"P"],[99,"P"],[94,"P"],[113,"P"],[124,"P"],[141,"P"],[147,"P"],[76,"P"],[72,"N"],[63,"N"],[112,"P"],[106,"N"],[65,"N"],[134,"P"],[105,"R"],[74,"P"],[75,"P"],[83,"P"]]]],"Q":[[[[18,"P"],[28,"P"],[17,"P"],[45,"P"],[51,"P"],[46,"P"],[66,"P"],[77,"P"],[65,"P"],[93,"P"],[98,"P"],[94,"P"],[106,"P"],[116,"P"],[105,"P"],[140,"P"],[146,"P"],[141,"P"],[57,"P"],[78,"P"],[96,"P"],[137,"P"],[76,"P"],[85,"P"]],[[17,"P"],[28,"P"],[16,"P"],[37,"P"],[42,"P"],[38,"P"],[66,"P"],[77,"P"],[65,"P"],[84,"P"],[89,"P"],[85,"P"],[105,"P"],[116,"P"],[104,"P"],[140,"P"],[145,"P"],[141,"P"],[136,"P"],[92,"P"],[125,"P"],[53,"P"],[74,"P"],[83,"P"]],[[17,"P"],[27,"P"],[16,"P"],[45,"P"],[51,"P"],[46,"P"],[58,"P"],[68,"P"],[57,"P"],[84,"P"],[90,"P"],[85,"P"],[105,"P"],[115,"P"],[104,"P"],[140,"P"],[145,"P"],[141,"P"],[53,"P"],[52,"P"],[26,"P"],[88,"P"],[74,"P"],[83,"P"]],[[18,"P"],[28,"P"],[17,"P"],[44,"P"],[50,"P"],[45,"P"],[65,"P"],[76,"P"],[64,"P"],[92,"P"],[98,"P"],[93,"P"],[106,"P"],[117,"P"],[105,"P"],[140,"P"],[146,"P"],[141,"P"],[57,"P"],[109,"P"],[138,"P"],[101,"P"],[74,"P"],[83,"P"]],[[17,"P"],[28,"P"],[16,"P"],[44,"P"],[49,"P"],[45,"P"],[58,"P"],[68,"P"],[57,"P"],[85,"P"],[90,"P"],[86,"P"],[113,"P"],[124,"P"],[112,"P"],[140,"P"],[145,"P"],[141,"P"],[77,"P"],[133,"P"],[135,"P"],[75,"P"],[84,"P"]],[[20,"P"],[25,"P"],[21,"P"],[41,"P"],[51,"P"],[40,"P"],[61,"P"],[67,"P"],[62,"P"],[89,"P"],[100,"P"],[88,"P"],[108,"P"],[113,"P"],[109,"P"],[137,"P"],[148,"P"],[136,"P"],[65,"P"],[54,"P"],[24,"P"],[99,"P"],[74,"P"],[83,"P"]],[[18,"P"],[29,"P"],[17,"P"],[44,"P"],[49,"P"],[45,"P"],[66,"P"],[76,"P"],[65,"P"],[93,"P"],[99,"P"],[94,"P"],[106,"P"],[116,"P"],[105,"P"],[140,"P"],[146,"P"],[141,"P"],[107,"P"],[81,"P"],[127,"P"],[75,"P"],[74,"P"],[83,"P"]],[[20,"P"],[25,"P"],[21,"P"],[41,"P"],[51,"P"],[40,"P"],[61,"P"],[67,"P"],[62,"P"],[89,"P"],[99,"P"],[88,"P"],[116,"P"],[121,"P"],[117,"P"],[138,"P"],[149,"P"],[137,"P"],[31,"P"],[42,"P"],[101,"P"],[108,"P"],[76,"P"],[85,"P"]]],[[[17,"P"],[28,"P"],[16,"P"],[44,"P"],[49,"P"],[45,"P"],[66,"P"],[76,"P"],[65,"P"],[85,"P"],[91,"P"],[86,"P"],[113,"P"],[124,"P"],[112,"P"],[140,"P"],[146,"P"],[141,"P"],[139,"P"],[137,"P"],[105,"B"],[100,"P"],[74,"P"],[83,"P"]],[[17,"P"],[28,"P"],[16,"P"],[37,"P"],[42,"P"],[38,"P"],[65,"B"],[76,"P"],[64,"P"],[84,"P"],[89,"P"],[85,"P"],[114,"P"],[124,"P"],[113,"P"],[140,"P"],[146,"P"],[141,"P"],[30,"P"],[106,"B"],[74,"P"],[83,"P"]],[[20,"P"],[25,"P"],[21,"P"],[41,"P"],[51,"P"],[40,"P"],[61,"P"],[66,"P"],[62,"P"],[89,"P"],[99,"P"],[88,"P"],[108,"P"],[113,"P"],[109,"P"],[138,"P"],[149,"P"],[137,"P"],[106,"B"],[98,"P"],[73,"P"],[64,"P"],[74,"P"],[83,"P"]],[[17,"P"],[28,"P"],[16,"P"],[37,"P"],[43,"P"],[38,"P"],[66,"P"],[76,"P"],[65,"P"],[84,"P"],[90,"P"],[85,"P"],[114,"P"],[125,"P"],[113,"P"],[140,"P"],[145,"P"],[141,"P"],[53,"P"],[88,"B"],[133,"P"],[74,"P"],[83,"P"]],[[20,"P"],[26,"P"],[21,"P"],[41,"P"],[51,"P"],[40,"P"],[60,"P"],[66,"P"],[61,"P"],[90,"P"],[100,"P"],[89,"P"],[116,"P"],[121,"P"],[117,"P"],[137,"P"],[147,"P"],[136,"P"],[30,"P"],[95,"P"],[82,"P"],[85,"B"],[74,"P"],[83,"P"]],[[18,"P"],[28,"P"],[17,"P"],[44,"P"],[50,"P"],[45,"P"],[65,"P"],[76,"P"],[64,"P"],[92,"P"],[98,"P"],[93,"P"],[114,"P"],[125,"P"],[113,"P"],[140,"P"],[145,"P"],[141,"P"],[72,"B"],[61,"P"],[73,"P"],[85,"P"]],[[17,"P"],[28,"P"],[16,"P"],[37,"P"],[43,"P"],[38,"P"],[66,"P"],[76,"P"],[65,"P"],[85,"P"],[90,"P"],[86,"P"],[113,"P"],[123,"P"],[112,"P"],[140,"P"],[145,"P"],[141,"P"],[110,"B"],[106,"P"],[71,"P"],[100,"B"],[75,"P"],[84,"P"]],[[20,"P"],[26,"P"],[21,"P"],[34,"P"],[45,"P"],[33,"P"],[61,"P"],[66,"P"],[62,"P"],[89,"P"],[100,"P"],[88,"P"],[117,"P"],[123,"P"],[118,"P"],[137,"P"],[147,"P"],[136,"P"],[98,"B"],[70,"P"],[87,"B"],[31,"P"],[75,"P"],[84,"P"]]],[[[18,"P"],[29,"N"],[17,"P"],[45,"P"],[51,"P"],[46,"P"],[65,"P"],[75,"P"],[64,"P"],[84,"P"],[90,"P"],[85,"N"],[114,"P"],[125,"P"],[113,"P"],[140,"P"],[145,"P"],[141,"P"],[133,"P"],[58,"P"],[143,"N"],[94,"B"],[103,"P"],[76,"P"]],[[21,"P"],[26,"P"],[22,"P"],[42,"P"],[52,"P"],[41,"P"],[68,"P"],[74,"P"],[69,"P"],[89,"P"],[99,"P"],[88,"P"],[108,"P"],[114,"P"],[109,"P"],[137,"P"],[147,"P"],[136,"P"],[103,"B"],[62,"N"],[82,"P"],[105,"P"],[80,"B"],[76,"P"],[85,"N"]],[[18,"P"],[29,"P"],[17,"P"],[44,"P"],[50,"N"],[45,"P"],[65,"B"],[76,"P"],[64,"P"],[92,"P"],[98,"P"],[93,"P"],[113,"P"],[123,"P"],[112,"P"],[141,"P"],[147,"N"],[142,"P"],[104,"N"],[63,"B"],[78,"N"],[89,"B"],[74,"P"],[83,"N"]],[[18,"P"],[29,"N"],[17,"P"],[44,"P"],[49,"P"],[45,"P"],[66,"P"],[77,"N"],[65,"B"],[92,"P"],[98,"P"],[93,"P"],[105,"P"],[115,"N"],[104,"P"],[140,"P"],[145,"P"],[141,"P"],[87,"P"],[121,"P"],[94,"B"],[74,"P"],[83,"N"]],[[20,"P"],[25,"P"],[21,"P"],[42,"P"],[52,"P"],[41,"P"],[68,"P"],[73,"N"],[69,"P"],[90,"P"],[101,"B"],[89,"P"],[116,"P"],[121,"N"],[117,"P"],[137,"N"],[147,"N"],[136,"P"],[59,"P"],[64,"P"],[91,"B"],[75,"P"],[84,"N"]],[[17,"P"],[27,"N"],[16,"P"],[45,"P"],[51,"N"],[46,"P"],[57,"P"],[68,"P"],[56,"P"],[93,"P"],[99,"P"],[94,"P"],[105,"P"],[116,"N"],[104,"P"],[141,"P"],[147,"P"],[142,"P"],[89,"P"],[34,"P"],[66,"B"],[58,"B"],[140,"P"],[74,"P"],[83,"N"]],[[20,"P"],[26,"N"],[21,"P"],[41,"P"],[52,"P"],[40,"P"],[61,"P"],[66,"N"],[62,"P"],[81,"P"],[92,"P"],[80,"P"],[109,"P"],[114,"P"],[110,"P"],[138,"P"],[149,"N"],[137,"P"],[76,"B"],[64,"B"],[95,"B"],[56,"B"],[57,"B"],[75,"P"],[84,"N"]],[[17,"P"],[27,"P"],[16,"P"],[45,"P"],[50,"P"],[46,"P"],[58,"P"],[69,"P"],[57,"P"],[85,"P"],[90,"P"],[86,"P"],[113,"P"],[124,"N"],[112,"P"],[141,"P"],[147,"P"],[142,"P"],[53,"N"],[72,"B"],[48,"P"],[61,"P"],[38,"P"],[74,"P"],[83,"N"]]],[[[21,"P"],[27,"P"],[22,"P"],[41,"P"],[52,"P"],[40,"P"],[61,"P"],[67,"P"],[62,"P"],[81,"P"],[92,"R"],[80,"P"],[116,"P"],[121,"P"],[117,"P"],[137,"P"],[148,"P"],[136,"P"],[93,"R"],[73,"P"],[130,"P"],[66,"B"],[75,"P"],[84,"N"],[90,"B"]],[[20,"P"],[25,"P"],[21,"P"],[42,"P"],[52,"P"],[41,"P"],[69,"P"],[75,"P"],[70,"P"],[82,"P"],[93,"P"],[81,"P"],[109,"P"],[114,"P"],[110,"P"],[138,"P"],[149,"P"],[137,"P"],[111,"B"],[107,"B"],[142,"P"],[97,"R"],[103,"R"],[76,"P"],[85,"N"],[91,"B"]],[[18,"P"],[29,"P"],[17,"P"],[37,"P"],[42,"P"],[38,"P"],[58,"N"],[69,"P"],[57,"P"],[92,"P"],[98,"P"],[93,"P"],[105,"P"],[115,"N"],[104,"P"],[141,"P"],[146,"P"],[142,"P"],[67,"P"],[79,"R"],[63,"B"],[71,"R"],[74,"P"],[83,"N"],[89,"B"]],[[20,"P"],[26,"P"],[21,"P"],[41,"P"],[52,"P"],[40,"P"],[69,"P"],[74,"P"],[70,"P"],[90,"P"],[100,"P"],[89,"B"],[109,"P"],[114,"P"],[110,"P"],[137,"P"],[147,"N"],[136,"P"],[85,"B"],[133,"P"],[92,"R"],[77,"N"],[79,"P"],[83,"N"]],[[17,"P"],[27,"N"],[16,"P"],[36,"P"],[42,"N"],[37,"P"],[58,"P"],[68,"N"],[57,"B"],[92,"P"],[98,"P"],[93,"P"],[113,"P"],[124,"P"],[112,"P"],[140,"P"],[146,"P"],[141,"P"],[47,"P"],[106,"B"],[104,"R"],[85,"B"],[74,"P"],[83,"N"],[89,"B"]],[[21,"P"],[26,"P"],[22,"P"],[33,"P"],[44,"P"],[32,"P"],[69,"P"],[74,"P"],[70,"P"],[89,"B"],[100,"N"],[88,"P"],[108,"P"],[114,"P"],[109,"P"],[137,"P"],[148,"P"],[136,"P"],[64,"R"],[48,"P"],[46,"N"],[87,"R"],[38,"P"],[102,"N"],[83,"N"]],[[18,"P"],[29,"P"],[17,"P"],[45,"P"],[50,"P"],[46,"P"],[57,"P"],[68,"N"],[56,"R"],[85,"B"],[90,"N"],[86,"P"],[105,"P"],[116,"P"],[104,"P"],[140,"P"],[145,"P"],[141,"P"],[115,"P"],[112,"P"],[107,"N"],[132,"N"],[74,"P"],[83,"N"],[89,"B"]],[[18,"P"],[29,"N"],[17,"P"],[45,"P"],[50,"N"],[46,"P"],[66,"P"],[76,"N"],[65,"P"],[92,"P"],[98,"P"],[93,"P"],[114,"P"],[125,"P"],[113,"P"],[140,"P"],[146,"P"],[141,"P"],[78,"B"],[89,"R"],[143,"P"],[39,"N"],[100,"R"],[105,"P"],[75,"P"],[84,"N"],[90,"B"]]],[[[20,"P"],[25,"P"],[21,"P"],[42,"P"],[52,"P"],[41,"P"],[61,"P"],[67,"P"],[62,"P"],[90,"P"],[100,"P"],[89,"P"],[108,"P"],[114,"P"],[109,"P"],[138,"P"],[148,"P"],[137,"P"],[125,"P"],[129,"P"],[131,"P"],[32,"N"],[77,"P"],[64,"B"],[102,"Q"],[76,"P"],[85,"N"],[91,"B"]],[[17,"P"],[27,"N"],[16,"P"],[36,"P"],[42,"N"],[37,"P"],[66,"P"],[76,"N"],[65,"P"],[93,"P"],[98,"P"],[94,"P"],[105,"P"],[115,"N"],[104,"P"],[141,"P"],[146,"P"],[142,"P"],[29,"N"],[52,"P"],[108,"R"],[96,"R"],[86,"Q"],[74,"P"],[83,"N"],[89,"B"]],[[18,"P"],[29,"P"],[17,"P"],[37,"P"],[42,"P"],[38,"P"],[57,"P"],[68,"N"],[56,"P"],[85,"N"],[91,"B"],[86,"P"],[113,"P"],[124,"P"],[112,"P"],[141,"P"],[146,"P"],[142,"P"],[88,"R"],[79,"P"],[98,"R"],[41,"P"],[102,"R"],[125,"P"],[76,"P"]],[[21,"P"],[26,"P"],[22,"P"],[34,"P"],[45,"N"],[33,"P"],[68,"P"],[74,"P"],[69,"P"],[81,"P"],[91,"P"],[80,"P"],[116,"P"],[121,"P"],[117,"P"],[137,"P"],[147,"P"],[136,"P"],[92,"Q"],[73,"B"],[77,"B"],[106,"Q"],[61,"P"],[83,"N"],[89,"B"]],[[20,"P"],[25,"N"],[21,"P"],[42,"P"],[52,"P"],[41,"P"],[68,"P"],[74,"P"],[69,"P"],[81,"P"],[92,"P"],[80,"P"],[117,"P"],[123,"N"],[118,"P"],[138,"P"],[149,"N"],[137,"P"],[93,"R"],[73,"Q"],[62,"R"],[104,"Q"],[110,"R"],[119,"P"],[83,"N"],[89,"B"]],[[21,"P"],[26,"N"],[22,"P"],[42,"P"],[53,"N"],[41,"P"],[61,"P"],[66,"P"],[62,"P"],[90,"P"],[101,"N"],[89,"P"],[116,"P"],[122,"P"],[117,"P"],[138,"P"],[149,"P"],[137,"P"],[67,"Q"],[88,"B"],[52,"P"],[32,"P"],[70,"Q"],[93,"R"],[105,"N"],[76,"P"],[85,"N"],[91,"B"]],[[18,"P"],[29,"P"],[17,"P"],[44,"P"],[50,"P"],[45,"P"],[58,"B"],[69,"B"],[57,"P"],[92,"P"],[98,"N"],[93,"P"],[114,"P"],[125,"P"],[113,"P"],[140,"P"],[146,"P"],[141,"P"],[83,"N"],[101,"Q"],[24,"N"],[77,"P"],[74,"P"],[89,"B"]],[[20,"P"],[25,"P"],[21,"P"],[41,"P"],[52,"P"],[40,"P"],[61,"P"],[67,"P"],[62,"P"],[89,"P"],[100,"N"],[88,"P"],[109,"R"],[115,"P"],[110,"P"],[138,"P"],[149,"P"],[137,"P"],[74,"P"],[86,"B"],[56,"Q"],[76,"Q"],[63,"R"],[75,"P"],[84,"N"],[90,"B"]]],[[[20,"P"],[25,"N"],[21,"P"],[42,"P"],[52,"N"],[41,"P"],[69,"P"],[75,"P"],[70,"P"],[82,"P"],[93,"N"],[81,"P"],[116,"P"],[122,"N"],[117,"P"],[137,"P"],[148,"P"],[136,"P"],[99,"B"],[128,"N"],[90,"P"],[94,"R"],[53,"N"],[63,"B"],[74,"P"],[83,"N"],[89,"B"]],[[20,"P"],[25,"P"],[21,"P"],[34,"P"],[45,"P"],[33,"P"],[69,"P"],[75,"P"],[70,"P"],[89,"P"],[99,"N"],[88,"P"],[109,"P"],[115,"P"],[110,"P"],[137,"P"],[147,"P"],[136,"P"],[87,"R"],[62,"P"],[40,"N"],[50,"N"],[135,"P"],[84,"N"],[90,"B"]],[[20,"P"],[25,"N"],[21,"P"],[41,"P"],[51,"N"],[40,"P"],[68,"P"],[74,"N"],[69,"P"],[90,"B"],[100,"P"],[89,"B"],[109,"P"],[114,"P"],[110,"R"],[137,"P"],[147,"P"],[136,"P"],[117,"N"],[46,"P"],[58,"B"],[103,"B"],[93,"B"],[75,"P"],[84,"N"]],[[21,"P"],[26,"P"],[22,"P"],[33,"P"],[43,"P"],[32,"P"],[60,"P"],[66,"P"],[61,"P"],[89,"P"],[100,"P"],[88,"P"],[109,"P"],[114,"N"],[110,"P"],[138,"P"],[149,"P"],[137,"P"],[44,"N"],[107,"B"],[102,"B"],[123,"P"],[87,"R"],[68,"B"],[75,"P"],[84,"N"],[90,"B"]],[[18,"P"],[28,"P"],[17,"P"],[44,"P"],[50,"P"],[45,"P"],[66,"P"],[77,"P"],[65,"P"],[92,"P"],[98,"P"],[93,"P"],[105,"P"],[115,"P"],[104,"P"],[140,"P"],[146,"P"],[141,"P"],[70,"B"],[58,"R"],[51,"N"],[99,"R"],[73,"B"],[79,"R"],[57,"B"],[76,"P"],[85,"N"],[91,"B"]],[[18,"P"],[29,"P"],[17,"P"],[36,"P"],[41,"N"],[37,"P"],[57,"P"],[68,"N"],[56,"P"],[92,"P"],[98,"N"],[93,"P"],[106,"P"],[117,"P"],[105,"P"],[141,"P"],[147,"P"],[142,"P"],[85,"B"],[101,"P"],[110,"R"],[69,"B"],[64,"R"],[79,"B"],[131,"P"],[74,"P"],[83,"N"],[89,"B"]],[[21,"P"],[27,"P"],[22,"P"],[34,"P"],[45,"P"],[33,"P"],[69,"R"],[74,"B"],[70,"P"],[89,"P"],[100,"N"],[88,"P"],[108,"P"],[113,"N"],[109,"P"],[138,"P"],[149,"P"],[137,"P"],[67,"N"],[110,"R"],[36,"P"],[71,"B"],[66,"P"],[75,"P"],[84,"N"],[90,"B"]],[[17,"P"],[28,"P"],[16,"P"],[44,"P"],[50,"N"],[45,"P"],[57,"P"],[68,"R"],[56,"P"],[85,"P"],[91,"P"],[86,"P"],[106,"P"],[117,"P"],[105,"P"],[140,"P"],[146,"P"],[141,"P"],[78,"B"],[46,"P"],[130,"N"],[108,"B"],[40,"N"],[79,"N"],[75,"P"],[84,"N"],[90,"B"]]],[[[18,"P"],[28,"P"],[17,"P"],[37,"P"],[43,"N"],[38,"P"],[57,"P"],[68,"P"],[56,"P"],[93,"P"],[98,"N"],[94,"P"],[105,"P"],[115,"P"],[104,"P"],[141,"P"],[147,"N"],[142,"P"],[48,"P"],[71,"Q"],[52,"P"],[79,"Q"],[32,"N"],[96,"R"],[112,"P"],[76,"B"],[75,"P"],[84,"N"],[90,"B"]],[[18,"P"],[28,"P"],[17,"P"],[44,"P"],[49,"N"],[45,"P"],[57,"P"],[67,"N"],[56,"P"],[93,"P"],[99,"N"],[94,"P"],[114,"P"],[124,"P"],[113,"P"],[140,"P"],[146,"P"],[141,"P"],[65,"R"],[102,"R"],[98,"P"],[46,"P"],[53,"N"],[105,"R"],[76,"P"],[85,"N"],[91,"B"]],[[18,"P"],[28,"P"],[17,"P"],[36,"P"],[42,"P"],[37,"P"],[65,"P"],[76,"P"],[64,"P"],[92,"P"],[97,"P"],[93,"P"],[106,"R"],[116,"P"],[105,"P"],[141,"P"],[146,"P"],[142,"P"],[79,"N"],[135,"P"],[69,"B"],[126,"N"],[68,"B"],[139,"P"],[115,"N"],[85,"N"],[91,"B"]],[[18,"P"],[29,"N"],[17,"P"],[45,"P"],[50,"P"],[46,"P"],[57,"P"],[68,"N"],[56,"P"],[93,"P"],[98,"P"],[94,"P"],[105,"P"],[115,"N"],[104,"P"],[141,"P"],[147,"P"],[142,"P"],[48,"P"],[74,"B"],[117,"N"],[110,"Q"],[64,"N"],[91,"R"],[59,"B"],[89,"N"],[75,"P"],[84,"N"],[90,"B"]],[[18,"P"],[29,"N"],[17,"P"],[45,"P"],[50,"N"],[46,"P"],[65,"P"],[75,"P"],[64,"P"],[85,"N"],[91,"N"],[86,"P"],[106,"R"],[117,"N"],[105,"P"],[140,"P"],[146,"P"],[141,"P"],[83,"B"],[96,"Q"],[74,"B"],[61,"B"],[70,"P"],[108,"P"],[84,"N"],[90,"B"]],[[20,"P"],[26,"P"],[21,"P"],[33,"P"],[44,"P"],[32,"P"],[68,"P"],[74,"P"],[69,"P"],[81,"P"],[92,"P"],[80,"P"],[117,"P"],[122,"P"],[118,"P"],[137,"P"],[147,"N"],[136,"P"],[87,"N"],[124,"P"],[94,"N"],[66,"Q"],[100,"R"],[78,"B"],[91,"B"],[60,"B"],[83,"N"],[89,"B"]],[[18,"P"],[29,"P"],[17,"P"],[44,"P"],[50,"P"],[45,"P"],[58,"P"],[68,"N"],[57,"P"],[92,"P"],[98,"P"],[93,"P"],[114,"P"],[125,"N"],[113,"P"],[141,"P"],[147,"P"],[142,"P"],[91,"P"],[48,"P"],[120,"P"],[67,"B"],[34,"P"],[96,"R"],[97,"Q"],[109,"P"],[75,"P"],[84,"N"],[90,"B"]],[[18,"P"],[28,"P"],[17,"P"],[45,"P"],[50,"P"],[46,"P"],[57,"P"],[67,"N"],[56,"P"],[84,"P"],[89,"N"],[85,"N"],[114,"P"],[124,"P"],[113,"P"],[141,"P"],[146,"P"],[142,"P"],[134,"N"],[79,"B"],[29,"N"],[63,"Q"],[87,"B"],[94,"Q"],[105,"R"],[76,"P"],[91,"B"]]],[[[17,"P"],[27,"N"],[16,"P"],[37,"P"],[43,"N"],[38,"P"],[66,"P"],[77,"P"],[65,"P"],[84,"P"],[89,"B"],[85,"P"],[113,"P"],[124,"N"],[112,"P"],[141,"P"],[147,"P"],[142,"P"],[58,"B"],[82,"P"],[70,"R"],[56,"B"],[110,"R"],[139,"N"],[28,"N"],[97,"N"],[75,"B"],[74,"P"],[83,"N"]],[[18,"P"],[28,"N"],[17,"P"],[36,"P"],[42,"N"],[37,"P"],[65,"P"],[75,"R"],[64,"P"],[84,"P"],[89,"B"],[85,"P"],[113,"P"],[123,"N"],[112,"P"],[141,"P"],[147,"P"],[142,"P"],[132,"N"],[61,"R"],[25,"P"],[67,"P"],[139,"P"],[103,"R"],[56,"P"],[88,"R"],[74,"P"],[83,"N"]],[[20,"P"],[25,"P"],[21,"P"],[34,"P"],[44,"P"],[33,"P"],[69,"B"],[74,"N"],[70,"P"],[82,"P"],[93,"P"],[81,"P"],[108,"P"],[113,"P"],[109,"P"],[137,"P"],[148,"P"],[136,"P"],[97,"R"],[125,"N"],[126,"N"],[60,"P"],[64,"R"],[85,"N"],[107,"B"],[76,"P"],[91,"B"]],[[18,"P"],[28,"P"],[17,"P"],[36,"P"],[41,"P"],[37,"P"],[65,"P"],[75,"P"],[64,"P"],[92,"P"],[97,"N"],[93,"P"],[114,"P"],[125,"N"],[113,"P"],[140,"P"],[145,"P"],[141,"P"],[86,"N"],[69,"R"],[85,"N"],[134,"N"],[94,"N"],[72,"N"],[80,"N"],[112,"P"],[76,"P"],[91,"B"]],[[21,"P"],[27,"P"],[22,"P"],[42,"P"],[52,"N"],[41,"P"],[69,"P"],[75,"P"],[70,"P"],[82,"P"],[92,"N"],[81,"P"],[109,"P"],[115,"P"],[110,"P"],[137,"P"],[148,"P"],[136,"P"],[25,"N"],[83,"N"],[104,"P"],[106,"R"],[78,"N"],[98,"N"],[87,"R"],[74,"P"],[89,"B"]],[[20,"P"],[25,"P"],[21,"P"],[33,"P"],[43,"P"],[32,"P"],[60,"P"],[65,"P"],[61,"P"],[90,"P"],[100,"N"],[89,"B"],[108,"P"],[113,"P"],[109,"P"],[138,"P"],[148,"P"],[137,"P"],[84,"R"],[79,"R"],[128,"P"],[46,"N"],[101,"B"],[107,"B"],[129,"N"],[123,"N"],[74,"P"],[83,"N"]],[[17,"P"],[28,"N"],[16,"P"],[44,"P"],[49,"P"],[45,"P"],[66,"P"],[77,"P"],[65,"P"],[84,"N"],[89,"N"],[85,"P"],[105,"P"],[116,"P"],[104,"P"],[140,"P"],[145,"P"],[141,"P"],[98,"N"],[132,"N"],[142,"N"],[69,"R"],[35,"P"],[32,"N"],[41,"P"],[99,"B"],[130,"N"],[75,"P"],[90,"B"]],[[20,"P"],[26,"P"],[21,"P"],[41,"P"],[51,"P"],[40,"P"],[61,"P"],[67,"P"],[62,"P"],[89,"P"],[99,"N"],[88,"P"],[108,"P"],[113,"P"],[109,"P"],[137,"P"],[148,"P"],[136,"P"],[118,"P"],[141,"P"],[78,"R"],[25,"N"],[81,"N"],[66,"R"],[60,"B"],[128,"P"],[103,"B"],[76,"P"],[85,"N"],[91,"B"]]]]}
+const paths={"K":[[[3,10,18,27,36,44,51,60,67,75,84,91,99,107,115,123,132,140,147,155,163],[3,11,19,27,36,37,46,55,62,69,76,83,91,99,107,115,123,132,139,147,155,163],[3,11,19,27,26,25,32,41,49,58,67,75,83,92,99,108,115,123,132,139,147,155,163],[3,12,19,27,36,44,51,60,67,75,82,90,98,106,115,123,132,140,147,155,163],[3,11,20,27,36,44,52,60,67,75,83,92,100,108,115,123,131,140,147,155,163],[3,11,19,27,36,43,52,59,67,75,84,91,99,108,115,123,131,140,147,155,163],[3,10,19,27,36,43,51,59,58,65,74,83,91,99,108,115,123,132,140,147,155,163],[3,11,20,28,29,30,39,46,53,60,67,76,84,91,99,107,115,123,131,139,147,155,163]],[[3,10,18,26,35,44,52,60,67,75,84,85,86,95,103,110,117,124,131,140,147,155,163],[3,11,20,27,28,37,45,52,59,67,75,84,91,99,106,114,121,130,138,147,155,163],[3,12,20,28,35,43,51,52,61,69,76,83,92,100,101,102,111,118,125,133,141,148,155,163],[3,10,18,27,28,37,45,53,60,67,68,69,78,85,92,99,107,116,124,131,139,147,155,163],[3,10,18,26,34,42,51,60,67,75,76,77,86,94,101,109,117,124,132,139,147,155,163],[3,10,19,28,36,43,51,52,61,70,77,86,95,102,109,116,123,131,139,147,155,163],[3,11,10,17,25,33,42,43,52,60,69,78,86,93,94,103,110,117,124,131,139,147,155,163],[3,11,19,27,36,37,46,55,62,69,76,84,91,100,101,108,116,123,131,140,147,155,163]],[[3,10,19,27,28,29,38,45,52,59,68,76,84,92,99,98,105,113,120,128,137,146,154,163],[3,12,19,27,35,44,52,59,68,75,82,91,99,100,101,110,117,124,131,140,147,155,163],[3,11,19,27,35,43,52,61,68,77,84,91,92,93,102,111,118,125,134,141,148,155,163],[3,11,20,27,34,42,51,58,67,76,84,85,94,103,110,117,124,133,140,147,155,163],[3,11,19,27,36,44,51,52,61,68,67,74,82,91,99,108,116,123,131,139,147,155,163],[3,10,19,28,35,43,44,51,59,67,75,76,85,93,102,110,117,124,131,139,147,155,163],[3,12,20,27,28,36,43,51,59,68,75,74,73,80,89,98,107,116,123,132,140,147,155,163],[3,11,20,27,28,29,38,45,52,61,69,77,78,87,95,103,110,117,125,132,139,148,155,163]],[[3,11,19,27,36,43,44,45,54,62,70,79,87,94,103,111,118,125,124,123,130,138,147,155,163],[3,11,12,21,29,37,44,51,58,67,76,85,92,99,108,116,123,132,140,148,155,163],[3,10,19,27,35,44,51,59,68,69,78,87,94,102,109,116,123,131,140,147,155,163],[3,12,19,27,36,44,51,60,67,74,82,91,100,108,115,116,124,131,139,147,155,163],[3,11,19,27,35,43,44,45,54,63,71,79,87,94,101,102,111,118,125,132,139,147,155,163],[3,11,18,17,24,33,41,50,59,67,74,73,80,88,96,105,113,121,130,138,146,154,163],[3,12,20,28,37,44,52,60,61,70,78,85,92,100,109,116,123,130,138,147,155,163],[3,11,20,29,37,46,53,52,51,58,66,75,82,91,100,107,115,123,130,138,147,155,163]],[[3,11,19,28,29,30,39,47,54,62,69,76,77,78,87,95,102,109,116,125,133,140,147,155,163],[3,10,19,27,28,29,38,45,53,61,68,75,82,91,100,107,115,124,132,139,147,155,163],[3,10,9,16,24,33,41,50,58,67,68,77,85,93,94,103,110,117,124,131,140,147,155,163],[3,11,19,27,35,44,52,60,61,62,71,79,87,94,102,109,116,123,132,140,147,156,163],[3,11,20,27,35,43,42,49,56,65,72,80,89,98,106,115,123,132,140,147,155,163],[3,11,20,28,36,43,52,60,67,75,74,73,80,89,98,107,114,123,130,139,147,155,163],[3,11,20,27,35,43,42,49,56,65,72,80,88,97,104,113,121,130,139,147,155,163],[3,11,19,27,34,42,51,50,49,56,65,74,75,76,85,92,100,108,117,125,126,135,142,149,156,163]],[[3,12,19,27,26,33,41,49,58,67,66,65,72,80,89,96,104,113,122,130,137,146,155,163],[3,12,19,27,35,44,52,53,54,63,70,69,68,75,82,91,100,107,115,123,130,138,147,155,163],[3,11,20,27,34,43,44,45,52,53,54,63,62,69,68,75,74,73,80,88,97,98,107,115,123,131,140,147,155,163],[3,11,19,28,29,38,46,53,60,67,68,69,78,87,94,102,109,117,124,131,140,147,155,163],[3,10,18,27,28,29,38,46,53,60,68,75,76,85,92,99,108,115,123,131,139,147,155,163],[3,10,19,27,36,43,51,52,61,70,79,87,94,103,111,118,126,133,141,148,155,163],[3,10,19,20,29,36,44,53,61,70,78,85,92,91,90,97,106,115,123,122,129,137,146,155,163],[3,10,19,28,37,44,52,60,67,68,77,78,87,95,102,109,116,115,122,130,138,147,155,163]],[[3,12,19,28,36,43,52,59,66,73,82,91,90,89,96,104,113,121,129,138,147,155,163],[3,11,20,28,35,44,52,60,68,69,70,79,87,94,103,111,118,125,132,140,147,155,163],[3,10,18,27,36,43,44,53,61,68,67,66,73,80,89,97,106,115,123,124,132,139,147,155,163],[3,11,20,27,35,44,52,59,67,66,65,72,80,89,97,106,115,123,122,131,139,147,155,163],[3,11,20,29,36,43,44,45,52,60,69,76,85,94,103,111,118,125,134,142,149,156,163],[3,11,18,26,35,36,45,53,62,69,76,77,78,87,94,102,109,116,125,132,140,148,155,163],[3,10,19,27,28,37,45,54,62,69,76,77,78,87,94,102,109,117,126,133,141,148,155,163],[3,12,19,27,26,33,42,49,57,66,73,80,88,97,106,113,122,129,138,147,155,163]],[[3,12,20,28,29,30,39,46,53,54,63,70,79,87,94,93,92,99,107,115,123,131,140,147,155,163],[3,10,19,28,35,43,44,53,62,69,68,67,74,82,91,99,108,117,124,132,140,147,155,163],[3,12,19,27,34,41,50,59,58,57,64,73,82,90,99,108,115,122,130,139,147,155,163],[3,10,19,27,28,37,45,46,55,63,70,77,78,87,95,102,111,118,125,132,139,147,155,163],[3,12,19,20,29,37,46,53,62,69,68,75,82,91,92,101,108,115,123,132,139,147,155,163],[3,10,18,26,34,43,51,52,61,69,70,71,78,85,92,99,106,115,123,131,140,147,155,163],[3,11,19,28,36,43,51,50,57,64,73,82,91,100,107,115,123,130,138,147,155,163],[3,12,19,27,35,43,51,59,66,67,74,82,91,99,107,116,123,131,140,147,155,163]]],"N":[[[3,18,28,38,44,50,56,73,83,89,99,109,115,125,131,137,147,157,163],[3,20,35,45,55,70,76,82,92,98,108,114,124,134,140,146,163],[3,13,23,29,35,45,62,77,83,93,99,105,122,132,142,148,163],[3,13,19,29,39,54,69,75,92,107,113,123,129,146,163],[3,9,19,29,35,45,51,61,67,77,94,109,115,121,131,141,147,157,163],[3,13,19,29,39,45,51,61,78,93,99,109,115,125,131,141,147,157,163],[3,9,26,32,42,52,62,77,87,93,103,109,115,125,131,137,147,157,163],[3,9,19,29,35,41,51,61,67,77,94,100,106,116,122,132,138,148,163]],[[3,20,30,36,42,57,74,84,94,100,117,132,147,157,163],[3,13,19,29,39,45,55,61,78,93,99,105,115,132,142,148,163],[3,20,30,45,55,70,76,82,92,107,117,123,138,148,163],[3,20,30,36,42,52,58,68,74,89,99,109,115,125,131,137,147,157,163],[3,9,26,36,42,48,65,80,90,96,106,116,122,132,138,148,163],[3,20,30,47,53,63,78,93,103,109,115,125,140,146,163],[3,13,19,29,39,45,60,75,81,98,108,114,124,130,136,146,163],[3,13,19,29,35,45,62,79,94,100,106,123,133,148,163]],[[3,20,30,36,42,48,65,80,90,105,115,125,131,137,147,157,163],[3,13,19,29,44,61,78,93,99,116,126,132,138,148,163],[3,9,19,36,51,61,71,86,101,111,117,123,129,146,163],[3,9,26,36,46,52,62,79,94,109,115,125,131,137,147,157,163],[3,13,19,29,35,45,62,68,74,80,97,114,129,146,163],[3,13,28,34,49,66,72,89,99,109,119,125,135,141,151,157,163],[3,13,19,36,42,48,65,82,92,102,108,118,124,130,140,146,163],[3,13,19,29,39,45,51,61,78,93,99,116,122,132,138,148,163]],[[3,13,19,25,35,45,51,57,72,82,88,105,122,128,138,148,163],[3,9,26,43,49,64,81,98,108,114,124,134,140,146,163],[3,13,28,45,51,61,78,93,103,118,135,141,151,157,163],[3,9,26,43,49,66,81,98,115,121,131,141,147,153,163],[3,9,19,29,46,63,78,93,103,109,115,125,140,146,163],[3,13,19,29,35,45,62,77,87,102,108,114,124,130,136,146,163],[3,18,28,38,44,50,56,73,90,100,106,116,122,132,142,148,163],[3,9,19,36,42,52,58,64,81,91,97,114,124,141,147,157,163]],[[3,13,28,34,44,61,78,93,110,125,140,146,163],[3,13,23,29,35,45,62,68,78,95,101,116,131,148,163],[3,9,19,29,35,52,67,73,90,107,124,134,151,157,163],[3,9,19,29,39,45,55,70,87,93,99,109,119,125,135,141,147,157,163],[3,13,23,29,35,45,55,70,76,82,92,98,108,123,140,146,163],[3,13,19,29,35,41,56,73,90,100,106,112,129,146,163],[3,13,23,38,53,68,74,80,97,107,117,123,133,148,163],[3,20,37,43,49,59,65,80,97,112,122,132,138,148,163]],[[3,13,19,25,35,45,62,77,94,111,117,123,133,148,163],[3,9,19,29,35,45,51,66,81,98,115,125,131,137,147,157,163],[3,18,33,50,65,82,97,114,124,130,140,146,163],[3,13,19,29,39,54,69,79,94,111,117,123,133,148,163],[3,9,19,29,39,45,60,77,87,102,108,118,124,134,140,157,163],[3,18,28,45,62,79,85,100,106,116,133,148,163],[3,13,19,25,40,57,72,89,106,112,122,137,147,153,163],[3,13,28,43,53,63,69,79,94,100,106,112,122,128,138,148,163]],[[3,9,19,29,35,41,51,66,81,91,108,125,140,146,163],[3,20,26,32,42,48,65,82,92,109,124,141,151,157,163],[3,13,19,25,35,41,51,68,78,93,103,109,124,130,140,146,163],[3,20,30,45,62,77,83,100,115,121,138,148,163],[3,9,26,36,46,52,62,77,83,89,106,112,122,132,142,157,163],[3,13,19,25,35,45,51,57,74,80,90,96,113,123,129,146,163],[3,20,35,45,51,57,72,89,104,114,120,137,147,157,163],[3,13,19,29,35,45,62,79,85,91,106,116,126,141,147,157,163]],[[3,13,23,29,35,45,62,77,87,93,103,109,119,125,140,146,163],[3,13,19,29,39,45,62,79,94,100,106,116,126,132,138,148,163],[3,9,26,43,49,64,74,89,104,114,120,137,147,153,163],[3,9,19,29,39,54,69,84,99,116,126,132,142,148,163],[3,13,19,29,39,54,60,77,94,109,115,125,135,141,147,157,163],[3,20,30,45,55,70,76,86,101,111,117,123,133,148,163],[3,20,26,36,42,59,65,82,92,98,108,114,124,141,147,157,163],[3,9,19,25,35,50,56,73,88,105,122,132,147,157,163]]],"B":[[[3,12,19,28,35,53,60,67,76,83,101,115,124,142,149,156,163],[3,10,28,37,51,58,76,85,92,99,106,124,131,149,156,163],[3,10,28,35,49,56,74,88,97,106,115,124,133,147,156,163],[3,12,26,44,53,67,74,88,97,106,115,124,131,140,147,156,163],[3,12,26,33,42,51,60,67,76,83,101,108,115,129,138,147,156,163],[3,10,19,26,40,49,67,76,94,101,108,115,124,133,147,156,163],[3,10,19,28,37,46,53,62,69,76,85,94,101,115,124,131,140,147,156,163],[3,10,28,35,44,51,60,67,81,90,97,115,124,133,147,156,163]],[[3,10,28,42,51,58,67,76,83,97,106,115,133,147,156,163],[3,10,28,37,51,58,76,85,99,106,115,124,133,140,147,156,163],[3,10,19,28,37,51,58,67,76,83,97,106,115,124,133,140,147,156,163],[3,10,19,28,46,53,67,85,94,103,110,117,126,135,149,156,163],[3,12,26,33,42,51,60,67,76,83,101,115,124,138,147,156,163],[3,10,19,28,37,51,58,67,76,94,101,119,126,133,140,147,156,163],[3,12,26,33,51,60,67,76,83,101,115,129,138,147,156,163],[3,12,19,26,35,53,62,71,78,85,92,99,108,122,131,140,147,156,163]],[[3,10,28,37,46,53,60,67,76,85,103,110,117,126,133,147,156,163],[3,10,28,42,51,58,67,74,81,88,106,115,133,140,147,156,163],[3,10,28,42,49,67,76,85,92,106,115,124,133,147,156,163],[3,12,19,28,35,44,53,67,74,83,101,108,115,124,131,149,156,163],[3,12,19,28,46,53,60,67,85,94,103,117,124,133,147,156,163],[3,10,28,37,46,55,62,71,85,92,106,124,133,140,147,156,163],[3,10,19,28,37,44,51,60,67,74,81,90,99,117,124,133,147,156,163],[3,10,19,28,35,44,51,60,67,76,94,103,110,117,124,131,149,156,163]],[[3,10,19,26,35,53,71,78,85,94,101,108,117,124,133,147,156,163],[3,12,26,35,44,51,60,69,87,101,108,122,129,138,145,154,163],[3,10,28,37,44,51,60,69,76,94,101,108,117,124,133,147,156,163],[3,10,28,35,49,58,65,83,97,115,122,136,145,154,163],[3,12,30,37,46,53,60,67,76,94,101,110,117,124,131,140,147,156,163],[3,12,19,26,40,58,67,74,81,90,99,108,115,124,138,147,156,163],[3,12,19,26,35,44,53,60,67,76,85,99,106,113,131,149,156,163],[3,10,19,26,33,40,58,76,83,92,99,106,124,133,147,156,163]],[[3,10,19,28,37,44,51,69,76,85,94,101,110,117,126,135,149,156,163],[3,10,28,35,49,58,76,85,92,110,117,124,138,147,156,163],[3,10,28,35,44,51,58,72,81,88,106,115,124,138,147,156,163],[3,10,19,28,42,51,58,65,72,81,88,97,106,115,124,131,140,147,156,163],[3,21,28,37,51,58,76,94,101,108,117,126,135,149,156,163],[3,12,26,44,51,65,83,92,110,119,126,135,142,149,156,163],[3,12,19,26,40,49,67,76,94,101,115,124,131,149,156,163],[3,12,19,28,35,49,58,72,81,88,97,106,115,124,138,147,156,163]],[[3,12,19,28,46,53,71,85,92,106,124,142,149,156,163],[3,10,28,35,44,53,67,76,94,101,115,124,131,149,156,163],[3,12,26,33,40,49,58,76,94,101,108,122,129,147,156,163],[3,10,28,46,53,67,76,94,101,108,117,124,133,147,156,163],[3,10,19,28,35,44,51,60,67,81,99,108,115,124,133,140,147,156,163],[3,10,19,33,51,65,72,90,99,117,126,133,142,149,156,163],[3,12,21,30,39,53,60,67,81,90,108,115,122,129,136,154,163],[3,21,30,39,53,71,85,92,106,115,124,133,140,147,156,163]],[[3,10,28,42,51,58,76,83,92,99,117,124,133,147,156,163],[3,12,19,28,35,53,71,85,92,110,117,124,142,149,156,163],[3,10,19,26,40,58,76,85,92,106,115,124,133,140,147,156,163],[3,10,28,37,44,51,58,67,76,85,92,99,106,115,124,133,140,147,156,163],[3,10,28,35,44,58,76,85,103,110,117,126,135,149,156,163],[3,21,30,39,46,55,62,69,76,85,92,99,108,117,124,133,140,147,156,163],[3,10,28,35,44,58,76,83,92,106,113,122,140,147,156,163],[3,10,28,35,53,67,76,94,103,110,117,126,133,142,156,163]],[[3,10,19,28,35,44,58,76,83,97,106,124,133,140,147,156,163],[3,12,19,28,46,53,60,69,83,101,108,117,124,142,149,156,163],[3,12,21,28,46,53,71,85,92,101,115,124,142,149,156,163],[3,10,19,37,46,53,71,85,92,106,113,122,136,145,154,163],[3,10,19,28,37,44,53,62,71,85,103,110,117,124,138,145,163],[3,12,19,26,35,44,53,60,74,88,106,124,131,140,147,156,163],[3,12,26,35,53,60,69,76,94,101,119,126,133,142,149,156,163],[3,21,28,42,51,60,67,74,81,88,97,115,124,131,140,147,156,163]]],"R":[[[3,19,35,51,59,61,57,73,89,91,115,123,139,155,163],[3,11,27,43,44,60,58,62,78,94,110,126,142,158,155,163],[3,27,51,59,61,57,73,81,97,113,129,145,153,155,163],[3,11,27,43,44,60,58,57,73,89,105,121,137,145,153,155,163],[3,11,27,43,59,58,57,81,97,105,121,137,153,155,163],[3,19,21,37,53,61,59,57,65,73,89,105,113,121,137,145,153,155,163],[3,19,43,59,61,57,73,89,105,121,137,145,153,155,163],[3,19,27,43,51,52,60,58,74,82,90,106,114,130,138,154,155,163]],[[3,11,27,35,51,59,61,85,101,117,133,141,157,155,163],[3,19,27,43,44,52,50,54,70,71,87,103,119,135,151,159,155,163],[3,27,43,51,75,83,85,101,117,125,149,157,155,163],[3,11,27,35,51,59,57,73,81,105,121,129,145,153,155,163],[3,19,27,43,59,61,57,73,89,105,121,137,153,155,163],[3,19,27,51,59,57,73,81,89,92,116,132,148,156,155,163],[3,27,35,51,59,60,61,85,101,117,133,141,157,155,163],[3,19,35,51,59,61,85,93,109,133,141,157,155,163]],[[3,27,51,59,61,57,73,89,91,99,123,139,147,163],[3,27,43,45,41,49,50,48,64,80,96,112,120,136,144,147,163],[3,19,35,51,49,65,81,97,113,129,131,147,163],[3,11,9,8,24,40,48,64,80,82,98,114,122,146,154,155,163],[3,11,35,51,59,61,77,85,101,109,107,123,147,163],[3,19,27,51,59,58,57,81,97,113,121,129,131,147,163],[3,11,35,51,52,60,58,62,78,94,110,126,142,158,155,163],[3,11,27,28,44,42,66,90,98,122,138,154,155,163]],[[3,19,27,51,50,58,60,57,73,89,97,99,96,112,120,136,152,155,163],[3,19,27,28,44,60,58,61,77,93,109,107,115,123,147,163],[3,27,43,59,57,73,89,105,121,129,131,147,163],[3,19,20,28,36,52,53,61,85,101,117,133,131,147,163],[3,19,27,43,42,50,52,48,64,80,96,112,120,136,140,148,147,163],[3,11,27,28,44,60,58,57,73,81,82,90,92,108,124,122,146,154,155,163],[3,19,27,51,59,61,57,73,74,90,98,114,130,138,154,155,163],[3,27,28,26,50,48,64,72,73,89,97,113,129,137,153,155,163]],[[3,19,27,28,44,52,49,57,59,56,80,96,104,128,144,152,155,163],[3,19,43,46,47,63,79,95,111,127,143,159,155,163],[3,19,27,43,51,53,54,62,78,94,102,118,142,158,155,163],[3,19,43,51,50,55,71,79,95,111,119,135,151,159,155,163],[3,27,43,51,52,53,77,85,101,125,141,157,155,163],[3,11,27,43,51,52,60,58,63,79,95,111,127,143,159,155,163],[3,19,35,51,59,60,58,82,98,114,130,146,154,155,163],[3,19,17,25,26,34,36,52,48,55,79,87,103,119,135,151,159,155,163]],[[3,19,27,51,52,48,64,80,88,104,120,128,132,140,156,155,163],[3,19,27,43,59,58,57,73,89,91,107,123,139,155,163],[3,27,43,51,52,50,58,60,62,78,94,102,103,119,135,151,159,155,163],[3,19,35,33,41,42,50,52,54,70,86,102,110,118,116,124,140,148,147,163],[3,19,43,42,41,57,65,81,89,113,129,132,140,156,155,163],[3,19,21,29,45,61,59,56,80,96,112,120,136,152,155,163],[3,27,43,59,61,57,81,97,113,129,131,147,163],[3,27,35,51,52,55,71,87,103,119,135,151,159,155,163]],[[3,19,27,28,26,42,40,48,64,80,104,120,136,138,146,147,163],[3,19,20,18,26,25,41,40,48,72,88,104,120,136,152,155,163],[3,19,27,28,44,45,53,51,55,71,87,111,127,143,159,155,163],[3,19,27,43,41,49,73,89,91,99,123,147,163],[3,11,27,29,37,53,61,59,57,65,81,97,105,109,104,120,136,152,155,163],[3,27,26,29,37,61,62,63,71,95,111,127,143,159,155,163],[3,19,35,33,32,40,56,72,88,104,120,136,152,155,163],[3,19,20,18,26,25,41,57,65,81,80,96,120,136,152,155,163]],[[3,11,27,28,26,50,58,56,72,74,90,98,100,116,140,148,147,163],[3,11,27,28,26,34,50,58,74,82,98,101,125,141,157,155,163],[3,11,27,35,36,44,41,47,63,71,87,103,119,135,151,159,155,163],[3,11,27,35,34,50,52,60,61,63,79,103,119,135,151,159,155,163],[3,19,43,59,61,63,79,95,94,110,126,122,130,146,154,155,163],[3,19,35,51,59,60,62,78,94,110,106,114,130,146,154,155,163],[3,19,20,28,52,50,49,65,81,97,113,129,131,147,163],[3,11,27,43,51,52,60,58,61,77,93,109,133,141,157,155,163]]],"Q":[[[3,17,35,51,65,83,101,115,129,147,163],[3,17,26,42,60,69,87,101,115,123,139,155,163],[3,21,35,53,69,85,99,115,129,147,163],[3,17,33,51,59,75,93,107,123,141,155,163],[3,17,33,41,43,57,73,91,107,123,139,155,163],[3,19,35,51,69,83,97,115,131,147,163],[3,19,33,51,60,78,94,108,122,140,156,163],[3,19,37,51,65,83,97,115,133,147,163]],[[3,17,33,51,60,68,86,100,116,124,140,156,163],[3,17,26,42,60,68,86,100,116,130,148,155,163],[3,19,35,51,69,83,110,126,134,148,155,163],[3,17,35,53,71,85,99,117,135,149,163],[3,10,28,46,60,68,84,100,116,132,148,155,163],[3,17,33,51,59,75,93,109,123,139,155,163],[3,17,35,53,71,85,94,108,122,140,156,163],[3,21,35,49,67,85,99,117,131,147,163]],[[3,21,28,52,59,73,89,98,114,130,148,155,163],[3,21,37,51,58,76,83,97,115,133,147,163],[3,19,27,43,59,62,76,92,108,124,140,156,163],[3,21,28,55,63,61,75,82,90,104,122,140,156,163],[3,19,37,51,72,96,114,123,139,148,155,163],[3,19,28,46,60,74,88,104,120,136,154,163],[3,19,37,44,46,47,61,75,89,98,116,123,141,148,156,163],[3,19,33,42,56,74,88,97,115,131,147,163]],[[3,19,37,51,50,49,56,80,98,106,124,140,154,163],[3,19,37,51,65,83,92,108,124,138,156,163],[3,19,37,51,53,49,57,81,99,115,131,147,163],[3,21,35,51,69,64,72,88,106,120,138,154,163],[3,19,26,35,34,61,79,95,109,123,141,155,163],[3,21,28,44,58,59,57,64,72,88,104,122,140,154,163],[3,19,35,44,60,69,87,95,111,125,141,155,163],[3,21,28,52,79,95,109,123,141,155,163]],[[3,19,37,51,65,74,92,106,115,133,147,163],[3,11,20,18,26,53,60,74,90,108,124,140,156,163],[3,19,37,55,76,92,108,124,140,156,163],[3,21,37,44,43,42,69,87,103,117,131,147,163],[3,21,37,53,55,71,87,103,119,135,151,158,156,163],[3,21,37,44,65,89,96,112,121,139,155,163],[3,19,27,45,59,58,74,90,97,124,140,156,163],[3,19,37,36,63,70,86,100,116,132,148,155,163]],[[3,21,39,53,52,59,58,57,64,88,104,111,125,143,157,155,163],[3,19,37,51,59,75,91,98,112,121,139,157,155,163],[3,21,28,44,52,53,71,92,106,124,131,147,163],[3,21,35,49,65,92,106,115,133,147,163],[3,17,33,51,53,74,92,110,124,140,156,163],[3,19,37,44,45,59,57,64,72,90,117,131,147,163],[3,19,37,51,49,54,75,91,105,114,132,148,155,163],[3,17,26,27,43,59,75,91,107,123,141,155,163]],[[3,12,20,27,25,24,51,65,73,91,107,125,139,147,163],[3,17,33,51,60,76,92,119,135,149,163],[3,17,26,44,52,53,49,65,81,99,115,131,149,163],[3,21,28,27,34,61,77,95,116,124,131,147,163],[3,21,28,42,51,59,86,93,109,116,124,140,156,163],[3,21,28,44,43,41,49,76,94,118,126,140,156,163],[3,19,33,42,44,52,70,77,93,109,123,139,157,155,163],[3,17,26,40,56,65,81,88,96,112,130,148,155,163]],[[3,19,27,41,50,64,72,90,99,115,131,158,155,163],[3,19,35,51,50,54,70,84,91,109,123,139,157,155,163],[3,19,33,42,43,44,71,85,94,118,126,133,147,163],[3,17,35,51,59,60,81,99,113,129,147,163],[3,21,28,44,51,52,70,78,94,110,124,140,158,155,163],[3,19,35,49,57,64,72,88,97,124,142,156,163],[3,19,33,51,65,73,91,100,116,130,146,155,163],[3,21,37,45,59,57,56,72,88,97,115,133,147,163]]]}
+const names={K:'King',N:'Knight',B:'Bishop',R:'Rook',Q:'Queen',P:'Pawn'}
+const file=i=>i%8,rank=i=>Math.floor(i/8),sq=(x,y)=>8*y+x
+function reach(t,a,b,m,enemy=false){
+ if(a===b||b<0)return false
+ const dx=file(b)-file(a),dy=rank(b)-rank(a),x=Math.abs(dx),y=Math.abs(dy)
+ if(t==='P')return dy===-1&&(enemy?x===1:x===0)
+ if(t==='K')return Math.max(x,y)===1
+ if(t==='N')return x*y===2
+ if(y>7||!(x===y&&t!=='R'||(!x||!y)&&t!=='B'))return false
+ const step=Math.sign(dx)+Math.sign(dy)*8
+ for(let i=a+step;i!==b;i+=step)if(m.has(i))return false
+ return true
+}
+function danger(b,m){
+ for(const [i,t] of m)if(i!==b&&reach(t,i,b,m,true))return i
+ return -1
+}
+
+
+const speed=[1,1,1,1.2,1.4,1.6,1.85,2.1,1,1.09,1.18,1.27,1.36,1.45,1.54,1.63]
+const size=[40,40,40,60,60,60,80,80,80,100,120,140,160,180,200,220]
+const lengthOf=l=>size[l]||0
+const paceOf=l=>speed[l]||1
+const points={P:10,N:30,B:30,R:50,Q:90}
+class Run{
+ constructor(piece,seed,l=0,bonus=0,loop=''){
+ this.bonus=bonus;this.loop=loop;this.sections=0
+ this.order=loop==='mix'?[0,8,1,9,2,10,3,11,4,12,5,13,6,14,7,15]:loop==='escape'?[0,1,2,3,4,5,6,7]:loop==='hunt'?[8,9,10,11,12,13,14,15]:null
+ if(this.order)l=this.order[0]
+ this.piece=piece;this.seed=seed;this.level=l;this.start=0;this.end=this.distance(l)
+ this.follow=0;this.pos=3;this.scroll=-2.45;this.score=this.captures=this.high=this.turns=this.time=0
+ this.hunters=[];this.line=[3];this.speed=paceOf(l)+bonus;this.men=new Map();this.built=0;this.prev=-1;this.add();if(l>8)this.pursue(true)
+ }
+ distance(l){return this.loop?40+20*Math.floor((l%8)/3):lengthOf(l)}
+ next(){return this.order?this.order[(this.sections+1)%this.order.length]:this.level+1}
+ add(){
+ while(this.built<this.high+40){
+ const l=this.built>=this.end?this.next():this.level
+ const kind=Math.min(l,15)%8
+ const pool=layouts[this.piece][kind]
+ this.seed=(Math.imul(this.seed,1664525)+1013904223)>>>0
+ let j=(this.seed>>>16)%pool.length
+ if(j===this.prev)j=(j+1)%pool.length
+ this.prev=j;this.line.push(...paths[this.piece][kind][j].slice(1).map(i=>i+8*this.built))
+ for(const [i,t] of pool[j])this.men.set(i+8*this.built,t)
+ this.built+=20
+ }
+ if(this.loop&&this.line.length>170)this.line=this.line.filter(i=>rank(i)>=this.high-18)
+ for(const i of this.men.keys())if(rank(i)<this.high-18)this.men.delete(i)
+ }
+ tick(dt,pace=1,override){
+ this.time+=dt
+ const target=override??(paceOf(this.level)+this.bonus),difference=this.speed-target,f=Math.exp(-dt/6)
+ this.scroll+=(dt*target+6*difference*(1-f))*pace
+ // The extra distance fades independently of frame rate. A sideways
+ // move or retreat cancels the remaining catch-up immediately.
+ const advance=this.follow*(-Math.expm1(-dt*4.6))
+ this.follow-=advance
+ this.scroll+=advance
+ this.speed=target+difference*f
+ return this.scroll>=rank(this.pos)+.36
+ }
+ legal(i){
+ if(this.completed||this.men.get(i)==='K')return false
+ return Number.isInteger(i)&&i>=0&&rank(i)+.5-this.scroll>.12&&rank(i)+.5-this.scroll<9.68&&
+ (this.level%8!==7||rank(i)<=this.end)&&reach(this.piece,this.pos,i,this.men)&&danger(i,this.men)<0
+ }
+ // Keep a known continuation free while the player follows a verified route.
+ // Off-route, seek a bounded local escape before permitting a pursuit.
+ escapeLine(){
+ const a=this.pos,y=rank(a),m=new Map(this.men)
+ for(const h of this.hunters)m.delete(h.at)
+ const ix=this.line.indexOf(a),route=[]
+ if(ix>=0){
+ const test=new Map(m)
+ let from=a
+ for(const b of this.line.slice(ix+1)){
+ if(!reach(this.piece,from,b,test)||danger(b,test)>=0)break
+ route.push(b);test.delete(b);from=b
+ if(rank(b)>y+16||rank(b)===this.end&&this.level===15)break
+ }
+ if(route.length&&rank(route.at(-1))>=Math.min(y+12,this.end))return route
+ }
+ const depth=[2,2,3,3,4,4,5,6][this.level-8]||3
+ let budget=75,best=[]
+ const walk=(from,steps,board)=>{
+ if(--budget<0)return false
+ if(steps.length>best.length)best=steps
+ if(steps.length>=depth||this.level===15&&rank(from)===this.end)return true
+ for(const dy of [1,2,3,0,4,5,6,7]){
+ const row=rank(from)+dy
+ if(row>this.end&&this.level===15)continue
+ if(!dy&&steps.length&&rank(steps.at(-2)??a)===row)continue
+ for(const x of [3,4,2,5,1,6,0,7]){
+ const b=sq(x,row)
+ if(board.get(b)==='K'||b===a||steps.includes(b)||!reach(this.piece,from,b,board)||danger(b,board)>=0)continue
+ if(!steps.length&&(rank(b)+.38<=this.scroll||danger(b,this.men)>=0))continue
+ const next=new Map(board);next.delete(b)
+ if(walk(b,[...steps,b],next))return true
+ if(budget<=0)return false
+ }
+ }
+ return false
+ }
+ walk(a,[],this.men)
+ return best
+ }
+ pursue(spawnOnly=false){
+ const m=this.men,a=this.pos,y=rank(a),stage=this.level-8
+ const wanted=[0,1,2,3,4,5,6,8][stage]||0
+ const team=[this.piece,this.piece==='K'?'N':this.piece,'B','R','P','B','R','Q']
+ const moves=[],view=[],edge=Math.round(this.scroll*10000)/10000
+ for(let r=Math.max(0,Math.floor(edge));r<edge+9.17;r++)for(let x=0;x<8;x++){
+ const b=sq(x,r);if(b!==a&&r+.37>edge)view.push(b)
+ }
+ for(let j=0;j<this.hunters.length;j++){
+ const h=this.hunters[j]
+ if(h.at>=0&&(rank(h.at)+.36<=edge||j>=wanted)){m.delete(h.at);h.at=-1}
+ }
+ const line=this.escapeLine()
+ if(!line.length)return moves
+ const reserved=new Set(line),staticMen=new Map(m)
+ for(const h of this.hunters)staticMen.delete(h.at)
+ for(const b of line)staticMen.delete(b)
+ let from=a
+ if('RBQ'.includes(this.piece))for(const b of line){
+ const inc=Math.sign(file(b)-file(from))+8*Math.sign(rank(b)-rank(from))
+ for(let k=from+inc;k!==b;k+=inc)reserved.add(k)
+ from=b
+ }
+ const memo=new Map()
+ const player=this.piece
+ function safe(t,b){
+ if(t==='K'&&reach(player,a,b,m))return false
+ if(player==='K'&&reach(t,b,a,staticMen,true))return false
+ if(reserved.has(b))return false
+ const key=t+b
+ if(!memo.has(key))memo.set(key,!line.some(k=>reach(t,b,k,staticMen,true)))
+ return memo.get(key)
+ }
+ // Stage one has one mobile pawn. Its move must preserve the route.
+ if(!wanted&&!spawnOnly){
+ for(const i of view){
+ const b=i-8
+ if(m.get(i)!=='P'||!view.includes(b)||m.has(b)||reserved.has(i)||!safe('P',b))continue
+ const check=new Map(m);check.delete(i);check.set(b,'P')
+ if(line.some(k=>{if(danger(k,check)>=0)return true;check.delete(k);return false}))continue
+ m.delete(i);m.set(b,'P');moves.push({from:i,to:b,kind:'P'});break
+ }
+ return moves
+ }
+ for(let j=0;j<wanted;j++){
+ const h=this.hunters[j]??={kind:team[j],at:-1,ready:0}
+ if(h.at>=0||this.turns<h.ready)continue
+ const candidates=view.filter(b=>!m.has(b)&&safe(h.kind,b)&&!reach(h.kind,b,a,m,true))
+ const dist=b=>Math.abs(rank(b)-y-(h.kind==='P'?4:-1))*4+Math.abs(file(b)-(j%2?6:1))
+ candidates.sort((b,c)=>dist(b)-dist(c))
+ if(candidates.length){h.at=candidates[0];m.set(h.at,h.kind)}
+ }
+ if(spawnOnly)return moves
+ const used=new Set()
+ for(const [j,h] of this.hunters.entries()){
+ const i=h.at,t=h.kind
+ if(i<0)continue
+ const occupied=new Map(m);occupied.set(a,'W')
+ let best=-1,v=-Infinity
+ const role=j%6,aim=line[Math.min(line.length-1,[0,2,1,0,3,1][role])]
+ for(const b of view){
+ if(used.has(b)||m.has(b)||!reach(t,i,b,occupied)||!safe(t,b))continue
+ const x=file(b),r=rank(b)
+ let value=-Math.abs(x-file(aim))-1.5*Math.abs(r-rank(aim))
+ if(reach(t,b,a,staticMen,true))value+=role===0?7:2
+ if(role===3&&this.hunters.some(other=>other!==h&&other.at>=0&&reach(t,b,other.at,staticMen,true)))value+=6
+ if(role===5)value+=Math.abs(x-file(a))
+ if(role===2||role===4)value+=reach(t,b,sq(file(a),y+1),staticMen,true)?5:0
+ if(h.previous===b)value-=2
+ if(value>v){best=b;v=value}
+ }
+ if(best>=0){
+ used.add(i);m.delete(i);m.set(best,t);h.previous=i;h.at=best
+ moves.push({from:i,to:best,kind:t,hunter:true})
+ }
+ }
+ return moves
+ }
+ move(i){
+ if(!this.legal(i))return null
+ const from=this.pos,cap=this.men.get(i),mult=this.level>=8?2:1
+ this.follow=rank(i)>rank(from)?Math.max(0,rank(i)-this.scroll-3.35):0
+ this.pos=i;this.turns++
+ if(cap){
+ const h=this.hunters.find(h=>h.at===i)
+ if(h){h.at=-1;h.ready=this.turns+5}
+ else this.score+=mult*points[cap]
+ this.captures++;this.men.delete(i)
+ }
+ this.score+=Math.max(0,rank(i)-this.high)*10*mult
+ this.high=Math.max(this.high,rank(i))
+ const crossed=this.high>=this.end
+ if(crossed){
+ this.score+=250
+ if(this.level===15&&!this.loop){this.completed=true;return {from,cap,completed:true,replies:[]}}
+ this.start=this.end;this.level=this.next();this.sections++;this.end+=this.distance(this.level)
+ if(this.loop){
+ for(const hunter of this.hunters)if(hunter.at>=0)this.men.delete(hunter.at)
+ this.hunters=[]
+ }
+ if(this.level===8&&!this.loop){this.score+=1000;this.speed=1+this.bonus;this.follow=0}
+ }
+ this.add()
+ const awake=crossed&&this.level===8&&!this.loop
+ const replies=this.level>=8&&!awake?this.pursue():[]
+ return {from,cap,crossed,awake,replies,reply:replies[0],check:danger(i,this.men)>=0}
+ }
+}
+
+
+const lessons={K:'Move one square in any direction.',B:'Follow a diagonal on your colour.',N:'Jump two squares and one across.',R:'Move along a rank or file.',Q:'Move straight or diagonally.'}
+const $=s=>document.getElementById(s),canvas=$('scene'),c=canvas.getContext('2d',{alpha:false}),art={},tau=2*Math.PI
+let clean=0,moves=0,lastGuard='',grace=0,paintedAt=-100
+const explains={K:'Kings attack the squares next to them.',P:'Pawns guard the two forward diagonals.',N:'A knight jumps two squares and one across.',B:'Look along the open diagonal.',R:'Check the entire open rank or file.',Q:'Queens attack straight and diagonally.'}
+const sprites=new Map()
+function sprite(code){
+ if(sprites.has(code))return sprites.get(code)
+ const b=document.createElement('canvas');b.width=b.height=108
+ const a=b.getContext('2d')
+ a.shadowColor=code[0]==='w'?'#18645c':'#fff4dd';a.shadowBlur=5
+ a.drawImage(art[code],6,6,96,96)
+ sprites.set(code,b);return b
+}
+let piece='K',level=0,men,pos,options,targets,beam,focus=-1,state='menu',scroll,clock=0,last=0,captures=0,quiet=false,audio,until=0,toast='',effect,slide,back,tip='',previous='',enemySlide
+const clan=['#ffb164','#cf94fb','#ff8782','#61e6cb','#a3dcff','#ffc95c']
+const load=[]
+for(const k of ['w','b'])for(const t of Object.keys(names)){
+ const img=art[k+t]=new Image();img.src='castle/pieces/'+k+t.toLowerCase()+'.svg';load.push(img.decode())
+}
+function sound(f){
+ if(quiet)return
+ try{audio??=new AudioContext();if(audio.state==='suspended')audio.resume()
+ const o=audio.createOscillator(),g=audio.createGain(),a=audio.currentTime
+ o.type='sine';o.frequency.value=f;o.frequency.exponentialRampToValueAtTime(f*1.5,a+.12)
+ g.gain.setValueAtTime(.075,a);g.gain.exponentialRampToValueAtTime(.0001,a+.17)
+ o.connect(g).connect(audio.destination);o.start();o.stop(a+.18)}catch{}
+}
+function poly(ctx,points,col){
+ ctx.fillStyle=col;ctx.beginPath();for(const [x,y] of points)ctx.lineTo(x,y);ctx.closePath();ctx.fill()
+}
+function orb(ctx,x,y,r,col,h=r){ctx.fillStyle=col;ctx.beginPath();ctx.ellipse(x,y,r,h,0,0,tau);ctx.fill()}
+function landscape(){
+ back=document.createElement('canvas');back.width=600;back.height=780
+ const a=back.getContext('2d'),glow=clan[level%6],g=a.createLinearGradient(0,0,0,550)
+ g.addColorStop(0,'#131736');g.addColorStop(.18,['#a84b67','#62448e','#934770','#176579','#416da5','#8f4354'][level%6]);g.addColorStop(.32,glow);g.addColorStop(.48,'#273857');g.addColorStop(1,'#071624');a.fillStyle=g;a.fillRect(0,0,600,780)
+ for(let j=0;j<88;j++)orb(a,(j*103)%600,(j*j*19)%120,j%4===0?1.5:.75,'#fff1cbad')
+ for(let r=115;r>55;r-=15)orb(a,300,119,r,glow+'25')
+ orb(a,300,119,56,'#ffefbc')
+ for(let j=0;j<3;j++){
+ const v=[[0,520]]
+ for(let x=0;x<=600;x+=10)v.push([x,148+26*j-65*Math.abs(300-x)/300+18*Math.sin(x*.03+j*2)+6*Math.sin(x*.16)])
+ poly(a,[...v,[600,520]],['#55416499','#292a4ccd','#12243e'][j])
+ }
+ for(const x of [242,267,300,333,358]){
+ const y=x===300?84:Math.abs(x-300)<40?108:130
+ a.fillStyle='#14213b';a.fillRect(x-11,y,22,180-y)
+ poly(a,[[x-16,y],[x,y-29],[x+16,y]],'#101b36')
+ a.fillStyle=glow;a.fillRect(x-2,y+6,4,9);a.fillRect(x-2,y+23,4,7)
+ if(x===300){a.fillRect(x,34,2,24);poly(a,[[x,34],[x+30,40],[x,47]],glow)}
+ }
+ for(let i=0;i<2;i++)for(let j=0;j<20;j++){
+ const x=i?599-j*7:j*7,y=192+j*.8+22*Math.sin(j*5)
+ for(let k=0;k<4;k++)poly(a,[[x,y+k*15],[x-15-k*5,y+36+k*18],[x+15+k*5,y+36+k*18]],'#0b1930')
+ }
+}
+const span=10
+function point(x,y){
+ const s=Math.min(1,Math.max(0,(y-scroll)/span))
+ return [300+(x-4)*73*(1-.62*s*s),780-609*(1.52*s-.52*s*s)]
+}
+function center(i){return point(file(i)+.5,rank(i)+.5)}
+function cell(i,col){
+ let x=file(i),y=rank(i)
+ poly(c,[point(x,y),point(x+1,y),point(x+1,y+1),point(x,y+1)],col)
+}
+function visible(i){const v=rank(i)+.5-scroll;return v>.12&&v<span-.32}
+function update(){
+ pos=run.pos;level=run.level;men=run.men;scroll=run.scroll;captures=run.captures
+ options=new Map();targets=new Map()
+ for(let r=Math.max(0,rank(pos)-7);r<=rank(pos)+11;r++)for(let x=0;x<8;x++){
+ const i=sq(x,r),guard=danger(i,men)
+ if(guard>=0)targets.set(i,guard)
+ if(men.get(i)!=='K'&&reach(piece,pos,i,men)&&(level%8!==7||r<=run.end))options.set(i,guard)
+ }
+}
+function draw(){
+ c.drawImage(back,0,0)
+ if(background&&clock-background.changed<1){c.globalAlpha=1-(clock-background.changed);c.drawImage(background,0,0);c.globalAlpha=1}
+ for(let i=0;i<30;i++)orb(c,(i*47+Math.sin(i+clock)*9)%600,770-((i*83+clock*23)%620),1.7,'#ffd785bb')
+ const mode=+$('assist').value,hints=mode===0
+ for(let y=Math.floor(scroll);y<scroll+span;y++)for(let x=0;x<8;x++){
+ const i=sq(x,y),odd=(x+y)%2!==0
+ cellAt(x,y,odd?'#507986':'#f5ddb0')
+ if(y<0||(level%8===7&&y>run.end))cellAt(x,y,'#081933aa')
+ if(y===run.end||y===run.start&&y>0)cellAt(x,y,odd?'#cc8437':'#ffcd70')
+ if(y>=0&&targets.has(i)&&hints)cell(i,odd?'#b13d59cf':'#f08070dd')
+ if(mode<2&&y>=0&&options.has(i)&&(!hints||options.get(i)===-1)&&visible(i)){
+ const [u,v]=center(i),r=(point(x+1,y+.5)[0]-u)*.2
+ if(men.has(i))cell(i,hints?'#38e3becc':'#62a2edcc')
+ else{orb(c,u,v,r+1.8,'#0c4349');orb(c,u,v,r,hints?'#74ffe0':'#a4ccff')}
+ }
+ if(y>=0&&i===pos)cell(i,'#3ff3c5')
+ if(y>=0&&visible(i)&&i===focus)cell(i,'#ffb33196')
+ }
+ if(beam&&clock<beam.until){
+ cell(beam.to,'#f94952');c.strokeStyle='#ffcf8c';c.lineWidth=4;c.setLineDash([8,5]);c.beginPath();const [u,v]=center(beam.from),[a,b]=center(beam.to)
+ c.moveTo(u,v)
+ if(beam.kind==='N'){
+   const turn=Math.abs(file(beam.from)-file(beam.to))===2?sq(file(beam.to),rank(beam.from)):sq(file(beam.from),rank(beam.to))
+   c.lineTo(...center(turn))
+ }
+ c.lineTo(a,b);c.stroke();c.setLineDash([])
+ }
+ for(let y=Math.floor(scroll+span);y>=Math.max(0,Math.floor(scroll));y--){
+ for(let x=0;x<8;x++){
+ const i=sq(x,y)
+ if(enemySlide&&(clock-enemySlide.t)*animScale<.27&&enemySlide.moves.some(m=>m.to===i))continue
+ if(!men.has(i)||y+.5-scroll>span)continue
+ paint('b'+men.get(i),x+.5,y+.5,false,0,run.hunters.some(h=>h.at===i))
+ }}
+ if(enemySlide&&(clock-enemySlide.t)*animScale<.27){
+ const f=Math.max(0,((clock-enemySlide.t)*animScale-.08)/.19)
+ for(const {from,to,kind,hunter} of enemySlide.moves)
+ paint('b'+kind,.5+file(from)*(1-f)+file(to)*f,.5+rank(from)*(1-f)+rank(to)*f,false,Math.sin(f*Math.PI)*9,hunter)
+ }
+ let f=slide?Math.min(1,(clock-slide.t)*animScale/.115):1
+ if(f<1)paint('w'+piece,.5+file(slide.from)*(1-f)+file(pos)*f,.5+rank(slide.from)*(1-f)+rank(pos)*f,true,Math.sin(Math.PI*f)*16)
+ else paint('w'+piece,file(pos)+.5,rank(pos)+.5,true)
+ if(effect&&clock-effect.t<.45){let a=(clock-effect.t)*2.22,[x,y]=center(pos);for(let k=0;k<12;k++)orb(c,x+Math.cos(k*tau/12)*a*62,y+Math.sin(k*tau/12)*a*62,4*(1-a),'#fff58c')}
+ const fade=c.createLinearGradient(0,700,0,780);fade.addColorStop(0,'#10253a00');fade.addColorStop(1,rank(pos)-scroll<.9?'#e23857eb':'#10253ad6');c.fillStyle=fade;c.fillRect(0,700,600,80)
+}
+function cellAt(x,y,color){poly(c,[point(x,y),point(x+1,y),point(x+1,y+1),point(x,y+1)],color)}
+function paint(code,x,y,white,jump=0,hunter=false){
+ const [u,v]=point(x,y),w=(point(x+.5,y)[0]-u)*1.86
+ if(v>=779||!art[code].naturalWidth)return
+ orb(c,u,v+w*.16,w*.43,'#0a162995',w*.13)
+ if(hunter){
+ c.beginPath();c.ellipse(u,v+w*.16,w*.49,w*.19,0,0,tau);c.strokeStyle='#69142d';c.lineWidth=6;c.stroke();c.strokeStyle='#ff5b56';c.lineWidth=3;c.stroke()
+ }
+ c.drawImage(sprite(code),u-w*.5625,v-w*.8025-jump,w*1.125,w*1.125)
+ if(white)poly(c,[[u-9,v+w*.33],[u+9,v+w*.33],[u,v+w*.47]],'#023e48')
+}
+function pick(e){
+ const r=canvas.getBoundingClientRect(),x=600*(e.clientX-r.left)/r.width,y=780*(e.clientY-r.top)/r.height
+ if(y<171||y>=780)return -1
+ const s=(1.52-Math.sqrt(Math.max(0,1.52**2-2.08*(780-y)/609)))/1.04
+ const a=Math.floor(4+(x-300)/(73*(1-.62*s*s))),b=Math.floor(scroll+s*span)
+ return a<0||a>7||b<0?-1:sq(a,b)
+}
+canvas.onpointerdown=e=>{if(state==='play'&&e.isPrimary&&e.button===0){e.preventDefault();focus=-1;attempt(pick(e))}}
+canvas.onpointermove=e=>{if(state==='play'&&e.pointerType==='mouse')focus=pick(e)}
+canvas.onpointerleave=()=>focus=-1
+document.addEventListener('keydown',e=>{
+ if($('table').open)return
+
+ if(state==='panel'&&e.key==='Escape'){e.preventDefault();$('dismiss').click();return}
+ if(state!=='play')return
+ if(e.target.tagName==='BUTTON'&&['Enter',' '].includes(e.key))return
+ const k=e.key.toLowerCase()
+ if(k==='escape'||k===' '){e.preventDefault();pause();return}
+ if(k==='enter'&&focus>=0){e.preventDefault();attempt(focus);return}
+ const dir={arrowup:[0,1],arrowdown:[0,-1],arrowleft:[-1,0],arrowright:[1,0],q:[-1,1],e:[1,1],z:[-1,-1],c:[1,-1]}[k]
+ if(!dir)return
+ e.preventDefault()
+ const from=piece==='K'||focus<0?pos:focus,x=file(from)+dir[0],y=rank(from)+dir[1]
+ if(x<0||x>7||y<0)return
+ if(piece==='K')attempt(sq(x,y));else focus=sq(x,y)
+})
+const zones=['Saffron Bay','Violet Ridge','Lantern Cliffs','Emerald Reach','Frost Peak','Copper Keep','Ivory Gate','Crown Summit','The Awakening','Shadow Twin','Twin Shadows','Silent Spires','Rookwatch','Royal Guard','Last Stand','Midnight Throne']
+const tips=['Watch the pawn diagonals.','Follow each bishop’s diagonal.','Count two and one for knight attacks.','Check the way out before you capture.','A queen sees straight and diagonal lines.','Try changing direction early.','Look for a narrow opening.','Reach the gold rank to finish Chapter 1.','Pawns can move after you.','A hunter moves just like you. Watch its red ring.','Two hunters can close an exit together.','Check the diagonal behind the knights.','Look beyond the rook’s file.','Plan an exit before taking a hunter.','Keep a second escape route.','Eight hunters. Reach the gold rank to open the gates.']
+const zone=()=>zones[level]
+let run,checkpoint,practice,log,session,alias,pace,lock=0,report,serial=0,background,lastSaved=0
+const api=''
+const random=()=>crypto.getRandomValues(new Uint32Array(1))[0]
+const memory=new Map()
+const bonus=()=>Number($('tempo').value)
+const selection=()=>$('course').value==='forever'?$('variant').value:$('course').value
+function storageKey(k){
+ const group=['unlock','lastStage'].includes(k)?'shared':k==='boosts'?'speed'+bonus():[$('assist').value,bonus(),selection()].join('-')
+ return 'great-escape-v5-'+group+'-'+k
+}
+function read(k,def){
+ const key=storageKey(k)
+ if(memory.has(key))return memory.get(key)
+ try{return JSON.parse(localStorage.getItem(key))??def}catch{return def}
+}
+function save(k,v){
+ const key=storageKey(k);memory.set(key,v)
+ try{localStorage.setItem(key,JSON.stringify(v))}catch{$('privacy').textContent='Storage unavailable. Progress lasts until this page closes.'}
+}
+function unlock(n){
+ if(n>read('unlock',0))save('unlock',n)
+ const choices=$('course').options
+ for(const [i,label] of [[1,'The Awakening'],[2,'Run Forever']]){
+ choices[i].disabled=read('unlock',0)<i
+ choices[i].textContent=label+(choices[i].disabled?' · Locked':'')
+ }
+}
+function refresh(){
+ unlock(0)
+ const endless=$('course').value==='forever'
+ $('variants').hidden=!endless
+ $('play').textContent=endless?'Run Forever →':$('course').value==='chapter'?'Enter The Awakening →':'Start escape →'
+ $('unlock').textContent=endless?['Alternate between the maze and the hunt.','Keep escaping through fresh mazes.','Keep running from the hunters.'][$('variant').selectedIndex]:['Finish Chapter 1 to unlock The Awakening.','Finish The Awakening to unlock Run Forever.','Both chapters and Run Forever are unlocked.'][read('unlock',0)]
+ record()
+}
+$('course').onchange=$('variant').onchange=refresh
+$('tempo').onchange=()=>{overrides=read('boosts',{});refresh()}
+function record(){
+ const stats=read('stats',{})
+ $('record').textContent=stats.level?'Best · '+read('best',0).toLocaleString()+' pts · L'+stats.level+'\n'+stats.distance+' ranks · '+stats.taken+' captures':'Best uninterrupted run · 0'
+}
+function say(s,d=1.8){toast=s;until=clock+d}
+function hud(){
+ const n=run.high-run.start,len=run.end-run.start
+ $('progress').parentElement.setAttribute('aria-valuemax',len)
+ $('progress').parentElement.setAttribute('aria-valuenow',n)
+ $('progress').style.width=100*n/len+'%'
+ $('taken').textContent=captures+' taken'
+ $('rows').textContent=run.score.toLocaleString()+' pts'
+
+ $('chapter').textContent=(practice?'Practice · ':run.loop?'∞ ':'')+stageName(level)+(level>8?' · '+run.hunters.filter(h=>h.at>=0).length+' hunting':'')
+ $('topic').textContent=level>=8?'The Awakening':names[piece]+' escape'
+ tip=tips[level]||'Predict their reply. Keep a second way out.'
+ $('tip').textContent=tip+' '+lessons[piece]
+}
+function screen(s){
+ state=s;$('setup').hidden=s!=='menu';$('flight').hidden=s==='menu'
+ document.body.classList.toggle('active',s!=='menu')
+ $('panel').hidden=s!=='panel';$('notice').textContent=''
+ if(s==='play'){canvas.focus({preventScroll:true});window.scrollTo(0,0)}
+}
+function dialog(type,title,msg,action,fn,credits=false){
+ $('forever').hidden=true;screen('panel');$('dismiss').onclick=()=>{if(type==='Paused')screen('play');else if(type.startsWith('Chapter 1 complete'))finish('',true);else home()};$('label').textContent=type;$('result').textContent=title;$('message').textContent=msg
+ $('stats').textContent='';$('results').hidden=$('credit').hidden=true
+ $('thanks').hidden=!credits;$('primary').textContent=action;$('primary').onclick=fn
+ $('menu').hidden=type==='Field guide'||type==='Credits'
+ $('menu').textContent='Back to start';$('panel').scrollTop=0
+}
+function reset(){
+ background=effect=slide=beam=enemySlide=null;focus=-1;readyUntil=lock=until=0;lastGuard=''
+ update();landscape();hud();draw()
+}
+function home(){
+ serial++;finished=testing=false;screen('menu');$('menu').onclick=home;practice=false;run=new Run(piece,398);reset();refresh()
+ $('rule').textContent=lessons[piece]
+ for(const b of $('pieces').children)b.setAttribute('aria-pressed',b.dataset.t===piece)
+}
+const copy=r=>Object.assign(Object.create(Run.prototype),r,{men:new Map(r.men),line:[...r.line],hunters:r.hunters.map(h=>({...h}))})
+async function request(path,data){
+ const res=await fetch(api+path,{method:data?'POST':'GET',headers:{'Content-Type':'application/json'},body:data?JSON.stringify(data):undefined,signal:AbortSignal.timeout(4200)})
+ if(!res.ok)throw Error('offline')
+ return res.json()
+}
+async function start(){
+ const id=++serial
+ pace=1;practice=testing=finished=false;log=[];session=null
+ alias=$('nick').value.replace(/[^a-zA-Z0-9_]/g,'').slice(0,16)
+ if(api&&alias.length>=3&&!practice&&selection()==='story'&&bonus()===0){
+ $('play').disabled=true
+ try{session=await request('/start',{piece,mode:+$('assist').value})}catch{}
+ $('play').disabled=false
+ }
+ if(id!==serial)return
+ const course=selection()
+ run=new Run(piece,session?.seed??random(),course==='chapter'?8:0,bonus(),['mix','escape','hunt'].includes(course)?course:'')
+ checkpoint=copy(run);reset();readyUntil=clock+1;screen('play')
+ say(stageName(level)+' · '+rateText(run.speed));sound(440)
+}
+function retry(){
+ $('menu').onclick=home
+ practice=true;session=null;run=copy(checkpoint);run.scroll=rank(run.pos)-2.45;run.follow=0;run.speed=testing?rateFor(level):base(level)
+ reset();readyUntil=clock+1.2;screen('play');say('Checkpoint practice')
+}
+function pause(){
+ if(state!=='play')return
+ dialog('Paused',zone(),tip+' '+lessons[piece],'Resume',()=>screen('play'))
+}
+function badges(){
+ if(run.loop)return []
+ return [[1,'First Escape'],[5,'Untouchable'],[8,'Escape Artist'],[9,'The Hunted'],[16,'Grandmaster Escape']].filter(([n])=>level+Number(finished)>=n&&!practice).map(x=>x[1])
+}
+function finish(reason,won=false){
+ const r=report={alias:alias||'Guest',score:run.score,level:run.loop?run.sections+1:level+1-(won&&!finished?1:0),piece,captures,at:Date.now(),distance:run.high,practice}
+ if(!practice&&r.score){
+ const previous=read('stats',{});save('stats',{level:Math.max(r.level,previous.level||0),distance:Math.max(r.distance,previous.distance||0),taken:Math.max(r.captures,previous.taken||0)})
+ save('best',Math.max(read('best',0),r.score))
+ save('local',[r,...read('local',[])].sort((a,b)=>b.score-a.score).slice(0,200))
+ }
+ const title=finished?'The Great Escape':won?'You made it!':captures?'Nice catch!':run.high>=5?'Great moves!':'Good try!'
+ const msg=finished&&!testing?'You unlocked Run Forever! Ready for a real game?':finished?(practice?'You made it past eight hunters! Ready for a real game?':'You escaped all 16 stages! Try your next move on Lichess.'):reason==='Attacked'?lastGuard+' Try spotting that in a real game.':won?'You reached the castle! Ready for a real game?':captures?'You spotted a safe capture. Can you find one in a real game?':run.high>=5?'You found a way past the traps. Try those moves on Lichess!':'Before you move, look for danger. Ready to try a real game?'
+ dialog((practice?'Practice · ':'')+'Level '+r.level+' · '+(finished?'Castle reached':won?'Chapter 1 complete':reason==='Attacked'?'Attacked square':reason==='No safe squares left'?'Path blocked':'Tide caught up'),title,msg,won?'New adventure':'Practise from checkpoint',won?home:retry)
+ for(const [num,label] of [[r.score,'Points'],[captures,'Captures'],[read('best',0),'Best']]){
+ const tile=document.createElement('div'),value=document.createElement('strong')
+ value.textContent=num.toLocaleString();tile.append(value,label);$('stats').append(tile)
+ }
+ if(badges().length){const badge=document.createElement('small');badge.textContent=badges().at(-1);$('stats').append(badge)}
+ $('results').hidden=$('credit').hidden=false
+ $('forever').hidden=!finished||testing
+ $('forever').onclick=()=>{home();$('course').value='forever';$('variant').value='mix';refresh();start()}
+ $('menu').textContent=won?'Change piece':'Restart adventure'
+ $('menu').onclick=()=>{home();if(!won)start()}
+ $('submit').hidden=!session||practice||!run.score||log.length>5000
+ $('submit').disabled=false;$('submit').textContent='Post publicly as '+r.alias
+ $('status').textContent=''
+ $('submit').onclick=async()=>{
+ $('submit').disabled=true
+ try{
+ const res=await request('/finish',{id:session.id,alias,log,completed:won})
+ r.place=res.rank
+ if(report===r){$('status').textContent='Worldwide rank #'+r.place;$('submit').hidden=true}
+ }catch{if(report===r){$('status').textContent='Saved here. Global submission unavailable.';$('submit').disabled=false}}
+ }
+ sound(won?780:130)
+}
+function attempt(i){
+ if(state!=='play'||clock<lock||!Number.isInteger(i)||i<0||!visible(i)||i===pos)return
+ if(men.get(i)==='K'){say('Kings cannot be captured. Find another square.');return}
+ if(!options.has(i)){say(lessons[piece]);return}
+ const d=options.get(i)
+ if(d!==-1){
+ lastGuard=men.get(d)==='K'&&piece==='K'?'Kings must stay one square apart.':explains[men.get(d)]||'Watch the next square.';$('tip').textContent=lastGuard
+ beam={from:d,to:i,kind:men.get(d),until:clock+1.25}
+ if($('assist').value==='2'){
+   draw();state='review';$('notice').textContent=names[men.get(d)]+' guards that square'
+   setTimeout(()=>{if(state==='review')finish('Attacked')},1250);return
+ }
+ say(men.get(d)==='K'?lastGuard:names[men.get(d)]+' guards that square!',1.2);sound(128);return
+ }
+ const event=run.move(i)
+ if(!event)return
+ if(session&&!practice&&log.length<=5000)log.push([run.time*1000,i])
+ update();beam=null;focus=-1;slide={from:event.from,t:clock}
+ enemySlide=event.replies.length?{moves:event.replies,t:clock}:null
+ readyUntil=0;animScale=Math.max(1,run.speed/2.1);lock=clock+(event.reply ? (event.check ? .3 : .27) : .105)/animScale
+ if(event.cap){effect={t:clock};sound(805);say('Safe capture',.65)}else sound(330+file(i)*30)
+ if(event.check)say('Under attack · Move to safety',1)
+ if(event.completed){if(!testing)unlock(2);slide=null;hud();draw();gate();return}
+ if(event.crossed){
+ if(testing)run.speed=rateFor(level)
+ checkpoint=copy(run);background=back;landscape();background.changed=clock
+ say('Checkpoint · '+stageName(level)+' · '+zone(),2.5)
+ sound(720)
+ }
+ hud()
+ if(event.awake){
+ if(!testing)unlock(1);
+ readyUntil=clock+1;
+ slide=null;
+ draw();dialog('Chapter 1 complete · '+run.score+' pts','You escaped. Or did you?','The pieces are waking up. The tide slows, but now they move after you. Continue at your own risk.','Enter Chapter 2',()=>{$('menu').onclick=home;screen('play');say('The Awakening · Watch their reply',2.5)})
+ $('credit').hidden=false
+ $('stats').innerHTML='<img class="wake" alt="Black pawn advances" width="40" height="40" src="'+art.bP.src+'">'
+ $('menu').textContent='Finish adventure';$('menu').onclick=()=>{$('menu').onclick=home;finish('',true)}
+ return
+ }
+ if(![...options].some(([b,g])=>g<0&&rank(b)+.38>scroll))finish('No safe squares left')
+}
+function animate(ms){
+ const dt=Math.max(0,Math.min(.15,(ms-last)/1000));last=ms
+ if(state==='play'){
+ clock+=dt
+ if(run.tick(clock<readyUntil?0:dt,pace,testing?rateFor(level):undefined)){finish('The tide caught up')}
+ else{
+ scroll=run.scroll
+ const text=rank(pos)-scroll<.65?'Move now!':clock<until?toast:zone()+' · '+(run.follow>.25?'Fast roll':rateText(run.speed*pace))
+ $('notice').style.opacity=text===toast?Math.min(1,(until-clock)*3):1
+ if($('notice').textContent!==text)$('notice').textContent=text
+ if(ms-paintedAt>=14){draw();paintedAt=ms}
+ }}
+ requestAnimationFrame(animate)
+}
+let view=0
+async function leaderboard(weekly=false){
+ const id=++view
+ if(!$('table').open)$('table').showModal()
+ $('scores').replaceChildren();$('scope').textContent='Loading scores…';$('mine').textContent=''
+ $('week').setAttribute('aria-pressed',weekly);$('all').setAttribute('aria-pressed',!weekly)
+ let rows
+ if(api&&selection()==='story'&&bonus()===0)try{rows=await request('/scores?weekly='+Number(weekly)+'&mode='+$('assist').value)}catch{}
+ if(id!==view)return
+ const local=!rows
+ if(local){
+ const monday=new Date();monday.setUTCHours(0,0,0,0);monday.setUTCDate(monday.getUTCDate()-(monday.getUTCDay()+6)%7)
+ rows=read('local',[]).filter(x=>!weekly||x.at>=+monday).slice(0,20)
+ }
+ $('scope').textContent=(local?'This device only':'Worldwide')+(weekly?' · Since Monday, 00:00 UTC':' · All time')
+ for(const row of rows){
+ const li=document.createElement('li'),b=document.createElement('b')
+ b.textContent=row.score.toLocaleString();li.append(b,row.alias+' · L'+row.level+' · '+names[row.piece]);$('scores').append(li)
+ }
+ $('scope').textContent+=' · '+$('assist').selectedOptions[0].textContent
+ if(!rows.length)$('scope').textContent+=' · No scores yet'
+ if(!weekly&&!local&&report?.place)$('mine').textContent='Your last submission · #'+report.place
+}
+function card(){
+ const b=document.createElement('canvas');b.width=1080;b.height=1350
+ const ctx=b.getContext('2d');ctx.drawImage(back,0,0,1080,1404)
+ ctx.fillStyle='#09182ce8';ctx.fillRect(0,398,1080,952)
+ ctx.textAlign='center'
+ function line(s,y,f,color='#fff0d4'){ctx.fillStyle=color;ctx.font=f;ctx.fillText(s,540,y,970)}
+ line('D E E P   D I V E   C H E S S',492,'bold 30px sans-serif','#79e5d1')
+ line(finished?'Castle Champion':'The Great Escape',614,'bold 96px Georgia')
+ line(report.alias+'  ·  '+names[report.piece],718,'46px sans-serif')
+ line(report.score.toLocaleString()+' pts',897,'bold 118px Georgia','#ffbf71')
+ line('Level '+report.level+'   /   '+captures+' captures',1000,'46px sans-serif')
+ line(report.practice?'Practice':report.place?'Worldwide #'+report.place:'Ready for a real game?',1124,'40px Georgia','#86e7d1')
+ line('deepdivechess.com/games',1260,'36px sans-serif')
+ const a=document.createElement('a');a.download='My-Escape.png';a.href=b.toDataURL();a.click()
+}
+for(const t of 'KNBRQ'){
+ const btn=document.createElement('button');btn.dataset.t=t;btn.append(art['w'+t],names[t]);btn.onclick=()=>{piece=t;home()};$('pieces').append(btn)
+}
+let overrides=read('boosts',{})
+const base=n=>Number((speed[n]+bonus()).toFixed(2))
+const stageName=n=>(n<8?'Escape':'Awakening')+' '+(n%8+1)
+const rateFor=n=>overrides[n]??base(n)
+const rateText=v=>Number(v.toFixed(2))+'×'
+let beforeBoost,testing=false,finished=false,readyUntil=0,animScale=1
+function gate(){
+ screen('ending');$('panel').hidden=true
+ $('castle').hidden=false
+ $('castle').classList.add('open')
+ sound(690)
+ setTimeout(()=>{if(state!=='ending')return
+ $('castle').hidden=true;$('castle').classList.remove('open');finished=true;finish('',true)},1850)
+}
+
+$('assist').onchange=()=>{
+ $('guide').textContent=['Green dots show safe moves. Red squares are attacked.','Blue dots show how to move. You decide what’s safe.','No hints. Stepping onto an attacked square ends your run.'][+$('assist').value]
+ record();if(run){hud();draw()}
+}
+$('assist').onchange()
+$('sound').onclick=()=>{quiet=!quiet;$('sound').textContent=quiet?'Sound off':'Sound on';sound(410)}
+$('menu').onclick=home;$('pause').onclick=pause;$('play').onclick=start
+$('how').onclick=()=>dialog('Field guide','Stay ahead of the tide','Tap a green dot to move or a green square to capture. Red means danger. Look two moves ahead. A safe square can lead to a trap. Lines extend up to seven squares. Cross gold ranks for automatic checkpoints. In Chapter 2, enemies reply if an escape remains. Arrows move the king, Q E Z C move diagonally. For other pieces use arrows and Enter. Space pauses. Red rings mark hunters. They return five moves after capture. Faster starts and Run Forever have separate local scores. Completing the story, including checkpoint retries, unlocks Run Forever.','Got it',home)
+$('credits').onclick=()=>dialog('Credits','The Great Escape','An original rolling chess adventure by Deep Dive Chess.','Back',home,true)
+$('leaders').onclick=$('top').onclick=$('all').onclick=()=>leaderboard()
+$('week').onclick=()=>leaderboard(true);$('close').onclick=()=>$('table').close();$('share').onclick=card
+if(api)$('privacy').textContent='Use a made-up name (3–16 letters, numbers or _). Posting a Classic score is optional and public.'
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()})
+Promise.all(load).then(()=>{home();$('play').disabled=false;requestAnimationFrame(animate)}).catch(e=>{console.error(e);$('rule').textContent='Pieces could not load. Please reopen the full game file.'})
+
+window.addEventListener('message',e=>{if(e.source===parent&&e.data==='pause-game')pause()})
+})()</script></body></html>

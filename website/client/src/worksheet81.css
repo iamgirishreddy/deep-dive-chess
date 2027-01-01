@@ -1,0 +1,18 @@
+.worksheet81,.worksheet81 label,.worksheet81 details[open]{display:grid;gap:10px;min-width:0}
+.worksheet81>*{min-width:0}
+.worksheet81 label{gap:4px}
+.worksheet81 details label{display:flex;align-items:center;gap:10px;padding:6px 0}
+.worksheet81 summary{padding:8px 0;cursor:pointer;font-weight:600}
+.worksheet81 canvas,.worksheet81 input:not([type=checkbox]),.worksheet81 select{width:100%;min-width:0}
+.worksheet81 canvas{box-shadow:0 0 0 1px #71839055}
+.worksheet81 button{justify-content:center}
+.pick81{display:flex;gap:10px;align-items:center}
+.pick81 label{flex:1;overflow-wrap:anywhere}
+.pick81 .mini78{width:80px;height:80px;flex:none}
+.toolBox81{display:grid;gap:10px}
+.starter-row button[aria-pressed=true],.game-row[aria-pressed=true]{outline:2px solid #4383ba;outline-offset:-3px}
+.extra-packs .pack-card button{flex-shrink:0}
+.worksheet81 .settings81{display:grid;gap:12px;border:0;padding:0;margin:0;min-width:0}
+.working81{display:grid;gap:6px;position:sticky;bottom:0;background:inherit}
+.worksheet81 .settings81:disabled{opacity:.7}
+.selection-bar strong{font-size:.93rem}

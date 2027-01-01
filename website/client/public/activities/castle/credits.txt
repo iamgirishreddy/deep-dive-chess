@@ -1,0 +1,5 @@
+The Cburnett chess pieces are by Colin M. L. Burnett, distributed by Lichess.
+Source: https://github.com/lichess-org/lila/tree/master/public/piece/cburnett
+Lichess attribution and license: https://github.com/lichess-org/lila/blob/master/COPYING.md
+Lichess puzzle database • CC0 • https://database.lichess.org/
+Chessops and artwork licenses in this directory.

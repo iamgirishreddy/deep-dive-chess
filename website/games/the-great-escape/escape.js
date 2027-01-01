@@ -1,116 +1,251 @@
 'use strict'
-const $=id=>document.getElementById(id)
-const names={K:'King',Q:'Queen',R:'Rook',B:'Bishop',N:'Knight',P:'Pawn'}
-const lessons={K:'One square in any direction.',Q:'Slide straight or diagonally.',R:'Slide along rows or columns.',B:'Slide diagonally and stay on your colour.',N:'Jump in an L, even over walls.',P:'Move one step upwards, or two from your starting row.'}
-const pieces='KRN BQP NRBKQP'.replaceAll(' ','')
-const ids=Array.from({length:64},(_,i)=>i),xy=i=>[i%8,i>>3]
-let level,position,historyList,escapeBoard,won,advice,until=0,cleared=0,done=false
-function targets(piece,at,blocks,enemy=false){
- const [x,y]=xy(at),out=[]
- for(let dx=-1;dx<=1;dx++)for(let dy=-1;dy<=1;dy++){
- if(!dx&&!dy)continue
- if(piece==='N'||piece==='P')continue
- if(piece==='R'&&dx&&dy||piece==='B'&&(!dx||!dy))continue
- for(let k=1;k<8;k++){
- const a=x+dx*k,b=y+dy*k,j=b*8+a
- if(a<0||a>=8||b<0||b>=8||blocks.has(j))break
- out.push(j);if(piece==='K')break
- }
- }
- if(piece==='N')return ids.filter(i=>!blocks.has(i)&&Math.abs(i%8-x)*Math.abs((i>>3)-y)===2)
- if(piece==='P'){
- if(enemy)return ids.filter(i=>Math.abs(i%8-x)===1&&(i>>3)===y+1&&!blocks.has(i))
- if(y>0&&!blocks.has(at-8)){out.push(at-8);if(y===6&&!blocks.has(at-16))out.push(at-16)}
- }
- return out
+const $=s=>document.getElementById(s),canvas=$('scene'),c=canvas.getContext('2d'),art={},tau=2*Math.PI
+let clean=0,moves=0,lastGuard='',grace=0,paintedAt=-100
+const explains={P:'Pawns guard the two forward diagonals.',N:'A knight jumps two squares and one across.',B:'Look along the open diagonal.',R:'Check the entire open rank or file.',Q:'Queens attack straight and diagonally.'}
+const sprites=new Map()
+function sprite(code){
+ if(sprites.has(code))return sprites.get(code)
+ const b=document.createElement('canvas');b.width=b.height=108
+ const a=b.getContext('2d')
+ a.shadowColor=code[0]==='w'?'#18645c':'#fff4dd';a.shadowBlur=5
+ a.drawImage(art[code],6,6,96,96)
+ sprites.set(code,b);return b
 }
-function solve(b,start){
- const q=[[start,[]]],seen=new Set()
- for(let k=0;k<q.length;k++){
- const [s,path]=q[k],key=s.at+':'+s.mask
- if(seen.has(key))continue
- seen.add(key)
- if(s.at===b.goal&&s.mask===3)return path
- for(const at of b.moves[s.at])q.push([{at,mask:s.mask|b.bits[at]},path.concat(at)])
- }
- return null
+let piece='K',level=0,men,pos,options,targets,beam,focus=-1,state='menu',scroll,clock=0,last=0,variant=0,strikes,captures,bestRow,total=0,started=0,passStart=0,quiet=false,audio,until=0,toast='',effect,slide,back,tip='',previous='',checkpoint=0
+const clan=['#ffb164','#cf94fb','#ff8782','#61e6cb','#a3dcff','#ffc95c']
+const load=[]
+for(const k of ['w','b'])for(const t of Object.keys(names)){
+ const img=art[k+t]=new Image();img.src='../up-to-the-castle/pieces/'+k+t.toLowerCase()+'.svg';load.push(img.decode())
 }
-function makeRoom(index){
- let seed=187+index*173
- const rand=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return Math.floor(seed*n/4294967296)}
- const hero=pieces[index]
- for(let trial=0;trial<4000;trial++){
- const pawn=hero==='P',x=rand(8),first=48+x,goal=pawn?x:rand(8)
- if(hero==='B'&&((first%8+6+goal)%2))continue
- const reserve=new Set(pawn?ids.filter(i=>i%8===x):[first,goal])
- const blocks=new Set(),guards=new Map()
- const pool=ids.filter(i=>!reserve.has(i))
- const pick=()=>pool.splice(rand(pool.length),1)[0]
- for(let j=0;j<7+index%4;j++)blocks.add(pick())
- for(let j=0;j<2+(index>>2);j++){
- const g=pick();guards.set(g,'RBNPKQ'[(j+index)%6]);blocks.add(g)
- }
- const danger=new Set([...guards].flatMap(([g,type])=>targets(type,g,blocks,true)))
- const safe=i=>!danger.has(i)&&!blocks.has(i)
- if([...reserve].some(i=>!safe(i)))continue
- const pool2=ids.filter(i=>safe(i)&&i!==first&&i!==goal&&(!pawn||i%8===x&&i<first))
- if(pool2.length<2)continue
- const gems=[pool2.splice(rand(pool2.length),1)[0],pool2[rand(pool2.length)]]
- const bits=ids.map(i=>i===gems[0]?1:i===gems[1]?2:0)
- const moves=ids.map(i=>targets(hero,i,blocks).filter(safe))
- const board={hero,first,goal,bits,blocks,guards,danger,moves}
- const solution=solve(board,{at:first,mask:0})
- if(solution&&solution.length>=(index<6?4:5)&&solution.length<=18){board.par=solution.length;return board}
- }
- throw Error('No route found')
+function sound(f){
+ if(quiet)return
+ try{audio??=new AudioContext();if(audio.state==='suspended')audio.resume()
+ const o=audio.createOscillator(),g=audio.createGain(),a=audio.currentTime
+ o.type='sine';o.frequency.value=f;o.frequency.exponentialRampToValueAtTime(f*1.5,a+.12)
+ g.gain.setValueAtTime(.075,a);g.gain.exponentialRampToValueAtTime(.0001,a+.17)
+ o.connect(g).connect(audio.destination);o.start();o.stop(a+.18)}catch{}
 }
-const levels=Array.from(pieces,(_,i)=>makeRoom(i)),grid=$('grid')
-function refresh(message){
- const b=escapeBoard,s=position
- $('mission').textContent=names[b.hero]+' · '+lessons[b.hero]+' Land on both stars, then the gate. Guards cannot be captured.'
- $('steps').textContent=historyList.length+' moves · par '+b.par
- $('stars').textContent=(s.mask&1?'★':'☆')+(s.mask&2?'★':'☆')
- $('stage').textContent=until?'⏱ '+Math.max(0,Math.ceil((until-Date.now())/1000))+'s':'Room '+(level+1)+' / 12'
- $('status').textContent=message||(won?'You escaped!':b.moves[s.at].length?($('sight').checked?'Avoid the striped squares. Dots show safe moves.':'Find a safe square without the guide.'):'Trapped! Undo your last move.')
- $('rooms').value=level;$('rooms').disabled=!!until
- $('next').hidden=!won||!!until;$('next').textContent=level===11?'Play again':'Next room →'
- $('undo').disabled=won||done||!historyList.length;$('hint').disabled=won||done||!!until
- grid.classList.toggle('won',won)
- for(const i of ids){
- const cell=grid.children[i],guard=b.guards.get(i),piece=s.at===i?'w'+b.hero:guard?'b'+guard:''
- const danger=b.danger.has(i)&&$('sight').checked,star=b.bits[i]&&!(s.mask&b.bits[i])
- cell.className=[(i%8+(i>>3))%2?'dark':'',guard?'guard':b.blocks.has(i)?'wall':danger?'risk':'',star?'gem':'',i===b.goal?'exit':'',i===s.at?'hero':'',$('sight').checked&&b.moves[s.at].includes(i)&&!won?'option':'',advice===i?'suggest':''].join(' ')
- cell.innerHTML=piece?'<img alt="" draggable="false" src="/games/up-to-the-castle/pieces/'+piece+'.svg">':star?'★':i===b.goal?'⇧':''
- cell.setAttribute('aria-label','abcdefgh'[i%8]+(8-(i>>3))+' '+(piece?names[piece[1]]:star?'star':i===b.goal?'exit':b.blocks.has(i)?'wall':danger?'under attack':''))
+function poly(ctx,points,col){
+ ctx.fillStyle=col;ctx.beginPath();for(const [x,y] of points)ctx.lineTo(x,y);ctx.closePath();ctx.fill()
+}
+function orb(ctx,x,y,r,col,h=r){ctx.fillStyle=col;ctx.beginPath();ctx.ellipse(x,y,r,h,0,0,tau);ctx.fill()}
+function landscape(){
+ back=document.createElement('canvas');back.width=600;back.height=780
+ const a=back.getContext('2d'),glow=clan[level],g=a.createLinearGradient(0,0,0,550)
+ g.addColorStop(0,'#131736');g.addColorStop(.18,['#a84b67','#62448e','#934770','#176579','#416da5','#8f4354'][level]);g.addColorStop(.32,glow);g.addColorStop(.48,'#273857');g.addColorStop(1,'#071624');a.fillStyle=g;a.fillRect(0,0,600,780)
+ for(let j=0;j<88;j++)orb(a,(j*103)%600,(j*j*19)%120,j%4===0?1.5:.75,'#fff1cbad')
+ for(let r=115;r>55;r-=15)orb(a,300,119,r,glow+'25')
+ orb(a,300,119,56,'#ffefbc')
+ for(let j=0;j<3;j++){
+ const v=[[0,520]]
+ for(let x=0;x<=600;x+=10)v.push([x,148+26*j-65*Math.abs(300-x)/300+18*Math.sin(x*.03+j*2)+6*Math.sin(x*.16)])
+ poly(a,[...v,[600,520]],['#55416499','#292a4ccd','#12243e'][j])
+ }
+ for(const x of [242,267,300,333,358]){
+ const y=x===300?84:Math.abs(x-300)<40?108:130
+ a.fillStyle='#14213b';a.fillRect(x-11,y,22,180-y)
+ poly(a,[[x-16,y],[x,y-29],[x+16,y]],'#101b36')
+ a.fillStyle=glow;a.fillRect(x-2,y+6,4,9);a.fillRect(x-2,y+23,4,7)
+ if(x===300){a.fillRect(x,34,2,24);poly(a,[[x,34],[x+30,40],[x,47]],glow)}
+ }
+ for(let i=0;i<2;i++)for(let j=0;j<20;j++){
+ const x=i?599-j*7:j*7,y=192+j*.8+22*Math.sin(j*5)
+ for(let k=0;k<4;k++)poly(a,[[x,y+k*15],[x-15-k*5,y+36+k*18],[x+15+k*5,y+36+k*18]],'#0b1930')
  }
 }
-function openRoom(i){
- level=i;escapeBoard=levels[i];position={at:escapeBoard.first,mask:0};historyList=[];won=false;done=false;advice=-1;refresh()
+const span=10
+function point(x,y){
+ const s=Math.min(1,Math.max(0,(y-scroll)/span))
+ return [300+(x-4)*73*(1-.62*s*s),780-609*(1.52*s-.52*s*s)]
 }
-function move(i){
- if(won||done||until&&Date.now()>=until)return
- const b=escapeBoard
- if(b.blocks.has(i))return refresh('Blocked. Find another landing square.')
- if(!b.moves[position.at].includes(i)){
- const attacker=[...b.guards].find(([at,p])=>targets(p,at,b.blocks,true).includes(i))
- return refresh(attacker?'The '+names[attacker[1]].toLowerCase()+' on '+'abcdefgh'[attacker[0]%8]+(8-(attacker[0]>>3))+' attacks that square.':lessons[b.hero])
+function center(i){return point(file(i)+.5,rank(i)+.5)}
+function cell(i,col){
+ let x=file(i),y=rank(i)
+ poly(c,[point(x,y),point(x+1,y),point(x+1,y+1),point(x,y+1)],col)
+}
+function visible(i){const v=rank(i)+.5-scroll;return v>.12&&v<span-.32}
+function update(){
+ options=new Map(moveList(piece,pos,men));targets=new Map()
+ for(let i=0;i<152;i++){let threat=danger(i,men);if(threat>=0)targets.set(i,threat)}
+}
+function draw(){
+ c.drawImage(back,0,0)
+ for(let i=0;i<30;i++)orb(c,(i*47+Math.sin(i+clock)*9)%600,770-((i*83+clock*23)%620),1.7,'#ffd785bb')
+ const hints=$('assist').checked
+ for(let y=Math.floor(scroll);y<scroll+span;y++)for(let x=0;x<8;x++){
+ const i=sq(x,y),odd=(x+y)%2!==0
+ cellAt(x,y,odd?'#507986':'#f5ddb0')
+ if(y<0||y>end)cellAt(x,y,'#081933aa')
+ if(y===end)cellAt(x,y,odd?'#cc8437':'#ffcd70')
+ if(y>=0&&y<=end&&targets.has(i)&&hints)cell(i,odd?'#b13d59cf':'#f08070dd')
+ if(hints&&y>=0&&options.get(i)===-1&&visible(i)){
+ const [u,v]=center(i),r=(point(x+1,y+.5)[0]-u)*.2
+ if(men.has(i))cell(i,'#38e3becc')
+ else{orb(c,u,v,r+1.8,'#0c4349');orb(c,u,v,r,'#74ffe0')}
  }
- historyList.push(position);position={at:i,mask:position.mask|b.bits[i]};advice=-1
- won=i===b.goal&&position.mask===3
- if(won&&until){cleared++;openRoom((level+1)%12);return}
- if(won){try{const k='escapeRoom'+level;localStorage[k]=Math.min(+localStorage[k]||999,historyList.length);$('rooms').options[level].textContent=(level+1)+' · '+names[b.hero]+' ✓ '+localStorage[k]}catch{}}
- refresh(won?'★ Escaped in '+historyList.length+' moves!':i===b.goal?'Find both stars before escaping.':null)
+ if(y>=0&&i===pos)cell(i,'#3ff3c5')
+ if(y>=0&&visible(i)&&i===focus)cell(i,'#ffb33196')
+ }
+ if(beam&&clock<beam.until){
+ cell(beam.to,'#f94952');c.strokeStyle='#ffcf8c';c.lineWidth=4;c.setLineDash([8,5]);c.beginPath();const [u,v]=center(beam.from),[a,b]=center(beam.to)
+ c.moveTo(u,v)
+ if(beam.kind==='N'){
+   const turn=Math.abs(file(beam.from)-file(beam.to))===2?sq(file(beam.to),rank(beam.from)):sq(file(beam.from),rank(beam.to))
+   c.lineTo(...center(turn))
+ }
+ c.lineTo(a,b);c.stroke();c.setLineDash([])
+ }
+ for(let y=Math.min(end,Math.floor(scroll+span));y>=Math.max(0,Math.floor(scroll));y--){
+ for(let x=0;x<8;x++){
+ const i=sq(x,y)
+ if(!men.has(i)||y+.5-scroll>span)continue
+ paint('b'+men.get(i),x+.5,y+.5,false)
+ }}
+ let f=slide?Math.min(1,(clock-slide.t)/.115):1
+ if(f<1)paint('w'+piece,.5+file(slide.from)*(1-f)+file(pos)*f,.5+rank(slide.from)*(1-f)+rank(pos)*f,true,Math.sin(Math.PI*f)*16)
+ else paint('w'+piece,file(pos)+.5,rank(pos)+.5,true)
+ if(effect&&clock-effect.t<.45){let a=(clock-effect.t)*2.22,[x,y]=center(pos);for(let k=0;k<12;k++)orb(c,x+Math.cos(k*tau/12)*a*62,y+Math.sin(k*tau/12)*a*62,4*(1-a),'#fff58c')}
+ const fade=c.createLinearGradient(0,700,0,780);fade.addColorStop(0,'#10253a00');fade.addColorStop(1,rank(pos)-scroll<.9?'#e23857eb':'#10253ad6');c.fillStyle=fade;c.fillRect(0,700,600,80)
 }
-for(const i of ids){const btn=document.createElement('button');btn.onclick=()=>move(i);grid.append(btn)}
-levels.forEach((b,i)=>{let best;try{best=localStorage['escapeRoom'+i]}catch{}$('rooms').add(new Option((i+1)+' · '+names[b.hero]+(best?' ✓ '+best:''),i))})
-$('rooms').onchange=e=>openRoom(+e.target.value)
-$('sight').onchange=()=>refresh()
-$('undo').onclick=()=>{position=historyList.pop();advice=-1;refresh()}
-$('hint').onclick=()=>{const path=solve(escapeBoard,position);advice=path?.[0];refresh(path?'Gold marks one move on the shortest route.':'Undo to find a way back.')}
-$('reset').onclick=()=>openRoom(level)
-$('next').onclick=()=>openRoom((level+1)%12)
-function record(){try{$('record').textContent='Best · '+(localStorage.escapeRecord||0)+' rooms'}catch{}}
-$('survive').onclick=()=>{until=until?0:Date.now()+60000;cleared=0;$('survive').textContent=until?'End run':'60s survival';openRoom(0)}
-setInterval(()=>{if(until){if(Date.now()>=until){until=0;done=true;try{localStorage.escapeRecord=Math.max(cleared,+localStorage.escapeRecord||0)}catch{}record();$('survive').textContent='60s survival';refresh('Time! '+cleared+' rooms cleared. Tap Retry to practice.')}else $('stage').textContent='⏱ '+Math.ceil((until-Date.now())/1000)+'s'}},250)
-openRoom(0);record()
-if('serviceWorker' in navigator)navigator.serviceWorker.register('/games/the-great-escape/sw.js').catch(()=>{})
+function cellAt(x,y,color){poly(c,[point(x,y),point(x+1,y),point(x+1,y+1),point(x,y+1)],color)}
+function paint(code,x,y,white,jump=0){
+ const [u,v]=point(x,y),w=(point(x+.5,y)[0]-u)*1.86
+ if(v>=779||!art[code].naturalWidth)return
+ orb(c,u,v+w*.16,w*.43,'#0a162995',w*.13)
+ c.drawImage(sprite(code),u-w*.5625,v-w*.8025-jump,w*1.125,w*1.125)
+ if(white)poly(c,[[u-9,v+w*.33],[u+9,v+w*.33],[u,v+w*.47]],'#023e48')
+}
+function storeKey(){return 'ddc-escape-11-'+piece+'-'+$('pace').value}
+function record(write=false){
+ let best=0
+ try{best=Number(localStorage.getItem(storeKey()))||0
+ if(write&&started===0&&checkpoint>best)localStorage.setItem(storeKey(),best=checkpoint)}catch{}
+ $('record').textContent='Best from Pass 1 · '+best+' / 108 ranks'
+}
+function say(s,d=1.8){toast=s;until=clock+d}
+function hud(){
+ $('progress').parentElement.setAttribute('aria-valuenow',bestRow)
+ $('progress').style.width=100*bestRow/end+'%'
+ $('taken').textContent=captures+' captured'
+ $('rows').textContent='Rank '+bestRow+' / '+end
+ $('eye').textContent=$('assist').checked?'Threats on':'Threats off'
+}
+function reset(){
+ pos=3;scroll=-2.45;men=new Map(maps[piece][level][variant]);bestRow=0;captures=0;strikes=0;clean=0;moves=0;grace=1.25;lastGuard='';effect=slide=beam=null;focus=-1
+ update();landscape();hud()
+ const [name,title,text]=stages[level]
+ $('chapter').textContent=(level+1)+' / 6 · '+name
+ $('topic').textContent=title;$('tip').textContent=text+' '+lessons[piece]
+ tip=text
+}
+function choose(t){
+ piece=t;level=+$('stage').value;variant=0;reset()
+ $('rule').textContent=lessons[t]
+ for(const b of $('pieces').children)b.setAttribute('aria-pressed',b.dataset.t===piece)
+ record()
+}
+function screen(s){
+ state=s;$('setup').hidden=s!=='menu';$('flight').hidden=s==='menu'
+ document.body.classList.toggle('active',s!=='menu')
+ $('panel').hidden=s==='play'||s==='menu'
+ $('notice').textContent=''
+ if(s==='play')canvas.focus({preventScroll:true})
+}
+function start(retry=false){
+ if(!retry)variant=Math.floor(Math.random()*maps[piece][level].length)
+ reset();screen('play');sound(430);say(stages[level][1]+' · '+names[piece],1.6)
+}
+function dialog(type,title,msg,action,fn,credits=false){
+ screen('panel');$('label').textContent=type;$('result').textContent=title;$('message').textContent=msg
+ $('thanks').hidden=!credits;$('primary').textContent=action;$('primary').onclick=fn
+ $('menu').hidden=type==='Field guide'||type==='Credits'
+ $('panel').scrollTop=0
+}
+function home(){screen('menu');choose(piece);draw()}
+function pause(){
+ if(state!=='play')return
+ dialog('Paused',stages[level][0],tip+' '+lessons[piece],'Resume',()=>screen('play'))
+}
+function loss(why){
+ sound(110);record(true)
+ dialog('Pass '+(level+1)+' · '+bestRow+' / 18 ranks','Caught by the tide',why+' '+(lastGuard||tip),'Retry this pass',()=>start(true),true)
+}
+function clearPass(){
+ total+=captures;sound(760);record(true)
+ const final=level===5
+ dialog('Pass '+(level+1)+' complete',final?'You escaped!':stages[level][0]+' cleared',captures+' captured · '+moves+' moves · '+(strikes===0?'Perfect pass! ':strikes+' unsafe attempts. '+lastGuard+' ')+(final?'Try the route with a different piece.':'Next up — '+stages[level+1][2]),final?'Play again':'Next pass →',()=>{
+ if(final){$('stage').value='0';home()}else{level++;start()}},final)
+}
+function attempt(i){
+ if(state!=='play'||!Number.isInteger(i)||i<0||i>=152||!visible(i)||i===pos)return
+ if(!options.has(i)){say(lessons[piece]);return}
+ const d=options.get(i)
+ if(d!==-1){
+   strikes++;clean=0;lastGuard=explains[men.get(d)]
+   $('tip').textContent=lastGuard
+   beam={from:d,to:i,kind:men.get(d),until:clock+1.25}
+   say(names[men.get(d)]+' guards that square!',1.3);sound(128);return
+ }
+ moves++;clean++;beam=null
+ if(men.delete(i)){captures++;effect={t:clock};sound(805);say('Safe capture · '+captures,.75)}
+ else{sound(330+file(i)*30);until=0;if(clean%5===0)say(clean+' safe moves in a row',.9)}
+ slide={t:clock,from:pos};pos=i;focus=-1
+ bestRow=Math.max(bestRow,rank(pos));checkpoint=Math.max(checkpoint,level*end+bestRow)
+ hud();update()
+ if(rank(pos)===end){draw();clearPass();return}
+ if(![...options.values()].includes(-1))loss('You ran out of safe moves.')
+}
+function pick(e){
+ const r=canvas.getBoundingClientRect(),x=600*(e.clientX-r.left)/r.width,y=780*(e.clientY-r.top)/r.height
+ if(y<171||y>=780)return -1
+ const s=(1.52-Math.sqrt(Math.max(0,1.52**2-2.08*(780-y)/609)))/1.04
+ const a=Math.floor(4+(x-300)/(73*(1-.62*s*s))),b=Math.floor(scroll+s*span)
+ return a<0||a>7||b<0||b>end?-1:sq(a,b)
+}
+canvas.onpointerdown=e=>{if(state==='play'){e.preventDefault();attempt(pick(e))}}
+canvas.onpointermove=e=>{if(state==='play'&&e.pointerType==='mouse')focus=pick(e)}
+canvas.onpointerleave=()=>focus=-1
+document.addEventListener('keydown',e=>{
+ if(state==='panel'&&$('label').textContent==='Paused'&&e.key==='Escape'){screen('play');return}
+ if(state!=='play')return
+ const k=e.key.toLowerCase()
+ if(k==='escape'||k===' '){e.preventDefault();pause();return}
+ if(k==='enter'&&focus>=0){e.preventDefault();attempt(focus);return}
+ const dir={arrowup:[0,1],arrowdown:[0,-1],arrowleft:[-1,0],arrowright:[1,0],q:[-1,1],e:[1,1],z:[-1,-1],c:[1,-1]}[k]
+ if(!dir)return
+ e.preventDefault()
+ const from=piece==='K'||focus<0?pos:focus,x=file(from)+dir[0],y=rank(from)+dir[1]
+ if(x<0||x>7||y<0||y>end)return
+ if(piece==='K')attempt(sq(x,y));else focus=sq(x,y)
+})
+function animate(ms){
+ const dt=Math.min(.15,(ms-last)/1000);last=ms
+ if(state==='play'){
+ clock+=dt
+ grace=Math.max(0,grace-dt)
+ const speed=stages[level][4]*+$('pace').value
+ const ramp=1+bestRow/60+(level>=3?Math.max(0,bestRow-11)*.025:0)
+ scroll+=dt*(speed*ramp*(grace>0&&moves===0?.18:1)+Math.max(0,rank(pos)-scroll-4)*3.1)
+ if(scroll>=rank(pos)+.36)loss('Your piece slipped off the board.')
+ else{
+ const text=rank(pos)-scroll<.65?'Move now!':clock<until?toast:rank(pos)>11?'Reach the gold rank':stages[level][0]+'  ·  '+(level+1)+'/6'
+ if(text!==previous||!$('notice').textContent)$('notice').textContent=previous=text
+ if(ms-paintedAt>=12){draw();paintedAt=ms}
+ }}
+ requestAnimationFrame(animate)
+}
+for(let i=0;i<6;i++)$('stage').add(new Option((i+1)+' · '+stages[i][0],i))
+for(const t of 'KNBRQ'){
+ const btn=document.createElement('button');btn.dataset.t=t;btn.append(art['w'+t],names[t]);btn.onclick=()=>{choose(t);draw()};$('pieces').append(btn)
+}
+$('stage').onchange=()=>{choose(piece);draw()};$('pace').onchange=()=>record()
+$('assist').onchange=()=>{hud();draw()}
+$('eye').onclick=()=>{$('assist').checked=!$('assist').checked;$('assist').onchange()}
+$('sound').onclick=()=>{quiet=!quiet;$('sound').textContent=quiet?'Sound off':'Sound on';sound(410)}
+$('menu').onclick=home;$('pause').onclick=pause
+$('play').onclick=()=>{level=started=+$('stage').value;checkpoint=total=0;start()}
+$('how').onclick=()=>dialog('Field guide','Stay ahead of the tide','Tap a destination. Mint dots mark safe moves and mint tiles mark captures. Red means attacked. Reach the gold rank before you fall behind. Enemies keep their squares as the board rolls. Every piece must stay safe. Use arrows for the king, Q E Z C for diagonals. For other pieces move the cursor with arrows and press Enter. Space pauses.','Got it',home)
+$('credits').onclick=()=>dialog('Credits','The Great Escape','An original rolling chess adventure by Deep Dive Chess.','Back',home,true)
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()})
+Promise.all(load).then(()=>{home();$('play').disabled=false;requestAnimationFrame(animate)}).catch(()=>{$('rule').textContent='Pieces could not load. Please reopen the full game file.'})
+if(location.protocol==='https:'&&'serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{})

@@ -1,0 +1,58 @@
+.app-shell header .brand{display:flex;align-items:center;gap:8px;min-width:0;min-height:40px;padding:0;border:0;background:transparent;color:#fff;white-space:nowrap}
+.brand b{overflow:hidden;text-overflow:ellipsis}
+.brand svg{flex:none;color:#a1d4ff}
+.header-actions input[hidden]{display:none!important}
+header:has(.boards78) .brand b{display:none}
+header:has(.boards78){gap:4px}
+@media(max-width:400px){header .brand .brand-end{display:none}header{gap:6px}}
+.app-shell button:not(.square),.app-shell summary{touch-action:manipulation}
+.app-shell .toolbox[aria-label=Home]{width:min(94vw,560px);max-height:94dvh;padding:clamp(14px,4vw,28px);border-radius:20px;background:#f6faff;overflow:auto}
+.start84,.add84,.start84>div{display:grid;gap:12px;min-width:0}
+.start84>small{font-size:.72rem;letter-spacing:.16em;font-weight:750;color:#1761a8}
+.start84 h2{font-size:clamp(1.28rem,5vw,1.7rem);letter-spacing:-.035em;line-height:1.18;margin:0 0 5px;max-width:21ch}
+.start84>div{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.app-shell :is(.start84>div,.add84) button,.app-shell .resume84{display:flex;flex-direction:column;align-items:flex-start;text-align:left;justify-content:center;gap:5px;padding:13px;border-radius:13px;border-color:#cfdeef;min-width:0;line-height:1.24}
+.start84 button svg{color:#1268c6;margin-bottom:5px}
+.start84 label{display:flex;align-items:center;gap:6px;font-size:.89rem;min-height:36px}
+.start84 label input{width:18px;height:18px;accent-color:#125ebf}
+.start84 small,.add84 small{font-size:.83rem;color:#485f78}
+.app-shell .start84 .resume84,.app-shell .saved84{background:#144e9f;color:white;border:0;font-weight:650}
+.resume84 span{font-weight:400;font-size:.85rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+.saved84{position:fixed;z-index:80;bottom:calc(12px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:max-content;max-width:94vw;overflow-wrap:anywhere;box-shadow:0 4px 18px #06163133}
+@media(max-width:365px),(max-height:690px){.app-shell .start84>div button{padding:9px;font-size:.91rem}.start84,.start84>div{gap:8px}.start84 button svg{margin:0}}
+:root[data-theme=dark] .app-shell,:root[data-theme=dark] .app-shell :is(main,section:where(.desk96)){background:#091426;color:#f1f6ff}
+[data-theme=dark] .app-shell header{background:#0c1d35}
+[data-theme=dark] .app-shell :is(.toolbox,.card,.engine-bar,.engine-pane,.dialog-footer,.notation-heading,.dialog-heading,.editor-body,.more-actions,.file-settings){background:#122541;color:#eaf3ff;border-color:#304b70}
+[data-theme=dark] .app-shell :is(.start84,.add84) button:not(.resume84){background:#1a3459;border-color:#385982;color:#f2f7ff}
+[data-theme=dark] .app-shell :is(.start84,.add84) small{color:#bfcee5}
+[data-theme=dark] .app-shell :is(.start84 svg,.start84>small){color:#82c9ff}
+[data-theme=dark] .app-shell :is(.dialog-primary,.study-tabs button[aria-pressed=true],.resume84,.saved84){background:#155bbe;color:white;border-color:#498feb}
+[data-theme=dark] .app-shell .header-actions .upload{background:#8dc9ff;color:#091931}
+.app-shell .overlay.welcome84{background:radial-gradient(ellipse at 50% 0%,#234c7b,#0a1931 90%);padding:10px}
+.app-shell .welcome84>.toolbox{box-shadow:0 14px 50px #04173366;border:1px solid #84a2c444}
+.app-shell .start84>div button{justify-content:flex-start}
+.app-shell .brand:enabled:not(:active){background:transparent;border:none}
+.app-shell .toolbox[aria-label="Paste PGN"] label{display:block;min-width:0}
+.app-shell .toolbox[aria-label="Paste PGN"] select{max-width:100%}
+:root[data-theme=dark] .app-shell .welcome84 .start84>div>button{background:#19375e;border-color:#30527b}
+:root[data-theme=dark] .app-shell .welcome84 .start84 .resume84,:root[data-theme=dark] .app-shell .toolbox button.dialog-primary{background:#155bbe;border-color:#5d9bed;color:white}
+:root[data-theme=dark] .app-shell header button.brand{background:transparent}
+:root[data-theme=dark] .app-shell header .header-actions button.upload{color:#06152e;background:#8fcfff}
+@media(hover:hover){.app-shell .welcome84 .start84>div button:hover{outline:2px solid #5796de}}
+.app-shell .overlay.welcome84{animation:none!important;opacity:1!important;transition:none!important}
+.app-shell .welcome84>.toolbox:has(.start84){max-height:calc(100dvh - 24px);padding:clamp(12px,2.1dvh,23px);width:min(100%,680px)}
+.welcome84 .start84 h2{max-width:none;font-size:clamp(19px,3.15dvh,26px);margin:0}
+.welcome84 .start84,.welcome84 .start84>div{gap:clamp(6px,1.1dvh,11px)}
+.app-shell .welcome84 .start84>div button{padding:clamp(8px,1.4dvh,14px);gap:4px}
+.welcome84 .start84 button svg{width:21px;height:21px;margin:0}
+.welcome84 .start84 .resume84 span{display:block;width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+@media(max-height:760px),(max-width:400px){
+.app-shell .welcome84 .start84>div button{font-size:.91rem;padding:10px 8px}
+.welcome84 .start84>div small{display:none}
+.app-shell .welcome84 .resume84{padding:9px}
+}
+@media(max-height:560px){
+.app-shell .welcome84 .start84>div button{flex-direction:row;align-items:center}
+.welcome84 .start84>small{display:none}
+}
+@media(max-height:540px) and (min-width:640px){.welcome84 .start84>div{grid-template-columns:repeat(4,1fr)}}

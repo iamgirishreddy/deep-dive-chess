@@ -1,0 +1,19 @@
+<!doctype html><html lang="en"><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>Up to the Castle! · Deep Dive Chess</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<canvas id="sky"></canvas>
+<header><div id="brand"><canvas id="crest" width="28" height="28"></canvas>Deep Dive Chess</div><div id="score" hidden><span id="high"></span><span id="clock"></span></div><div class="right"><button hidden id="fullScreen" aria-label="Toggle fullscreen">⛶</button><button id="sound" aria-label="Mute sound"></button><button id="help" aria-label="How to play">?</button><button id="pause" hidden aria-label="Pause game">Ⅱ</button></div></header>
+<section id="home" >
+<div id="banner"><canvas id="logo" role="img" aria-label="Up to the Castle!"></canvas></div>
+<div id="soloSetup">
+<label>Time<select id="duration"><option value="1" >1 min</option><option value="2" >2 min</option><option value="3" >3 min</option><option value="4" >4 min</option><option value="5" selected>5 min</option><option value="6" >6 min</option><option value="7" >7 min</option><option value="8" >8 min</option><option value="9" >9 min</option><option value="10" >10 min</option></select></label>
+<label>Difficulty<select id="difficulty"><option value="2">Normal</option><option value="3">Difficult</option></select></label>
+<button class="gold" id="start" disabled>Preparing…</button></div>
+<div id="record"></div></section>
+<div id="playing" hidden><div id="route"><span id="land"></span><div><b id="routeFill"></b></div></div><div id="boost"></div>
+<button id="energy" aria-label="Solve a puzzle to recharge"><b>ϟ</b><div><span id="energyText"></span><div id="bar"><div></div></div></div><em>Solve</em></button>
+<div id="keys"><kbd>A</kbd><kbd>D</kbd> Move <kbd>Space</kbd> Jump ×2 <kbd>E</kbd> Solve</div>
+<div id="touch"><button data-k="l" aria-label="Move left">◀</button><button data-k="r" aria-label="Move right">▶</button><button data-k="j" aria-label="Jump">▲</button></div>
+<div id="rank" hidden></div><div id="notice"></div>
+</div>
+<div id="veil" hidden><article id="box"></article></div>
+<script src="art.js"></script><script src="course.js"></script><script src="world.js"></script><script src="kit.js"></script><script src="logic.js"></script><script src="challenge.js"></script><script src="game.js"></script><script src="guardian.js"></script><script src="solo.js"></script></body></html>
