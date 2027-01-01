@@ -6,3 +6,9 @@ https://deepdivechess.netlify.app/* https://deepdivechess.com/:splat 301!
 /history /history.html 200
 /coach /games/up-to-the-castle/?panel=host 302
 /admin /combat-admin.html 200
+# Keep historical source downloads available from the retained RC98 deploy.
+/Deep-Dive-Chess-RC83-source.zip https://6b3782ddc1e3289ada2e8eb3--deepdivechess.netlify.app/Deep-Dive-Chess-RC83-source.zip 302
+/deep-dive-chess-rc73-public-source.zip https://6b3782ddc1e3289ada2e8eb3--deepdivechess.netlify.app/deep-dive-chess-rc73-public-source.zip 302
+/deep-dive-chess-rc66-play-source.zip https://6b3782ddc1e3289ada2e8eb3--deepdivechess.netlify.app/deep-dive-chess-rc66-play-source.zip 302
+/deep-dive-chess-rc54-source.zip https://6b3782ddc1e3289ada2e8eb3--deepdivechess.netlify.app/deep-dive-chess-rc54-source.zip 302
+/deep-dive-chess-rc64-source.zip https://6b3782ddc1e3289ada2e8eb3--deepdivechess.netlify.app/deep-dive-chess-rc64-source.zip 302
