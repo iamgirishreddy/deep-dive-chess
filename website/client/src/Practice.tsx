@@ -1,4 +1,4 @@
-import {groups,probe,families98,family98,themes98} from './lessons95'
+import {groups,probe,topicsByFamily,families98,family98,themes98} from './lessons95'
 import {Desk96} from './Desk96'
 import {playable,drills,forget94,type Run94} from './rook94'
 import {latest93,read93} from './resume93'
@@ -17,14 +17,14 @@ import {Piece} from './Piece'
 
 type Position=Parameters<typeof boardCells>[0]
 const square=(i:number)=>'abcdefgh'[i%8]+(8-(i>>3))
-export function MiniBoard({swipe,pos,style,flip,from,pick,drop,draw=false,locked=false}:{swipe?:(delta:number)=>void;draw?:boolean;locked?:boolean;pos:Position;style:string;flip?:boolean;from?:string;pick?:(s:string)=>void;drop?:(a:string,b:string)=>void}){
+export function MiniBoard({last,swipe,pos,style,flip,from,pick,drop,draw=false,locked=false} :{last?:string;swipe?:(delta:number)=>void;draw?:boolean;locked?:boolean;pos:Position;style:string;flip?:boolean;from?:string;pick?:(s:string)=>void;drop?:(a:string,b:string)=>void}){
   const cells=boardCells(pos)
   const preview=useDragPreview(),[lifted,setLifted]=useState('')
   const selected=lifted || from
   const start=useRef<{s:string;x:number;y:number}|undefined>(undefined)
   const gesture=useRef<{x:number;y:number;t:number}|null>(null)
   const suppress=useRef(false)
-  return <div className="practice-board" onPointerDown={e=>{
+  return <div className="practice-board" onContextMenu={e=>e.preventDefault()} onPointerDown={e=>{
     gesture.current=swipe&&e.isPrimary&&e.button===0?{x:e.clientX,y:e.clientY,t:e.timeStamp}:null
     suppress.current=false
     const s=(e.target as Element).closest<HTMLElement>('[data-name]')?.dataset.name
@@ -54,7 +54,7 @@ export function MiniBoard({swipe,pos,style,flip,from,pick,drop,draw=false,locked
   {cells.map((_,v)=>{const i=flip?63-v:v,s=square(i);const promotion=selected && pos.board.getRole(parseSquare(selected as Parameters<typeof parseSquare>[0])!)==='pawn' && /[18]$/.test(s)
     const candidate=selected && parseUci(selected+s+(promotion?'q':''))
     const legal=candidate && pos.isLegal(candidate)
-    return <button key={s} data-name={s} aria-label={s} onClick={()=>{if(!draw && !suppress.current)pick?.(s);suppress.current=false}} className={'square '+((i%8+(i>>3))%2?'dark':'light')+(s===selected?' selected':'')}>
+    return <button key={s} data-last100={last?.slice(0,2)===s||last?.slice(2,4)===s} data-name={s} aria-label={s} onClick={()=>{if(!draw && !suppress.current)pick?.(s);suppress.current=false}} className={'square '+((i%8+(i>>3))%2?'dark':'light')+(s===selected?' selected':'')}>
     {legal && <span aria-hidden className={cells[i]==='.'?'legal-dot':'legal-ring'}/>}{cells[i]!=='.' && <Piece code={cells[i]} style={style} board/>}{v%8===0 && <span className="rank">{s[1]}</span>}{v>=56 && <span className="file">{s[0]}</span>}</button>})}<Marks key={makeFen(pos.toSetup())+draw} enabled={draw} flip={!!flip}/></div>
 }
 export function Computer({options={},onReview,fen,style,fullUrl,dirty,libraryChanged }:{options?:{resume?:boolean;rook?:boolean;opening?:{fen:string;name:string;side:string};sources?:[string,string][]};onReview:(pgn:string)=>void;fen?:string;style:string;fullUrl?:string;dirty:{current:boolean};libraryChanged:()=>void}){
@@ -76,8 +76,8 @@ export function Computer({options={},onReview,fen,style,fullUrl,dirty,libraryCha
  const [clock,timing]=useState(r?.clock??'0+0'),[flag,timeout]=useState(-1)
  const [activeDrill,assign]=useState(r?.drill??-1)
  const left=useRef(r?.left??[0,0]),history=useRef<number[][]>(r?.history??[])
- const [tick,refresh]=useState(0)
- const candidate=playable(source==='paste'?paste:source)
+ const [,refresh]=useState(0)
+ const candidate=useMemo(()=>running?undefined:playable(source==='paste'?paste:source),[running,source,paste])
  const preview=candidate?Chess.fromSetup(parseFen(candidate).unwrap()).unwrap():undefined
  function resetClock(t=clock){const base=Number(t.split('+')[0])*60000;left.current=[base,base];history.current=[];timeout(-1)}
  function restoreGame(v:Run94){
@@ -138,7 +138,7 @@ export function Computer({options={},onReview,fen,style,fullUrl,dirty,libraryCha
    save()
    const timed=clock!=='0+0'&&awake
    stamp.current=timed?performance.now():0
-   const timer=timed?setInterval(()=>{charge();refresh(n=>n+1)},200):undefined
+   const timer=timed?setInterval(()=>{const before=Math.ceil(left.current[seat]/1000);charge();if(before!==Math.ceil(left.current[seat]/1000))refresh(n=>n+1)},200):undefined
    const cache=timed?setInterval(save,2000):undefined
    function hide(){if(document.hidden){charge();stamp.current=0;save()}}
    document.addEventListener('visibilitychange',hide)
@@ -199,8 +199,8 @@ export function Computer({options={},onReview,fen,style,fullUrl,dirty,libraryCha
    clear();setResume(undefined);resetClock('0+0');timing('0+0');setTurns([]);setStart(drills[i][1]);setTopic(Math.floor(i/5));assign(i);setSide(drills[i][2]);setRunning(true);flip(false)
    document.querySelector('.room80:has(.catalog95)')?.scrollTo(0,0)
  }
- const topics98=groups.map((_,i)=>i).filter(i=>family98(i)===family)
- if(!running&&end)return <div className="catalog95">
+ const topics98=topicsByFamily[family]??[]
+ if(!running&&end)return <div key={family+'-'+topic} className="catalog95">
  <small>ENDGAME PRACTICE</small>
  {family<0&&<small>Online practice sends exercise positions to Lichess for exact replies. Stockfish plays when unavailable.</small>}
  {family>=0&&<button className="back96" onClick={()=>topic>=0&&topics98.length>1?setTopic(-1):(setFamily(-1),setTopic(-1))}>‹ {topic>=0&&topics98.length>1?families98[family]:'All endings'}</button>}
@@ -208,8 +208,8 @@ export function Computer({options={},onReview,fen,style,fullUrl,dirty,libraryCha
  {family<0&&resume&&<button className="primary" onClick={()=>restoreGame(resume)}>Continue · {drills[resume.drill][0]}</button>}
  {family<0?<>{
  families98.map((label,j)=>{
- const topics=groups.map((_,i)=>i).filter(i=>family98(i)===j)
- const total=topics.length*5,count=drills.filter((_,i)=>family98(Math.floor(i/5))===j&&progress[i]==='Completed').length
+ const topics=topicsByFamily[j]
+ const total=topics.length*5,count=topics.reduce((sum,t)=>sum+[0,1,2,3,4].filter(k=>progress[t*5+k]==='Completed').length,0)
  return <button className="category96" key={j} onClick={()=>{setFamily(j);setTopic(topics.length===1?topics[0]:-1)}}><span>{['♜','♟','♚','♟','♝','♞','♛','♜'][j]}</span><strong>{label}<progress max={total} value={count}/></strong><small>{count}/{total} ›</small></button>})}
  </>:topic<0?topics98.map(i=><button className="category96 topic96" key={i} onClick={()=>setTopic(i)}><strong>{groups[i]}{themes98[i-8]&&<small>{themes98[i-8][2]}</small>}</strong><small>{drills.slice(i*5,i*5+5).filter((_,k)=>progress[i*5+k]==='Completed').length}/5 ›</small></button>):drills.slice(topic*5,topic*5+5).map(([title,f,seat,,goal],j)=>{
  const i=topic*5+j,cells=boardCells(Chess.fromSetup(parseFen(f).unwrap()).unwrap())
@@ -240,12 +240,16 @@ export function Computer({options={},onReview,fen,style,fullUrl,dirty,libraryCha
  }}>Start practice</button></div>
  return <Desk96 name={end?"session96 ending97":"session96"} flip={(side==='black')!==turned} black={shown.turn==='black'} at={at} max={turns.length} jump={navigate} change={()=>flip(!turned)}
  title={end?drills[activeDrill][0]+(side===drills[activeDrill][2]&&drills[activeDrill][4]!=='Practise'?' · '+drills[activeDrill][4]:''):'Stockfish 19 · Level '+level}
- meta={(end?groups[Math.floor(activeDrill/5)]+' · '+(activeDrill%5+1)+'/5':'Play computer')+' · '+(side==='white'?'White':'Black')} tabs={end?'Practice':'Game'} board={ <MiniBoard swipe={end&&!promo&&!thinking?d=>{const i=activeDrill+d;if(i>=0&&i<drills.length)exercise(i)}:undefined} locked={cursor>=0||thinking || !!promo || result!=='*'} pos={shown} style={style} draw={draw} flip={(side==='black')!==turned} from={from} pick={s=>{
+ meta={(end?groups[Math.floor(activeDrill/5)]+' · '+(activeDrill%5+1)+'/5':'Play computer')+' · '+(side==='white'?'White':'Black')} tabs={end?'Practice':'Game'} board={ <MiniBoard swipe={end&&!promo?d=>{const i=activeDrill+d;if(i>=0&&i<drills.length)exercise(i)}:undefined} locked={cursor>=0||thinking || !!promo || result!=='*'} pos={shown} style={style} draw={draw} flip={(side==='black')!==turned} from={from} pick={s=>{
  if(cursor>=0||draw||thinking || promo||result!=='*')return
  const i=(8-Number(s[1]))*8+'abcdefgh'.indexOf(s[0]),piece=boardCells(pos)[i]
  if(piece!=='.' && (piece===piece.toUpperCase())===(side==='white'))setFrom(s===from?'':s)
  else if(from)play(from,s)
  }} drop={cursor<0?play:undefined}/>}>
+ <button hidden data-prev100="" onClick={()=>{if(end&&activeDrill>0&&!promo)exercise(activeDrill-1)}}/>
+ <button hidden data-next100="" onClick={()=>{if(end&&activeDrill+1<drills.length&&!promo)exercise(activeDrill+1)}}/>
+ <button hidden data-edit100="" onClick={()=>window.dispatchEvent(new CustomEvent('edit100',{detail:makeFen(shown.toSetup())}))}/>
+ <button hidden data-save100="" onClick={async()=>{try{await saveCopy(makePgn(game),'Computer games.pgn','');libraryChanged();setSaved(turns.length);setMsg('Game saved')}catch{setMsg('Could not save game')}}}/>
  {useLiteFallback&&<small>Full unavailable. Using Lite for this game.</small>}
  {clock!=='0+0'&&<div className="clock94">{left.current.map((v,i)=><b key={i} data-active={i===seat}>{i?'Black':'White'} {time(v)}</b>)}</div>}
  <strong>{cursor>=0?'Review · '+cursor+'/'+turns.length:pos.turn==='white'?'White to move':'Black to move'} · {flag>=0?'Time expired · ':''} {result!=='*'?(resigned?'Resigned · ':'Result ')+result:cursor>=0?'Reviewing':thinking?'Thinking…':'Your move'}</strong>

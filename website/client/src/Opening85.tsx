@@ -1,3 +1,4 @@
+import {makeFen} from 'chessops/fen'
 import {latest93,read93,type Last93} from './resume93'
 type Place93={id:string,side:Side,path:Path,route?:Path,reverse?:boolean,training?:boolean,live?:Path,manual?:boolean,choice?:boolean,depth?:number,score?:number[],missed?:boolean,review?:Path[],retry?:Path[],root?:number}
 import {Tree92,words} from './Tree92'
@@ -274,8 +275,13 @@ export function Opening85({resumeNow=false,appearance,config=defaults,manager,pl
  useEffect(()=>{
   if(mode==='menu'||sheet)return
   function keypress(e:KeyboardEvent){
+   if(e.isComposing||e.target instanceof Element&&e.target.closest('input,textarea,select,[contenteditable]'))return
+   if((e.ctrlKey||e.metaKey||e.altKey)&&e.key.toLowerCase()==='n'){e.preventDefault();if(!e.repeat)window.dispatchEvent(new Event('new100'));return}
+   if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='s'){e.preventDefault();if(line&&!playing)persist(lines);return}
    if(e.altKey||e.ctrlKey||e.metaKey||e.isComposing||e.target instanceof Element&&e.target.closest('input,textarea,select,[contenteditable]'))return
    const key=e.key.toLowerCase()
+   if(!drawMode&&!playing&&(key==='n'||key==='p')){e.preventDefault();if(!e.repeat)stepChapter(key==='n'?1:-1);return}
+   if(!drawMode&&!playing&&key==='s'&&pos){e.preventDefault();window.dispatchEvent(new CustomEvent('edit100',{detail:makeFen(pos.position.toSetup())}));return}
    if(key==='pageup'||key==='pagedown'){e.preventDefault();stepChapter(key==='pagedown'?1:-1);return}
    if(key==='x'&&!drawMode){pick('');reverseTo(v=>!v);return}
    if(['arrowleft','arrowright','home','end'].includes(key)){
@@ -437,7 +443,7 @@ export function Opening85({resumeNow=false,appearance,config=defaults,manager,pl
  return <div className="prep87" onKeyDown={e=>e.stopPropagation()}>
  <div className="top87"><button onClick={()=>mode!=='menu'?leave():exit?.()} disabled={standalone&&mode==='menu'}>{mode==='menu'?(standalone?'♞':'‹ Home'):'‹ Openings'}</button><b>{mode==='menu'?'Deep Dive Chess':'Opening preparation'}</b>{mode!=='menu'&&<button aria-label="Opening options" onClick={()=>{playback(false);popup('Opening options')}}>⋮</button>}</div>
  {sheet&&<div className="sheet92" onClick={e=>{if(e.target===e.currentTarget)popup('')}}><section role="dialog" aria-label={sheet}>
- <strong>{sheet}</strong>
+ <strong>{sheet}</strong>{sheet==='Opening options'&&<button className="teach100" onClick={()=>{popup('');window.dispatchEvent(new Event('teach100'))}}>Teaching tools</button>}
  {sheet==='Appearance'?appearance:sheet==='Engine Manager'?manager:sheet==='Move actions'?<>
  {pos&&pos.node.children.length>0&&cursor.length<depth&&<button onClick={()=>{popup('');start([],cursor)}}>Train from here</button>}
  {line&&<><textarea aria-label="Move comment" defaultValue={words(currentData?.comments)}/><button onClick={e=>edit(e.currentTarget.parentElement!.querySelector('textarea')!.value)}>Save comment</button>

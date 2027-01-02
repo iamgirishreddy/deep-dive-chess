@@ -25,6 +25,6 @@ export function PuzzleActions({start,line,ply,retry,hint,answer,flip,change,show
  <button onClick={retry}>Retry</button>
  {!done&&<button onClick={answer}>Solution</button>}</div>
  {done&&<small>{shown?'Practice line':'Solution'} · {names.join(' ')}</small>}
- <BoardOptions fen={makeFen(b.toSetup())} pgn={positionPGN(origin,names)} flip={flip} change={change} allowPlay={done&&!b.isEnd()}>{done&&<button onClick={()=>play(origin)}>Play from puzzle start</button>}</BoardOptions>
+ <BoardOptions fen={makeFen(b.toSetup())} pgn={positionPGN(origin,names)} flip={flip} allowPlay={done&&!b.isEnd()}>{done&&<button onClick={()=>play(origin)}>Play from puzzle start</button>}</BoardOptions>
  </>
 }

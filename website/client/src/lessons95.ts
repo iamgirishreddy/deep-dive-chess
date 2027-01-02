@@ -1,8 +1,10 @@
 export const groups=['Rook vs pawn','Rook and pawn vs rook · Win','Rook and pawn vs rook · Draw','Two pawns vs rook','Equal pawns','Pawn majority','King and pawn','Basic checkmates']
 export const themes98=[["Pawn endings", "Opposition and key squares", "Foundation"], ["Pawn endings", "Races and breakthroughs", "Intermediate"], ["Pawn endings", "Zugzwang and triangulation", "Advanced"], ["Bishop endings", "Bishop against pawns", "Foundation"], ["Bishop endings", "Rook pawn and bishop", "Intermediate"], ["Bishop endings", "Same-colour bishops", "Advanced"], ["Bishop endings", "Opposite-colour bishops", "Advanced"], ["Knight endings", "Knight against pawns", "Intermediate"], ["Knight endings", "Knight and pawn technique", "Advanced"], ["Knight endings", "Bishop versus knight", "Advanced"], ["Queen endings", "Queen against a pawn", "Intermediate"], ["Queen endings", "Queen and pawn checks", "Expert"], ["Advanced technique", "Queen against rook", "Expert"], ["Advanced technique", "Rook versus minor piece", "Advanced"], ["Advanced technique", "Rook and bishop versus rook", "Expert"], ["Advanced technique", "Rook races and checks", "Expert"]]
+themes98.push(...[["King and pawn", "The square of the pawn", "Foundation"], ["King and pawn", "King in front", "Foundation"], ["King and pawn", "Opposition in defence", "Intermediate"], ["King and pawn", "Corner and stalemate", "Intermediate"], ["King and pawn", "Critical sixth-rank positions", "Advanced"], ["Pawn endings", "Reserve tempi and distant passers", "Advanced"], ["Rook endings", "Active defence and checking distance", "Advanced"], ["Advanced technique", "Two pawns against a minor piece", "Expert"]])
 groups.push(...themes98.map(t=>t[1]))
 export const families98=['Rook endings','King and pawn','Basic checkmates',...new Set(themes98.map(t=>t[0]))]
 export function family98(i:number){return i<6?0:i<8?i-5:families98.indexOf(themes98[i-8][0])}
+export const topicsByFamily=families98.map((_,family)=>groups.map((_,i)=>i).filter(i=>family98(i)===family))
 const rows=[
 ['8/8/8/8/8/1k6/2p4K/4R3','Stop the c-pawn','Consider giving up the rook for the pawn to secure a draw.'],
 ['8/8/8/8/6k1/7p/3K4/R7','Cut off the king','Look for a way to separate the king from its pawn.'],
@@ -123,9 +125,50 @@ const rows=[
 ["6k1/3R4/4P3/5K2/r7/7p/8/8", "A race with tempo", "", "black", "b"],
 ["3k4/7R/PK6/8/8/5p2/1r6/8", "Side checks or counterplay", "", "white", "w"],
 ["8/7k/3PK3/8/8/6p1/2r5/1R6", "The last useful check", "", "white", "w"],
-["2k5/R7/6KP/8/8/1p6/3r4/8", "Shelter versus speed", "", "white", "w"]
+["2k5/R7/6KP/8/8/1p6/3r4/8", "Shelter versus speed", "", "white", "w"],
+["8/8/1k6/8/5P2/8/8/K7", "Catch the f-pawn", "", "black", "b"],
+["8/5k2/8/8/1P6/8/6K1/8", "A single tempo", "", "white", "w"],
+["8/8/6k1/8/8/8/2P4K/8", "The double step", "", "white", "w"],
+["3k4/8/8/8/7P/8/8/2K5", "Chase the h-pawn", "", "black", "b"],
+["5k2/8/8/8/p7/3K4/8/8", "Race back to the queenside", "", "white", "w"],
+["8/k7/2K5/2P5/8/8/8/8", "King on the sixth", "", "white", "w"],
+["8/8/4k3/8/4K3/4P3/8/8", "Who yields a square?", "", "white", "w"],
+["8/5k2/8/5K2/8/5P2/8/8", "Keep one tempo in reserve", "", "white", "w"],
+["8/8/2p5/2k5/8/2K5/8/8", "Black leads the way", "", "black", "b"],
+["8/2k5/8/1K6/8/1P6/8/8", "Take the outside route", "", "white", "w"],
+["8/3k4/8/3PK3/8/8/8/8", "Hold the d-file", "", "black", "b"],
+["8/4k3/8/5K2/5P2/8/8/8", "Choose the blocking square", "", "black", "b"],
+["8/8/8/4pk2/8/4K3/8/8", "Defend against the e-pawn", "", "white", "w"],
+["1k6/8/1PK5/8/8/8/8/8", "Stay near b8", "", "black", "b"],
+["8/8/6k1/6P1/6K1/8/8/8", "Stop the advanced pawn", "", "black", "b"],
+["k7/8/PK6/8/8/8/8/8", "Cornered on a8", "", "white", "w"],
+["5k2/8/5K1P/8/8/8/8/8", "The h-file detour", "", "white", "w"],
+["8/2k5/K7/P7/8/8/8/8", "Keep the king on the edge", "", "black", "b"],
+["8/8/8/8/8/k7/p7/1K6", "The last safe square", "", "white", "w"],
+["8/4k1K1/7P/8/8/8/8/8", "Guard the promotion corner", "", "white", "w"],
+["3k4/8/2KP4/8/8/8/8/8", "The difference of one tempo", "", "white", "w"],
+["4k3/8/3KP3/8/8/8/8/8", "Respond to the king", "", "black", "b"],
+["6k1/8/4KP2/8/8/8/8/8", "Should the pawn check?", "", "white", "w"],
+["8/8/8/8/8/3kp3/8/4K3", "Block the last two squares", "", "white", "w"],
+["k7/8/1KP5/8/8/8/8/8", "Leave room for the pawn", "", "white", "w"],
+["8/8/p1k5/3p4/P1KP4/8/8/8", "Which pawn can wait?", "", "white", "w"],
+["8/8/1p2k3/1P4p1/4K1P1/8/8/8", "A distant decoy", "", "white", "w"],
+["8/8/5k1p/4p3/4PK2/7P/8/8", "Choose the right exchange", "", "white", "w"],
+["8/8/8/2P2kp1/PK3p2/8/8/8", "Two wings in motion", "", "white", "w"],
+["8/8/8/1p1k1p2/1P6/3K1P2/8/8", "The second front", "", "black", "b"],
+["8/2k5/8/2PK4/8/8/R7/1r6", "Check from behind", "", "black", "b"],
+["8/4k3/r7/4PK2/8/8/8/6R1", "Leave room for checks", "", "black", "b"],
+["8/3k4/8/PK6/8/8/7r/4R3", "Attack the short side", "", "white", "w"],
+["8/4k3/8/4KP2/8/r7/8/7R", "Hold the third rank", "", "black", "b"],
+["5k2/2R5/r7/6KP/8/8/8/8", "A rook pawn and side checks", "", "white", "w"],
+["8/6k1/3P1n2/2PK4/8/8/8/8", "Force the knight to choose", "", "white", "w"],
+["8/6k1/4P3/4KP2/2b5/8/8/8", "Find the controlling diagonal", "", "black", "b"],
+["8/8/4k3/P2n2P1/5K2/8/8/8", "A knight on two fronts", "", "white", "w"],
+["8/4k3/3b4/1P3P2/4K3/8/8/8", "The bishop’s long reach", "", "white", "w"],
+["8/5nk1/8/3KP1P1/8/8/8/8", "A fork or a blockade?", "", "black", "b"]
 ]
-export const lessons=rows.map(([board,title,tip,side='white',turn='w'],i)=>[title,board+' '+turn+' - - 0 1',side,tip,(i>=5&&i<10)||(i>=35&&i<40)?'Win':i>=10&&i<15?'Draw':'Practise'])
+const pawnTargets:Record<number,string>={30: 'Win', 31: 'Draw', 32: 'Win', 33: 'Draw', 34: 'Win', 120: 'Draw', 121: 'Draw', 122: 'Draw', 123: 'Draw', 124: 'Draw', 125: 'Win', 126: 'Draw', 127: 'Win', 128: 'Draw', 129: 'Win', 130: 'Draw', 131: 'Draw', 132: 'Draw', 133: 'Draw', 134: 'Draw', 135: 'Draw', 136: 'Win', 137: 'Draw', 138: 'Draw', 139: 'Win', 140: 'Win', 141: 'Draw', 142: 'Win', 143: 'Draw', 144: 'Win'}
+export const lessons=rows.map(([board,title,tip,side='white',turn='w'],i)=>[title,board+' '+turn+' - - 0 1',side,tip,pawnTargets[i]??((i>=5&&i<10)||(i>=35&&i<40)?'Win':i>=10&&i<15?'Draw':'Practise')])
 export async function probe(fen:string,signal:AbortSignal){
  const controller=new AbortController(),abort=()=>controller.abort()
  signal.addEventListener('abort',abort)

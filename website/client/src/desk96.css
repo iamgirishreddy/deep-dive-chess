@@ -75,3 +75,17 @@
 :root .app-shell .actions80.exports98{display:flex;flex-flow:row wrap;gap:5px;align-items:center;justify-content:flex-start;min-height:0}
 :root .app-shell .actions80.exports98>button{flex:1 0 auto!important;width:auto!important;height:auto!important;min-height:40px!important;padding:6px 8px!important;font-size:.88rem;line-height:1.25;white-space:nowrap}
 :root .app-shell .actions80.exports98>small{flex-basis:100%}
+:root .app-shell .welcome84 .start84>small{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:3px}
+:root .app-shell .welcome84 .start84 .policyLink99{border:0;background:transparent;color:inherit;font:inherit;font-size:.86rem;padding:6px 4px;min-height:36px;width:auto;text-decoration:underline;letter-spacing:normal}
+:root .app-shell .toolbox .policy99{display:block;overflow-wrap:anywhere;line-height:1.55;font-size:1rem;text-align:left;user-select:text;min-width:0}
+:root .app-shell .toolbox .policy99 p{margin:.55rem 0 1rem}
+:root .app-shell .toolbox .policy99 h3{font-size:1.07em;line-height:1.25;margin:1em 0 .25em}
+:root .app-shell .toolbox .policy99 a{display:inline;font:inherit;color:inherit;text-decoration:underline;border:none;padding:0}
+:root .app-shell .catalog95 .category96 strong{min-width:0;overflow-wrap:anywhere}
+:root .app-shell .catalog95 .category96 strong small{white-space:normal;line-height:1.25}
+@media(max-width:390px){
+:root .app-shell .body80>.catalog95 .category96{gap:8px;padding:9px}
+:root .app-shell .catalog95 .category96:has(.thumb96){grid-template-columns:auto minmax(0,1fr)}
+:root .app-shell .catalog95 .category96 .thumb96{grid-row:span 2}
+:root .app-shell .catalog95 .category96:has(.thumb96)>small{grid-column:2}
+}

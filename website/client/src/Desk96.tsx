@@ -7,7 +7,7 @@ import './desk96.css'
 type Props={name:string;title:string;meta:string;board:ReactNode;children:ReactNode;flip:boolean;black:boolean;at:number;max:number;jump:(n:number)=>void;change:()=>void;menu?:()=>void;auto?:boolean;toggle?:()=>void;tabs?:string;coordinates?:string;locked?:boolean}
 export function Desk96({name,title,meta,board,children,flip,black,at,max,jump,change,menu,auto,toggle,tabs='Practice',coordinates=localStorage.coordinates||'Four sides',locked}:Props){
  const box=useRef<HTMLElement>(null),timer=useRef<number>(0),held=useRef(false)
- const [play,set]=useState(false),[section,tab]=useState(name.includes('ending97')?1:0)
+ const [play,set]=useState(false),[section,tab]=useState(name.includes('ending97')||name==='puzzle96'?1:0)
  function view(n:number){
    tab(n)
    const panel=box.current?.querySelector<HTMLElement>('.scroll98')
@@ -46,9 +46,22 @@ export function Desk96({name,title,meta,board,children,flip,black,at,max,jump,ch
  useEffect(()=>{
  const el=box.current!
  function key(e:KeyboardEvent){
- if(e.altKey||e.ctrlKey||e.metaKey||e.isComposing||e.target instanceof HTMLElement&&e.target.closest('select,input,textarea,[contenteditable=true],summary,[role=separator]')||document.querySelector('.sheet92,.picker78,.overlay:not(.welcome84) .toolbox'))return
+ if(e.isComposing||e.target instanceof HTMLElement&&e.target.closest('select,input,textarea,[contenteditable=true],summary,[role=separator]')||document.querySelector('.sheet92,.picker78,.overlay:not(.welcome84) .toolbox'))return
+ if(el.closest('[hidden]')||!el.getClientRects().length||document.querySelector('dialog[open]'))return
+ if(name==='desk87'&&e.key!==' ')return
  const k=e.key
- if(k==='Escape'){
+ const key=k.toLowerCase(),room=el.closest('.room80')
+ const click=(q:string)=>el.querySelector<HTMLButtonElement>(q)?.click()
+ if((e.ctrlKey||e.metaKey||e.altKey)&&key==='n'){if(!e.repeat)window.dispatchEvent(new Event('new100'))}
+ else if((e.ctrlKey||e.metaKey)&&key==='s'){if(!e.repeat)click('[data-save100]')}
+ else if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return
+ else if(key==='x')change()
+ else if(key==='n'||key==='p'){
+  if(!e.repeat)click(key==='n'?'[data-next100]':'[data-prev100]')
+ }
+ else if(key==='s')click('[data-edit100]')
+ else if(key==='f')room?.querySelector<HTMLButtonElement>('.bar80 button:last-child')?.click()
+ else if(k==='Escape'){
  const o=el.querySelector<HTMLDetailsElement>('.options80[open]')
  if(o)o.open=false
  else if(el.dataset.split)el.querySelector<HTMLElement>('.study-divider')?.click()
