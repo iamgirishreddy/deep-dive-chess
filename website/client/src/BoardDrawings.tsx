@@ -20,11 +20,12 @@ function point(square:number,flipped:boolean){
   const x=square%8,y=7-Math.floor(square/8)
   return [(flipped?7-x:x)+0.5,(flipped?7-y:y)+0.5]
 }
-export function BoardDrawings({look,shapes,flipped,enabled,change,colour='green',best,others,onlyStrongMove=false}:{look?:string;shapes:CommentShape[];flipped:boolean;enabled:boolean;colour?:DrawColour;best?:string;others?:string[];onlyStrongMove?:boolean;change:(shapes:CommentShape[])=>void}){
+export function BoardDrawings({look,shapes,flipped,enabled,change,transient=false,colour='green',best,others,onlyStrongMove=false}:{transient?:boolean;look?:string;shapes:CommentShape[];flipped:boolean;enabled:boolean;colour?:DrawColour;best?:string;others?:string[];onlyStrongMove?:boolean;change:(shapes:CommentShape[])=>void}){
   const [drag,setDrag]=useState<CommentShape>()
   const layer=useRef<SVGSVGElement>(null)
+  const rectCache=useRef<DOMRect|undefined>(undefined)
   function square(event:{clientX:number;clientY:number}){
-    const rect=layer.current!.getBoundingClientRect()
+    const rect=rectCache.current??layer.current!.getBoundingClientRect()
     const x=Math.floor((event.clientX-rect.left)*8/rect.width),y=Math.floor((event.clientY-rect.top)*8/rect.height)
     if(x<0||x>7||y<0||y>7)return undefined
     return flipped?(7-x)+8*y:x+8*(7-y)
@@ -35,19 +36,25 @@ export function BoardDrawings({look,shapes,flipped,enabled,change,colour='green'
     const board=layer.current?.parentElement
     if(!board)return
     let start:number|undefined,pointer:number|undefined
+    let pen=colour,prior:number|undefined
+    const prevent=(e:Event)=>e.preventDefault()
+    board.addEventListener('contextmenu',prevent)
     function down(e:globalThis.PointerEvent){
+      if(transient&&!enabled&&e.button===0&&latest.current.shapes.length)latest.current.change([])
       if(e.pointerType!=='mouse'||e.button!==2)return
-      start=square(e)
+      rectCache.current=layer.current!.getBoundingClientRect()
+      pen=e.shiftKey?'red':e.ctrlKey?'yellow':colour
+      prior=start=square(e)
       if(start===undefined)return
       e.preventDefault();pointer=e.pointerId;board!.setPointerCapture(pointer)
-      setDrag({from:start,to:start,color:colour})
+      setDrag({from:start,to:start,color:pen})
     }
     function move(e:globalThis.PointerEvent){
       if(start===undefined||pointer!==e.pointerId)return
       const to=square(e)
-      setDrag(to===undefined?undefined:{from:start,to,color:colour})
+      if(to===prior)return;prior=to;setDrag(to===undefined?undefined:{from:start,to,color:pen})
     }
-    function cancel(){start=undefined;pointer=undefined;setDrag(undefined)}
+    function cancel(){rectCache.current=undefined;start=undefined;pointer=undefined;setDrag(undefined)}
     function up(e:globalThis.PointerEvent){
       if(start===undefined||pointer!==e.pointerId)return
       const from=start,to=square(e)
@@ -55,7 +62,7 @@ export function BoardDrawings({look,shapes,flipped,enabled,change,colour='green'
       if(to===undefined)return
       const {shapes,change}=latest.current
       const match=(s:CommentShape)=>s.from===from && s.to===to
-      change(shapes.some(match)?shapes.filter(s=>!match(s)):[...shapes,{color:colour,from,to}])
+      change(shapes.some(match)?shapes.filter(s=>!match(s)):[...shapes,{color:pen,from,to}])
     }
     function touched(event:TouchEvent){if(event.touches.length>1)cancel()}
     document.addEventListener('touchstart',touched,{capture:true,passive:true})
@@ -66,21 +73,22 @@ export function BoardDrawings({look,shapes,flipped,enabled,change,colour='green'
     board.addEventListener('lostpointercapture',cancel)
     return ()=>{
       document.removeEventListener('touchstart',touched,true)
+      board.removeEventListener('contextmenu',prevent)
       board.removeEventListener('pointerdown',down);board.removeEventListener('pointermove',move)
       board.removeEventListener('pointerup',up);board.removeEventListener('pointercancel',cancel)
       board.removeEventListener('lostpointercapture',cancel)
     }
-  },[flipped,colour])
+  },[flipped,colour,enabled,transient])
   return <svg ref={layer} className="drawing-layer" aria-hidden="true" data-enabled={enabled} viewBox="0 0 8 8"
     onPointerDown={event=>{
-      const from=square(event)
+      rectCache.current=layer.current!.getBoundingClientRect();const from=square(event)
       if(!event.isPrimary || event.button!==0 || from===undefined)return
       event.preventDefault();event.currentTarget.setPointerCapture(event.pointerId);setDrag({color:colour,from,to:from})
     }}
     onPointerMove={event=>{const to=square(event);if(event.isPrimary && drag && to!==undefined && to!==drag.to)setDrag({...drag,to})}}
     onPointerUp={event=>{
-      if(!event.isPrimary || !drag)return
-      const to=square(event);setDrag(undefined)
+      if(event.button!==0 || !event.isPrimary || !drag)return
+      const to=square(event);rectCache.current=undefined;setDrag(undefined)
       if(to===undefined)return
       const match=(shape:CommentShape)=>shape.from===drag.from && shape.to===to
       change(shapes.some(match)?shapes.filter(shape=>!match(shape)):[...shapes,{...drag,to}])

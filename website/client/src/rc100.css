@@ -1,0 +1,42 @@
+.ink100,.teacher100{position:fixed;z-index:9900;touch-action:none;inset:0 auto auto 0}
+.teacher100{z-index:9901;display:flex;align-items:center;gap:2px;max-width:96vw;flex-wrap:wrap;padding:4px;background:#192d42;border-radius:12px;box-shadow:0 3px 16px #0004}
+.teacher100 button,.teacher100 input{width:auto;min-width:36px;min-height:38px;padding:5px;color:white;background:transparent;border:0;touch-action:none}
+.teacher100 button[aria-pressed=true]{background:#2366ad}
+.teacher100 button:first-child{cursor:move}
+.hide100 :is(.tree92,.score80,.moves87,.notation,.engine-panel,.engine-lines,.suggestion,.variation-list){visibility:hidden!important}
+@media(max-width:739px){.teach100{display:none!important}}
+.room80:has(.tools100) .full100,.room80:not(:has(.tools100)) .more100,.room80:has([data-options100]) .more100,.room80 [hidden],.puzzle96 .strip96 button:last-child,.puzzle96 .controls>button:first-child,.puzzle96:has(.tools100) .options80,.puzzle96[data-view="0"] .puzzleActions96,.puzzle96[data-view="1"] :is(.score80,.empty100){display:none!important}
+.puzzle96 .strip96 button:nth-child(2){order:-1}
+.puzzle96 .strip96 button{max-width:none!important}
+.puzzle96 .controls.navigation:before{content:'';width:42px}
+.puzzle96 .navigation:has(.playback-buttons button:nth-child(2):disabled) .playback-buttons{visibility:hidden}
+.room80 .desk96 .puzzleActions96>.actions80{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}
+.room80 .desk96 .puzzleActions96>.actions80 button{font-size:14px;padding:4px}
+.puzzle96 .practice-board{touch-action:none}
+.practice-board .square[data-last100=true]{box-shadow:inset 0 0 0 80px #ffcf3152}
+.tools100{width:min(92vw,380px);max-height:82dvh;overscroll-behavior:contain;border:none;border-radius:16px;background:#f3f7fb;color:#14263a;padding:14px}
+.tools100::backdrop{background:#08162770}
+.tools100[open],.menuItems100{display:grid;gap:7px}
+.tools100 button,.tools100 select{width:100%;min-height:42px;font-size:15px}
+.tools100 .exports98{display:flex;flex-wrap:wrap}
+.tools100 .exports98 button{flex:1 1 90px}
+:root[data-theme=dark] .tools100{background:#132437;color:#edf5ff}
+.room80 .nav100{display:grid;grid-template-columns:1fr 1.4fr;gap:8px}
+.room80 .puzzleActions96 small:empty{display:none}
+:root .app-shell .desk96 .options80 .actions80>*{flex:auto;min-height:42px;height:auto}
+.hide100 :is(.notation-scroll,.engine-pane,.engine87,.drawing-layer .best-arrow){visibility:hidden!important}
+.hide100 :is(.engine-suggestion,.eval-bar,.evaluation-bar){visibility:hidden!important}
+:root .app-shell .bar80 strong{flex:0 1 auto;min-width:0;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+:root .bar80 .switch101{display:flex;align-items:center;gap:5px;margin-right:auto;flex:none;background:#2f526b}
+@media(max-width:550px){.switch101 span{display:none}}
+@media(pointer:coarse) and (max-height:539px){.teach100{display:none!important}}
+.teacher100{width:max-content;box-sizing:border-box;max-height:calc(100dvh - 10px)}
+.teacher100[data-edge=left],.teacher100[data-edge=right]{flex-direction:column;width:auto;max-height:calc(100dvh - 10px)}
+.teacher100:is([data-edge=left],[data-edge=right]) :is(button,input){width:46px;min-width:0;line-height:1.1}
+.teacher100:is([data-edge=left],[data-edge=right]) button:nth-last-child(2){font-size:11px;overflow-wrap:anywhere}
+.teacher100 input{width:38px}
+.note101{position:fixed;z-index:9903;width:266px;padding:4px;background:#192d42;color:white;border-radius:10px;box-shadow:0 2px 12px #0005}
+.note101>div{display:flex;align-items:center;gap:3px}
+.note101 button{width:38px;height:38px;background:transparent;color:white;padding:0;touch-action:none;min-width:0}
+.note101 input{min-width:0;flex:1;padding:0}
+.note101 textarea{box-sizing:border-box;width:100%;height:100px;font-weight:bold;line-height:1.25;resize:none;background:#fafafa}

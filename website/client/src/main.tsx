@@ -1,3 +1,5 @@
+import {Teach100,teach} from './Teach100'
+import {Privacy99} from './Privacy99'
 import {forget94,previousOpening,playable} from './rook94'
 import {latest93,read93,type Last93} from './resume93'
 import {useWheel91} from './useWheel91'
@@ -223,6 +225,7 @@ function App() {
   const [activeName,setActive]=useState(localStorage.getItem('analysisEngine')??'')
   const [panel,setPanel]=useState('')
   const [resumeOpening,resumeNow]=useState(false)
+  const privacyOrigin=useRef("Help")
   const last93=panel==='Home'?read93<Last93>('last93'):undefined
   const visited93=useRef(false)
   useEffect(()=>{if(panel!=='Train openings')resumeNow(false)},[panel])
@@ -437,6 +440,9 @@ function App() {
   const worksheetBack=useRef<(()=>boolean)|null>(null)
   const starterOrigin=useRef('')
   function closeLayer(){
+    const dialog=document.querySelector<HTMLDialogElement>('.tools100[open]')
+    if(dialog){dialog.close();return true}
+    if(panel==='Privacy policy'){setPanel(privacyOrigin.current);return true}
     if(panel==='Create worksheet'&&worksheetBack.current?.())return true
     if(panel==='Create worksheet'&&puzzleSheet.current){puzzleSheet.current=false;setPanel('Puzzle collection');return true}
     if(panel==='Starter Library'&&packs81.length){selectPacks([]);return true}
@@ -542,15 +548,15 @@ function App() {
     }
     return false
   }
-  function startDraft(approved=false){
-    if(!approved && guardNewStudy(()=>startDraft(true)))return
+  function startDraft(approved=false,keepTabs=false){
+    if(!approved && guardNewStudy(()=>startDraft(true,keepTabs)))return
     if(localStorage.getItem(savedDraftKey) && !window.confirm('Replace your unfinished draft?'))return
     originalPgn.current=undefined;localStorage.removeItem('studyEditBase')
     setTemporary(undefined)
     const next:Draft={folder:personalKeys.includes(collection)?folderFilter:'',file:personalKeys.includes(collection)?JSON.parse(collection)[1]:'My Played Games.pgn',pgn:makePgn(readGame('*'))}
     localStorage.setItem('reopenDraft','yes');localStorage.setItem(savedDraftKey,JSON.stringify(next))
     stopModes();setDraft(next);setSelected(undefined);setUndo(undefined);jump([]);setPreferredLine([])
-    resetBoards();setPgn(next.pgn);setPanel('');setMobileTab('study');setReplaceIndex(0)
+    if(keepTabs)showBoard();else resetBoards();setPgn(next.pgn);setPanel('');setMobileTab('study');setReplaceIndex(0)
   }
   const returning=useRef(guide<0)
   const [restored,setRestored]=useState(false)
@@ -1439,8 +1445,15 @@ function App() {
   const lastPath = line.at(-1)?.path
 
   useEffect(() => {
+    const fresh=()=>{if(practiceFull)togglePracticeFull(false);startDraft(false,true)}
+    const setup=(e:Event)=>{if(practiceFull)togglePracticeFull(false);void tool('Edit position');setText((e as CustomEvent).detail)}
+    window.addEventListener('new100',fresh);window.addEventListener('edit100',setup)
     function onKey(event: KeyboardEvent) {
       if(training || panel || picker || guide>=0)return
+      if(event.defaultPrevented||event.isComposing||event.target instanceof HTMLElement&&event.target.closest('input,textarea,select,[contenteditable]'))return
+      const k=event.key.toLowerCase()
+      if((event.ctrlKey||event.metaKey||event.altKey)&&k==='n'){event.preventDefault();if(!event.repeat)fresh();return}
+      if((event.ctrlKey||event.metaKey)&&k==='s'){event.preventDefault();if(!event.repeat){if(viewing)void saveCopy(positionPGN(viewing.positions[0],viewing.names),'Saved lines.pgn','').then(()=>setNotice('Saved to Saved lines.pgn')).catch(e=>setNotice(errorText(e)));else void tool('Save analysis')}return}
       if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return
       if (event.target instanceof HTMLElement && event.target.closest('input, textarea, select, [contenteditable]')) return
       if (mobileTab === 'library') return
@@ -1451,6 +1464,18 @@ function App() {
         return
       }
       const key=event.key.toLowerCase()
+      if((key==='arrowup'||key==='arrowdown')&&path.length&&!free){
+        const parent=path.slice(0,-1),siblings=positionAt(game,parent).node.children
+        if(siblings.length>1){event.preventDefault();jump([...parent,(path[path.length-1]+(key==='arrowup'?-1:1)+siblings.length)%siblings.length]);return}
+      }
+      if(key==='p'){event.preventDefault();void swipeGame(-1);return}
+      if(key==='home'||key==='end'||key===' '){
+        if(key===' '&&event.target instanceof HTMLButtonElement)return
+        event.preventDefault()
+        if(key===' ')setPlaying(v=>!v)
+        else {setPlaying(false);jump(key==='home'?[]:lastPath??[])}
+        return
+      }
       if(['x','n','f','s','l'].includes(key)){
         event.preventDefault()
         if(key==='s')void tool('Edit position')
@@ -1467,7 +1492,7 @@ function App() {
       else if (previousPath) jump(previousPath)
     }
     window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
+    return () => {window.removeEventListener('keydown', onKey);window.removeEventListener('new100',fresh);window.removeEventListener('edit100',setup)}
   })
 
   const wheel91=useWheel91(d=>{
@@ -1575,15 +1600,16 @@ function App() {
     if(dragUsed.current)setFrom(undefined)
     previewPiece.clear()
   }} inert={!restored} data-full-board={fullBoard} data-color={boardColor} data-arrow={arrowStyle} data-animate={animateArrow}>
+    <Teach100 board={panel||String(viewing?.id??'main')} visible={(!panel&&mobileTab==='study'||activity||panel==='Train openings')&&!picker}/>
     {restored&&guide>=0&&<QuickStart step={guide} detail={guideDetail} engineVisible={showEngine&&!training&&!fullBoard} change={guideStep} exit={exitGuide} finish={finishGuide}/>}
-    <RoomActions.Provider value={{play:openPractice,theme:boardColor,colour:s=>{setBoardColor(s);localStorage.setItem('boardColor',s)}}}>
-    {practiceStart&&<Activity mode={panel===playRoom?'visible':'hidden'}><Room name={practiceStart.rook?'Endgame practice':playRoom} back={leaveActivity} boards={()=>showPicker(true)} full={practiceFull} toggle={()=>togglePracticeFull(!practiceFull)}>
+    <RoomActions.Provider value={{review:(p,id)=>{leaveActivity();openDatabaseGame(p,'Puzzle '+id,'puzzle-'+id)},edit:f=>window.dispatchEvent(new CustomEvent('edit100',{detail:f})),play:openPractice,theme:boardColor,colour:s=>{setBoardColor(s);localStorage.setItem('boardColor',s)}}}>
+    {practiceStart&&<Activity mode={panel===playRoom?'visible':'hidden'}><Room name={practiceStart.rook?'Endgame practice':playRoom} back={leaveActivity} count={roomCount} boards={()=>showPicker(true)} full={practiceFull} toggle={()=>togglePracticeFull(!practiceFull)}>
     <Computer options={practiceStart} key={practiceStart.id} onReview={value=>{
         const load=()=>{if(practiceFull)togglePracticeFull(false);resetBoards();const next:Draft={pgn:value,file:'Computer games.pgn'};stopModes();originalPgn.current=undefined;localStorage.removeItem('studyEditBase');localStorage.setItem(savedDraftKey,JSON.stringify(next));localStorage.setItem('reopenDraft','yes');setDraft(next);setSelected(undefined);jump([]);setPreferredLine([]);setPgn(value);setShowNotation(true);setMobileTab('study');setReviewTab(false);setFreeIndex(null);setPanel('');latest93('Analysis','')}
         if(practiceFull)togglePracticeFull(false);if(!guardNewStudy(load))load()
       }} dirty={practiceDirty} libraryChanged={()=>setRevision(n=>n+1)} fen={practiceStart?.fen} style={pieceStyle} fullUrl={fullUrl}/>
     </Room></Activity>}
-    {challenge&&<Activity mode={panel===challenge?'visible':'hidden'}><Room key={challenge} name={challenge} back={leaveActivity} boards={()=>showPicker(true)} full={practiceFull} toggle={()=>togglePracticeFull(!practiceFull)}>
+    {challenge&&<Activity mode={panel===challenge?'visible':'hidden'}><Room key={challenge} name={challenge} back={leaveActivity} count={roomCount} boards={()=>showPicker(true)} full={practiceFull} toggle={()=>togglePracticeFull(!practiceFull)}>
     {challenge==='The Great Escape'||challenge==='Up to the Castle!'?<SoloActivity castle={challenge==='Up to the Castle!'}/>:challenge==='Puzzle collection'?<ExtraPuzzles offline={<PuzzlePacks pro={pro} style={pieceStyle}/>} style={pieceStyle} worksheet={items=>{puzzleSheet.current=true;sheets(items);setPanel('Create worksheet')}}/>:challenge==='Knight’s Tour'?<KnightTour/>:<Queens/>}
     </Room></Activity>}
     </RoomActions.Provider>
@@ -1591,6 +1617,7 @@ function App() {
     {panel && panel!=='Train openings' && !activity && <div key={panel} className={'overlay '+(panel==='Home'?'welcome84':practiceFull?'practice-full':puzzle?'puzzle-screen':panel==='Board tools'?'tools-sheet':panel==='Move actions'?'context-overlay':'')} onClick={e=>{if(e.target===e.currentTarget)closeLayer()}}><section role="dialog" aria-label={panel} className="toolbox">
       {panel==='Home'?<Start84 kind={last93?.kind??'Analysis'} current={last93&&last93.kind!=='Analysis'?last93.label:last93||draft||selected||temporary?(title||'Study board'):''} run={n=>{
         setNotice('');setChecked(new Set());setInsightsPage(false)
+        if(n===9){privacyOrigin.current='Home';setPanel('Privacy policy');return}
         if(n===6&&last93?.kind==='Opening'){resumeNow(true);void tool('Train openings');return}
         if(n===6&&last93?.kind==='Puzzle'){enterChallenge('Puzzle collection');return}
         if(n===6)latest93('Analysis','')
@@ -1611,6 +1638,7 @@ function App() {
       <button disabled={importing||backingUp} onClick={()=>importInput.current?.click()}><strong>Import a file</strong><small>Choose a PGN or ZIP from this device.</small></button>
       <button disabled={importing} onClick={()=>setPanel('Find & import games')}>Lichess or Chess.com</button>
       <button onClick={()=>void tool('Create PGN')}>Create an empty PGN collection</button></div>:panel==='Train openings'?<Opening85 currentPath={path} pgn={pgn} style={pieceStyle} library={()=>{setMobileTab('library');setPanel('')}} enter={()=>setPanel('Add game')}/>:panel==='Board tools'?<div className="tool-grid">
+      <button className="teach100" onClick={()=>{setPanel('');teach()}}>Teaching tools</button>
       {[['Board',['Save analysis','Share game','Flip board',fullBoard?'Exit full screen':'Full screen','New board','Edit position','Appearance',drawing?'Stop drawing':'Draw on board']],['Practice',['Train openings','Training',...(!free&&!current?.blocked?['Play from this position']:[])]],['Clipboard',['Copy FEN','Paste FEN','Copy PGN','Paste PGN',...(selected?.id.includes('/')?['Export original file']:[])]],['Import',['Import Lichess game','Find & import games']],['Panels',['Engine Manager',sound?'Mute move sounds':'Enable move sounds',showNotation?'Remove notation panel':'Add notation panel',showEngine?'Remove engine panel':'Add engine panel']]].map(([heading,names])=><section key={String(heading)} data-group={String(heading)}><h3>{heading}</h3><div>{(names as string[]).map(name=><button key={name} onClick={()=>{
         if(name==='Share game')void shareCurrent85()
         else if(name==='Play computer')openPractice()
@@ -1640,13 +1668,13 @@ function App() {
       panel==='Preview tools'&&viewing?<Exports fen={viewing.positions[viewing.index]} flip={!!viewing.flipped} pgn={positionPGN(viewing.positions[0],viewing.names)} play={()=>openPractice(viewing.positions[viewing.index])}/>:
       panel==='Save changes?'?<><p>You have unsaved changes. Save them before continuing?</p><button onClick={()=>void continueGame(true)}>Save and continue</button><button onClick={()=>void continueGame(false)}>Ignore and continue</button><button onClick={closeLayer}>Cancel</button></>:
       panel==='Report a problem'?<div className="release-news"><p>Describe the problem in an email to deepdivechess@gmail.com. On Android, the draft includes your app and Android versions. You can edit it and attach a screenshot before sending.</p><a href="mailto:deepdivechess@gmail.com?subject=Deep%20Dive%20Chess%20feedback" onClick={e=>{if(isAndroid){e.preventDefault();void pgnFiles.feedback().catch(()=>setNotice('No email app. Contact deepdivechess@gmail.com'))}}}>Open email draft ↗</a></div>:
-      panel==='What’s new'?<div className="release-news"><strong>Deep Dive Chess · 1.0-rc98</strong><p>Practise 120 endgames or play Stockfish from a saved position. Use the handle to read the moves and return to the board.</p><p>Continue your last puzzle, opening or analysis from Home. Each opening chapter remembers your place.</p><p>Train openings from your own PGN chapters. Save a practice copy to revisit missed moves. Tap the home icon to choose a study activity. Use + to enter moves, paste a game or import a file. Find tournaments by folder in My Library.</p>
+      panel==='What’s new'?<div className="release-news"><strong>Deep Dive Chess · 1.0-rc101</strong><p>10,000 puzzles are included. On larger screens, open Teaching tools to draw or type on the screen.</p><p>Practise 160 endgames, including 30 king and pawn exercises, or play Stockfish from a saved position. Use the handle to read the moves and return to the board.</p><p>Continue your last puzzle, opening or analysis from Home. Each opening chapter remembers your place.</p><p>Train openings from your own PGN chapters. Save a practice copy to revisit missed moves. Tap the home icon to choose a study activity. Use + to enter moves, paste a game or import a file. Find tournaments by folder in My Library.</p>
         <p>Play against the computer and solve puzzles on separate boards. Tap Boards to switch while the app is open.</p>
         <p>Try a position against Stockfish from Board tools. Take back a move, ask for a hint or save the game before leaving.</p>
         <p>In Library, hold a game and select 2–24 entries. Tap ⋮ → Export as PDF to prepare a worksheet. Open Home → Solve puzzles to practise by topic or create puzzle worksheets.</p>
         <button onClick={()=>setPanel('Backup & Restore')}>Back up collections</button>
         <button onClick={()=>setPanel('')}>Got it</button></div>:
-      panel==='Help'?<><button onClick={()=>setPanel('Backup & Restore')}>Backup &amp; Restore</button><a href="https://play.google.com/store/apps/details?id=com.girish.deepdivechess" target="_blank" rel="noreferrer">{isAndroid?'Rate us on Google Play':'Get the Android app on Google Play'}</a>{!isAndroid&&<a href="https://github.com/iamgirishreddy/deep-dive-chess" target="_blank" rel="noreferrer">Source on GitHub</a>}<button onClick={()=>setPanel('What’s new')}>What’s new</button><button onClick={()=>setPanel('Report a problem')}>Report a problem</button><button onClick={()=>{guideOrigin.current=mobileTab;guideStep(0)}}>Quick Start Guide</button><a href="https://deepdivechess.com/privacy" target="_blank" rel="noreferrer">Privacy policy</a><a href="https://deepdivechess.com/help"  target="_blank" rel="noreferrer">More help online</a><a href="https://www.instagram.com/deepdivechess/" target="_blank" rel="noopener noreferrer" onClick={e=>{if(isAndroid){e.preventDefault();void pgnFiles.openInstagram().catch(()=>window.alert('Open instagram.com/deepdivechess in your browser.'))}}}>Instagram · @deepdivechess ↗</a><iframe title="Deep Dive Chess guide" className="help-frame" src={`./help.html?theme=${theme.toLowerCase()}`}/></>:
+      panel==='Privacy policy'?<Privacy99/>:panel==='Help'?<><details><summary>Keyboard shortcuts</summary><p>Ctrl+N or Alt+N · New board<br/>Ctrl+S · Save<br/>S · Set up position<br/>X · Flip<br/>N / P · Next / previous game or exercise<br/>← / → · Move<br/>↑ / ↓ · Sibling variations in analysis<br/>Home / End · First / last move<br/>Space · Playback<br/>F · Fullscreen</p></details><button onClick={()=>{privacyOrigin.current='Help';setPanel('Privacy policy')}}>Privacy policy</button><button onClick={()=>setPanel('Backup & Restore')}>Backup &amp; Restore</button><a href="https://play.google.com/store/apps/details?id=com.girish.deepdivechess" target="_blank" rel="noreferrer">{isAndroid?'Rate us on Google Play':'Get the Android app on Google Play'}</a>{!isAndroid&&<a href="https://github.com/iamgirishreddy/deep-dive-chess" target="_blank" rel="noreferrer">Source on GitHub</a>}<button onClick={()=>setPanel('What’s new')}>What’s new</button><button onClick={()=>setPanel('Report a problem')}>Report a problem</button><button onClick={()=>{guideOrigin.current=mobileTab;guideStep(0)}}>Quick Start Guide</button><a href="https://deepdivechess.com/help"  target="_blank" rel="noreferrer">More help online</a><a href="https://www.instagram.com/deepdivechess/" target="_blank" rel="noopener noreferrer" onClick={e=>{if(isAndroid){e.preventDefault();void pgnFiles.openInstagram().catch(()=>window.alert('Open instagram.com/deepdivechess in your browser.'))}}}>Instagram · @deepdivechess ↗</a><iframe title="Deep Dive Chess guide" className="help-frame" src={`./help.html?theme=${theme.toLowerCase()}`}/></>:
       (panel==='Create PGN'||transfer)?<>{destinationFields}{duplicatesField}<button disabled={busyCollection||(chooseNew&&!newName.trim())} onClick={()=>void fileAction(panel==='Create PGN'?'create':panel==='Move games'?'move':panel==='Merge collection'?'merge':'copy')}>{panel}</button></>:
       panel==='Import Lichess game'?<GameLinkImport busy={importing} onImport={inspectFile} pastePgn={()=>void tool('Paste PGN')}/>:
       panel==='Game actions'&&gameAction?<><strong>{gameAction.white} – {gameAction.black}</strong>
