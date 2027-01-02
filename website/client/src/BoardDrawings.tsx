@@ -38,6 +38,15 @@ export function BoardDrawings({look,shapes,flipped,enabled,change,transient=fals
     let start:number|undefined,pointer:number|undefined
     let pen=colour,prior:number|undefined
     const prevent=(e:Event)=>e.preventDefault()
+    const puzzleRoom=transient&&!enabled&&board.closest('.puzzle96')
+      ?board.closest<HTMLElement>('.room80'):null
+    function clearBeside(e:MouseEvent){
+      const target=e.target
+      if(e.button!==0||!latest.current.shapes.length||!(target instanceof Element))return
+      if(board?.contains(target)||target.closest('button,a,select,input,textarea,summary,dialog,[role=separator],.panel96,.bar80'))return
+      latest.current.change([])
+    }
+    puzzleRoom?.addEventListener('click',clearBeside)
     board.addEventListener('contextmenu',prevent)
     function down(e:globalThis.PointerEvent){
       if(transient&&!enabled&&e.button===0&&latest.current.shapes.length)latest.current.change([])
@@ -73,6 +82,7 @@ export function BoardDrawings({look,shapes,flipped,enabled,change,transient=fals
     board.addEventListener('lostpointercapture',cancel)
     return ()=>{
       document.removeEventListener('touchstart',touched,true)
+      puzzleRoom?.removeEventListener('click',clearBeside)
       board.removeEventListener('contextmenu',prevent)
       board.removeEventListener('pointerdown',down);board.removeEventListener('pointermove',move)
       board.removeEventListener('pointerup',up);board.removeEventListener('pointercancel',cancel)

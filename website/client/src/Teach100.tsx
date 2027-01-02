@@ -17,6 +17,18 @@ export function Teach100({board,visible}:{board:string;visible:boolean}){
  const drag=useRef<Point|null>(null),stack=useRef<Stroke[]>([]),redo=useRef<Stroke[]>([]),live=useRef<Stroke|null>(null)
  const active=on&&large&&visible
  const [note,edit]=useState<Stroke|null>(null)
+ const [mode,setMode]=useState<'normal'|'large'|'folded'>('normal')
+ const previous=useRef<'normal'|'large'>('normal')
+ const [viewport,updateViewport]=useState([innerWidth,innerHeight])
+ const [box,resizeBox]=useState<Point>([410,250])
+ const resizing=useRef<number[]|null>(null)
+ const folded=mode==='folded'
+ const width=Math.min(viewport[0]-16,folded?185:mode==='large'?Math.max(box[0],viewport[0]*.72):box[0])
+ const height=Math.min(viewport[1]-16,folded?48:mode==='large'?Math.max(box[1],viewport[1]*.68):box[1])
+ function fold(){
+  if(mode==='folded')setMode(previous.current)
+  else{previous.current=mode;setMode('folded')}
+ }
  const moving=useRef<Point|null>(null),anchor=useRef<Point>([innerWidth-12,80])
  const font=useRef(26),input=useRef<HTMLTextAreaElement>(null)
  function commit(){
@@ -24,7 +36,7 @@ export function Teach100({board,visible}:{board:string;visible:boolean}){
   if(note.text?.trim()){stack.current.push(note);redo.current=[]}
   edit(null);redraw()
  }
- function collapse(){commit();select('Move');expand(false)}
+ function collapse(){if(!folded)commit();select('Move');expand(false)}
  const frame=useRef(0)
  useEffect(()=>()=>cancelAnimationFrame(frame.current),[])
  function schedule(){
@@ -65,7 +77,7 @@ export function Teach100({board,visible}:{board:string;visible:boolean}){
  }
  useEffect(()=>{
   function enable(){toggle(true);expand(true)}
-  function resize(){if(!input.current)size(wide());if(canvas.current){canvas.current.width=innerWidth;canvas.current.height=innerHeight;redraw()}if(bar.current)place(...anchor.current)}
+  function resize(){if(active)updateViewport([innerWidth,innerHeight]);if(!input.current)size(wide());if(canvas.current){canvas.current.width=innerWidth;canvas.current.height=innerHeight;redraw()}if(bar.current)place(...anchor.current)}
   function esc(e:KeyboardEvent){if(e.key==='Escape'&&active&&expanded&&!input.current){e.preventDefault();e.stopImmediatePropagation();collapse()}}
   window.addEventListener('teach100',enable);window.addEventListener('resize',resize);window.addEventListener('keydown',esc,true)
   resize()
@@ -74,13 +86,14 @@ export function Teach100({board,visible}:{board:string;visible:boolean}){
  useEffect(()=>{edit(null);stack.current=[];redo.current=[];live.current=null;redraw();select('Move')},[board,on])
  useEffect(()=>{if(!active)return;let x=innerWidth-12,y=80;try{[x,y]=JSON.parse(localStorage.teachPlace101||'null')}catch{}place(x,y)},[active,expanded])
  useEffect(()=>{document.body.classList.toggle('hide100',active&&hide);return ()=>document.body.classList.remove('hide100')},[active,hide])
- useEffect(()=>{if(note)input.current?.focus()},[!!note])
+ useEffect(()=>{if(note&&!folded)input.current?.focus()},[!!note,mode])
  useEffect(()=>{if(!active){edit(null);select('Move');live.current=null}},[active])
  if(!active)return null
  return <><canvas ref={canvas} className="ink100" onContextMenu={e=>e.preventDefault()} style={{pointerEvents:tool==='Move'?'none':'auto'}}
  onPointerDown={e=>{
   if(!e.isPrimary||e.button!==0)return
-  if(note){commit();return}
+  if(note&&!folded){input.current?.focus();return}
+  if(note&&tool==='Text')return
   const pt:Point=[e.clientX,e.clientY]
   if(tool==='Erase'){
    const i=stack.current.map(s=>{
@@ -96,21 +109,51 @@ export function Teach100({board,visible}:{board:string;visible:boolean}){
   if(tool==='Text'){
    const i=stack.current.map(s=>s.tool==='Text'&&fits(s,pt)).lastIndexOf(true)
    const next=i<0?{points:[pt],tool,color,text:'',font:font.current}:stack.current.splice(i,1)[0]
-   edit(next);redraw();return
+   setMode('normal');edit(next);redraw();return
   }
   e.currentTarget.setPointerCapture(e.pointerId);live.current={points:[pt],tool,color}
  }} onPointerMove={e=>{if(live.current&&e.isPrimary){const pts=live.current.points
    if(live.current.tool!=='Pen')pts.length=1
    pts.push([e.clientX,e.clientY]);schedule()}}}
  onPointerCancel={()=>{live.current=null;redraw()}} onPointerUp={e=>{if(live.current&&e.isPrimary){live.current.points.push([e.clientX,e.clientY]);stack.current.push(live.current);redo.current=[];live.current=null;redraw()}}}/>
- {note&&<div className="note101" onContextMenu={e=>e.stopPropagation()} style={{left:Math.max(0,Math.min(innerWidth-270,note.points[0][0])),top:Math.max(0,Math.min(innerHeight-154,note.points[0][1]))}}>
- <div><button aria-label="Move text" onPointerDown={e=>{moving.current=[e.clientX-e.currentTarget.parentElement!.parentElement!.offsetLeft,e.clientY-e.currentTarget.parentElement!.parentElement!.offsetTop];e.currentTarget.setPointerCapture(e.pointerId)}} onPointerMove={e=>{if(moving.current)edit({...note,points:[[Math.max(0,e.clientX-moving.current[0]),Math.max(0,e.clientY-moving.current[1])]]})}} onPointerUp={()=>moving.current=null} onPointerCancel={()=>moving.current=null}>⠿</button>
+ {note&&<div className="note101" data-folded={folded} role="group" aria-label="Teaching notepad"
+ style={{width,height,left:Math.max(8,Math.min(viewport[0]-width-8,note.points[0][0])),top:Math.max(8,Math.min(viewport[1]-height-8,note.points[0][1]))}}>
+ <div className="noteHead">
+ <button aria-label="Move text" title="Drag to move" onPointerDown={e=>{
+  const panel=e.currentTarget.closest<HTMLElement>('.note101')!
+  moving.current=[e.clientX-panel.offsetLeft,e.clientY-panel.offsetTop]
+  e.currentTarget.setPointerCapture(e.pointerId)
+ }} onPointerMove={e=>{if(moving.current)edit({...note,points:[[Math.max(0,e.clientX-moving.current[0]),Math.max(0,e.clientY-moving.current[1])]]})}}
+ onPointerUp={()=>moving.current=null} onPointerCancel={()=>moving.current=null}>⠿</button>
+ {folded?<button className="noteTitle" onClick={fold}>{note.text?.split('\n')[0]||'Note'}</button>:<>
  <input type="range" aria-label="Text size" min={12} max={120} value={note.font} onChange={e=>{font.current=Number(e.target.value);edit({...note,font:font.current})}}/>
- <button aria-label="Remove text" onClick={()=>edit(null)}>×</button>
- <button aria-label="Apply text" onClick={commit}>✓</button></div>
- <textarea aria-label="Teaching note" ref={input} value={note.text} maxLength={1000} placeholder="Type here" style={{color:note.color,fontSize:note.font}} onChange={e=>edit({...note,text:e.target.value})} onKeyDown={e=>{e.stopPropagation();if((e.key==='Enter'&&!e.shiftKey&&!e.nativeEvent.isComposing)||e.key==='Escape'){e.preventDefault();commit()}}}/>
+ <small>{note.font}</small></>}
+ <button aria-label={folded?'Restore note':'Collapse note'} title={folded?'Restore note':'Collapse note'} onClick={fold}>{folded?'＋':'−'}</button>
+ {!folded&&<>
+ <button aria-label={mode==='large'?'Restore size':'Expand note'} title={mode==='large'?'Restore size':'Expand note'} onClick={()=>setMode(mode==='large'?'normal':'large')}>{mode==='large'?'❐':'⛶'}</button>
+ <button aria-label="Remove text" title="Remove note" onClick={()=>edit(null)}>×</button>
+ <button aria-label="Apply text" title="Place note (Ctrl+Enter)" onClick={commit}>✓</button></>}
+ </div>
+ <textarea hidden={folded} aria-label="Teaching note" ref={input} value={note.text} wrap="off" placeholder="Type here…" style={{color:note.color,fontSize:note.font}}
+ onChange={e=>edit({...note,text:e.target.value})} onKeyDown={e=>{
+  e.stopPropagation()
+  if(e.nativeEvent.isComposing)return
+  if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();commit()}
+  else if(e.key==='Escape'){e.preventDefault();fold()}
+ }}/>
+ {!folded&&<div className="noteFoot"><span>Enter for a new line · ✓ to place</span>
+ <button aria-label="Resize note" title="Drag to resize" onPointerDown={e=>{
+  const panel=e.currentTarget.closest<HTMLElement>('.note101')!
+  resizing.current=[e.clientX,e.clientY,width,height,panel.offsetLeft,panel.offsetTop]
+  e.currentTarget.setPointerCapture(e.pointerId)
+ }} onPointerMove={e=>{
+  if(!resizing.current)return
+  const [x,y,w,h,left,top]=resizing.current
+  setMode('normal')
+  resizeBox([Math.max(354,Math.min(innerWidth-left-8,w+e.clientX-x)),Math.max(152,Math.min(innerHeight-top-8,h+e.clientY-y))])
+ }} onPointerUp={()=>resizing.current=null} onPointerCancel={()=>resizing.current=null}>◢</button></div>}
  </div>}
- <div className="teacher100" ref={bar} onPointerDownCapture={()=>{if(note)commit()}}>
+ <div className="teacher100" ref={bar} onPointerDownCapture={()=>{if(note&&!folded)commit()}}>
  <button aria-label="Drag tools" onPointerDown={e=>{drag.current=[0,0];e.currentTarget.setPointerCapture(e.pointerId)}} onPointerMove={e=>{if(drag.current)place(e.clientX,e.clientY)}} onPointerCancel={()=>drag.current=null} onPointerUp={()=>{drag.current=null;try{localStorage.teachPlace101=JSON.stringify(anchor.current)}catch{}}}>⠿</button>
  <button title="Teaching tools" onClick={()=>expanded?collapse():expand(true)}>{expanded?'−':'✎'}</button>
  {expanded&&<>{tools.map((t,i)=><button key={t} title={t} aria-label={t} aria-pressed={t===tool} onClick={()=>select(t)}>{icons[i]}</button>)}

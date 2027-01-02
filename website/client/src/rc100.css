@@ -35,8 +35,16 @@
 .teacher100:is([data-edge=left],[data-edge=right]) :is(button,input){width:46px;min-width:0;line-height:1.1}
 .teacher100:is([data-edge=left],[data-edge=right]) button:nth-last-child(2){font-size:11px;overflow-wrap:anywhere}
 .teacher100 input{width:38px}
-.note101{position:fixed;z-index:9903;width:266px;padding:4px;background:#192d42;color:white;border-radius:10px;box-shadow:0 2px 12px #0005}
-.note101>div{display:flex;align-items:center;gap:3px}
-.note101 button{width:38px;height:38px;background:transparent;color:white;padding:0;touch-action:none;min-width:0}
-.note101 input{min-width:0;flex:1;padding:0}
-.note101 textarea{box-sizing:border-box;width:100%;height:100px;font-weight:bold;line-height:1.25;resize:none;background:#fafafa}
+.note101{position:fixed;z-index:9903;box-sizing:border-box;display:flex;flex-direction:column;padding:5px;background:#192d42;color:white;border-radius:12px;box-shadow:0 5px 24px #0613214a}
+.note101>div{display:flex;align-items:center;gap:4px}
+.note101 button{width:38px;height:38px;min-height:0;background:transparent;color:white;padding:0;touch-action:none;min-width:0;border:0;line-height:1;font-size:20px}
+.note101 button:hover,.note101 button:focus-visible{background:#374e67}
+.note101 .noteHead button:first-child{cursor:move}
+.note101 button[aria-label="Apply text"]{background:#1765b5}
+.note101 input{min-width:0;flex:1;padding:0;accent-color:#9cd3ff}
+.note101 small{font:13px sans-serif;min-width:24px;color:white}
+.note101 textarea{box-sizing:border-box;width:100%;min-height:0;flex:1;padding:10px;margin:4px 0 0;white-space:pre;overflow:auto;overscroll-behavior:contain;font:bold 26px/1.25 sans-serif;resize:none;background:#fafafa;touch-action:auto;user-select:text;cursor:text;border-radius:7px}
+.note101 textarea[hidden]{display:none}
+.note101 .noteTitle{flex:1;text-overflow:ellipsis;overflow:hidden;white-space:nowrap;font-size:14px;text-align:left}
+.note101 .noteFoot{justify-content:space-between;font:12px sans-serif;color:#d3e1f0;padding-left:8px}
+.note101 .noteFoot button{height:28px;cursor:nwse-resize;font-size:14px}
