@@ -89,3 +89,26 @@
 :root .app-shell .catalog95 .category96 .thumb96{grid-row:span 2}
 :root .app-shell .catalog95 .category96:has(.thumb96)>small{grid-column:2}
 }
+
+/* Keep the board menu and its focus target outside the collapsible panel. */
+:root .app-shell :is(.room80,.prep87)[data-focus=true] section.desk96[data-tab=study][data-layout]{
+ display:grid!important;grid-template:minmax(0,1fr)/minmax(0,1fr)!important;place-items:center;
+ width:100%;max-width:none;height:auto!important;flex:1 1 0!important;padding:0!important;gap:0
+}
+:root .app-shell :is(.room80,.prep87)[data-focus=true] section.desk96[data-tab=study][data-layout]>:is(.panel96,.study-divider),
+:root .app-shell :is(.room80,.prep87)[data-focus=true] .desk96 .board-title{display:none!important}
+:root .app-shell :is(.room80,.prep87)[data-focus=true] section.desk96[data-tab=study][data-layout]>.workspace{
+ display:flex!important;flex-direction:column;justify-content:center;align-items:center;grid-area:1/1!important;
+ width:100%!important;height:100%!important;max-height:none!important;max-width:none!important;
+ padding:0!important;gap:4px;border:none;container-type:size
+}
+:root .app-shell :is(.room80,.prep87)[data-focus=true] .desk96 .workspace>.board-stage{
+ display:block!important;flex:none;width:min(100vw,calc(100dvh - 115px));width:min(100cqw,calc(100cqh - 56px))!important;
+ height:auto!important;max-height:none;aspect-ratio:1
+}
+:root .app-shell :is(.room80,.prep87)[data-focus=true] .desk96 .workspace .board-stage>.board{
+ width:100%!important;height:100%!important;max-width:none!important;max-height:none!important
+}
+:root .app-shell :is(.room80,.prep87)[data-focus=true] .desk96 .workspace>.navigation{
+ flex:none;width:min(100%,max(320px,calc(100dvh - 110px)));margin:0;min-height:0
+}

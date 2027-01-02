@@ -432,9 +432,14 @@ function App() {
     setPanel('');setMobileTab('study')
   }
   const [practiceFull,setPracticeFull]=useState(false)
+  function syncFullscreen(value:boolean){
+    if(isAndroid){void pgnFiles.fullscreen({enabled:value}).catch(()=>{});return}
+    if(value&&!document.fullscreenElement)void document.documentElement.requestFullscreen?.().catch(()=>{})
+    if(!value&&document.fullscreenElement)void document.exitFullscreen().catch(()=>{})
+  }
   function togglePracticeFull(value:boolean){
     setPracticeFull(value)
-    if(isAndroid)void pgnFiles.fullscreen({enabled:value || fullBoard}).catch(()=>{})
+    syncFullscreen(value||fullBoard)
   }
   const puzzleSheet=useRef(false)
   const worksheetBack=useRef<(()=>boolean)|null>(null)
@@ -712,15 +717,16 @@ function App() {
   const [fullBoard,setFullBoard]=useState(false)
   function changeFullBoard(value:boolean){
     setFullBoard(value);setPanel('')
-    if(isAndroid)void pgnFiles.fullscreen({enabled:value}).catch(()=>{})
-    else if(value)void document.documentElement.requestFullscreen?.().catch(()=>{})
-    else if(document.fullscreenElement)void document.exitFullscreen().catch(()=>{})
+    syncFullscreen(value)
   }
   useEffect(()=>{
-    const onChange=()=>{if(!document.fullscreenElement)setFullBoard(false)}
+    const onChange=()=>{if(!document.fullscreenElement){setFullBoard(false);setPracticeFull(false)}}
     document.addEventListener('fullscreenchange',onChange)
     return ()=>document.removeEventListener('fullscreenchange',onChange)
   },[])
+  useEffect(()=>{
+    if(practiceFull&&!activity&&panel!=='Train openings')togglePracticeFull(false)
+  },[panel,practiceFull,activity])
   const hasLayer=!!(picker||viewing||guide>=0 || fullBoard || checked.size || panel || palette || promotion || choosing || openFork!==undefined || mobileTab==='library')
   useEffect(()=>{
     if(isAndroid || !hasLayer)return
@@ -1613,7 +1619,7 @@ function App() {
     {challenge==='The Great Escape'||challenge==='Up to the Castle!'?<SoloActivity castle={challenge==='Up to the Castle!'}/>:challenge==='Puzzle collection'?<ExtraPuzzles offline={<PuzzlePacks pro={pro} style={pieceStyle}/>} style={pieceStyle} worksheet={items=>{puzzleSheet.current=true;sheets(items);setPanel('Create worksheet')}}/>:challenge==='Knight’s Tour'?<KnightTour/>:<Queens/>}
     </Room></Activity>}
     </RoomActions.Provider>
-    {panel==='Train openings' && <Opening85 resumeNow={resumeOpening} appearance={<><label>App theme<select value={theme} onChange={e=>setTheme(e.target.value)}>{['Light','Dark','System'].map(v=><option key={v}>{v}</option>)}</select></label><label>Board coordinates<select value={coordinates} onChange={e=>{setCoordinates(e.target.value);localStorage.setItem('coordinates',e.target.value)}}><option value="Four sides">Outside (four sides)</option><option value="Outside">Outside (two sides)</option><option>Inside</option></select></label><label>Piece style<select aria-label="Piece style" value={pieceStyle} onChange={e=>{setPieceStyle(e.target.value);localStorage.setItem('pieceStyle',e.target.value)}}>{['Cburnett','Classic type','Blindfold','Checkers'].map(v=><option key={v}>{v}</option>)}</select></label><label>Board colour<select aria-label="Board colour" value={boardColor} onChange={e=>{setBoardColor(e.target.value);localStorage.setItem('boardColor',e.target.value)}}>{['Blue','Sage','Walnut','Slate','Marble'].map(v=><option key={v}>{v}</option>)}</select></label></>} playFen={f=>openPractice(f)} config={analysisSettings} pack={active} fullUrl={fullUrl} countPV={lines} manager={<EngineManager model={model} primary={<></>} more={<></>} pro={pro} settings={analysisSettings} update={updateSettings} items={items} active={active} select={selectEngine} lines={lines} changeLines={changeLines} removed={name=>{setItems(items.filter(p=>p.name!==name));selectEngine('')}} installed={p=>{setItems(old=>[...old.filter(x=>x.name!==p.name),p]);selectEngine(p.name)}}/>} coordinates={coordinates} theme={theme} onTheme={setTheme} exit={()=>setPanel('Home')} currentPath={path} pgn={pgn} style={pieceStyle} library={()=>{}} enter={()=>{}}/>}
+    {panel==='Train openings' && <Opening85 focus={practiceFull} toggleFocus={()=>togglePracticeFull(!practiceFull)} resumeNow={resumeOpening} appearance={<><label>App theme<select value={theme} onChange={e=>setTheme(e.target.value)}>{['Light','Dark','System'].map(v=><option key={v}>{v}</option>)}</select></label><label>Board coordinates<select value={coordinates} onChange={e=>{setCoordinates(e.target.value);localStorage.setItem('coordinates',e.target.value)}}><option value="Four sides">Outside (four sides)</option><option value="Outside">Outside (two sides)</option><option>Inside</option></select></label><label>Piece style<select aria-label="Piece style" value={pieceStyle} onChange={e=>{setPieceStyle(e.target.value);localStorage.setItem('pieceStyle',e.target.value)}}>{['Cburnett','Classic type','Blindfold','Checkers'].map(v=><option key={v}>{v}</option>)}</select></label><label>Board colour<select aria-label="Board colour" value={boardColor} onChange={e=>{setBoardColor(e.target.value);localStorage.setItem('boardColor',e.target.value)}}>{['Blue','Sage','Walnut','Slate','Marble'].map(v=><option key={v}>{v}</option>)}</select></label></>} playFen={f=>openPractice(f)} config={analysisSettings} pack={active} fullUrl={fullUrl} countPV={lines} manager={<EngineManager model={model} primary={<></>} more={<></>} pro={pro} settings={analysisSettings} update={updateSettings} items={items} active={active} select={selectEngine} lines={lines} changeLines={changeLines} removed={name=>{setItems(items.filter(p=>p.name!==name));selectEngine('')}} installed={p=>{setItems(old=>[...old.filter(x=>x.name!==p.name),p]);selectEngine(p.name)}}/>} coordinates={coordinates} theme={theme} onTheme={setTheme} exit={()=>setPanel('Home')} currentPath={path} pgn={pgn} style={pieceStyle} library={()=>{}} enter={()=>{}}/>}
     {panel && panel!=='Train openings' && !activity && <div key={panel} className={'overlay '+(panel==='Home'?'welcome84':practiceFull?'practice-full':puzzle?'puzzle-screen':panel==='Board tools'?'tools-sheet':panel==='Move actions'?'context-overlay':'')} onClick={e=>{if(e.target===e.currentTarget)closeLayer()}}><section role="dialog" aria-label={panel} className="toolbox">
       {panel==='Home'?<Start84 kind={last93?.kind??'Analysis'} current={last93&&last93.kind!=='Analysis'?last93.label:last93||draft||selected||temporary?(title||'Study board'):''} run={n=>{
         setNotice('');setChecked(new Set());setInsightsPage(false)
@@ -1668,7 +1674,7 @@ function App() {
       panel==='Preview tools'&&viewing?<Exports fen={viewing.positions[viewing.index]} flip={!!viewing.flipped} pgn={positionPGN(viewing.positions[0],viewing.names)} play={()=>openPractice(viewing.positions[viewing.index])}/>:
       panel==='Save changes?'?<><p>You have unsaved changes. Save them before continuing?</p><button onClick={()=>void continueGame(true)}>Save and continue</button><button onClick={()=>void continueGame(false)}>Ignore and continue</button><button onClick={closeLayer}>Cancel</button></>:
       panel==='Report a problem'?<div className="release-news"><p>Describe the problem in an email to deepdivechess@gmail.com. On Android, the draft includes your app and Android versions. You can edit it and attach a screenshot before sending.</p><a href="mailto:deepdivechess@gmail.com?subject=Deep%20Dive%20Chess%20feedback" onClick={e=>{if(isAndroid){e.preventDefault();void pgnFiles.feedback().catch(()=>setNotice('No email app. Contact deepdivechess@gmail.com'))}}}>Open email draft ↗</a></div>:
-      panel==='What’s new'?<div className="release-news"><strong>Deep Dive Chess · 1.0-rc101</strong><p>10,000 puzzles are included. On larger screens, open Teaching tools to draw or type on the screen.</p><p>Practise 160 endgames, including 30 king and pawn exercises, or play Stockfish from a saved position. Use the handle to read the moves and return to the board.</p><p>Continue your last puzzle, opening or analysis from Home. Each opening chapter remembers your place.</p><p>Train openings from your own PGN chapters. Save a practice copy to revisit missed moves. Tap the home icon to choose a study activity. Use + to enter moves, paste a game or import a file. Find tournaments by folder in My Library.</p>
+      panel==='What’s new'?<div className="release-news"><strong>Deep Dive Chess · 1.0-rc102</strong><p>10,000 puzzles are included. On larger screens, open Teaching tools to draw or type on the screen.</p><p>Practise 160 endgames, including 30 king and pawn exercises, or play Stockfish from a saved position. Use the handle to read the moves and return to the board.</p><p>Continue your last puzzle, opening or analysis from Home. Each opening chapter remembers your place.</p><p>Train openings from your own PGN chapters. Save a practice copy to revisit missed moves. Tap the home icon to choose a study activity. Use + to enter moves, paste a game or import a file. Find tournaments by folder in My Library.</p>
         <p>Play against the computer and solve puzzles on separate boards. Tap Boards to switch while the app is open.</p>
         <p>Try a position against Stockfish from Board tools. Take back a move, ask for a hint or save the game before leaving.</p>
         <p>In Library, hold a game and select 2–24 entries. Tap ⋮ → Export as PDF to prepare a worksheet. Open Home → Solve puzzles to practise by topic or create puzzle worksheets.</p>

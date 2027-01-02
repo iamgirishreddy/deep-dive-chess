@@ -8,7 +8,12 @@ export const RoomActions=createContext({review:(_p:string,_id:string)=>{},edit:(
 export function Room({name,back,boards,count,full,toggle,children}:{name:string;count:number;back:()=>void;boards:()=>void;full:boolean;toggle:()=>void;children:ReactNode}){
  const puzzle=name==='Puzzle collection'
  return <section className="room80" aria-label={name} data-focus={full}>
- <div className="bar80"><button onClick={e=>{const previous=e.currentTarget.closest('.room80')?.querySelector<HTMLButtonElement>('[data-return100]');if(previous)previous.click();else back()}} aria-label="Back to previous board">‹</button><strong>{name===playRoom?'Computer':name==='Puzzle collection'?'Puzzles':name}</strong><button className="switch101" aria-label={"Boards · "+count} onClick={boards}><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.6"><rect x="6" y="2" width="12" height="12" rx="2"/><path d="M3 6H2v12h12v-1"/></svg><span>Boards · </span>{count}</button>{puzzle&&<button className="more100" aria-label="Puzzle menu" onClick={e=>e.currentTarget.closest('.room80')?.querySelector<HTMLDialogElement>('.tools100')?.showModal()}>⋮</button>}<button className={puzzle?'full100':''} aria-label={full?'Exit practice full screen':'Practice full screen'} onClick={toggle}>{full?'↙':'⛶'}</button></div>
+ <div className="bar80"><button onClick={e=>{if(full){toggle();return}const previous=e.currentTarget.closest('.room80')?.querySelector<HTMLButtonElement>('[data-return100]');if(previous)previous.click();else back()}} aria-label="Back to previous board">‹</button><strong>{name===playRoom?'Computer':name==='Puzzle collection'?'Puzzles':name}</strong><button className="switch101" aria-label={"Boards · "+count} onClick={boards}><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.6"><rect x="6" y="2" width="12" height="12" rx="2"/><path d="M3 6H2v12h12v-1"/></svg><span>Boards · </span>{count}</button>{puzzle&&<button className="more100" aria-label="Puzzle menu" onClick={e=>{
+ const dialog=e.currentTarget.closest('.room80')?.querySelector<HTMLDialogElement>('dialog.tools100')
+ if(!dialog||dialog.open)return
+ dialog.showModal()
+ if(!dialog.getClientRects().length)dialog.close()
+ }}>⋮</button>}<button data-full-toggle="" className={puzzle?'full100':''} aria-label={full?'Exit practice full screen':'Practice full screen'} onClick={toggle}>{full?'↙':'⛶'}</button></div>
  <div className="body80">{children}</div>
  </section>
 }

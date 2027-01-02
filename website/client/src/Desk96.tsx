@@ -4,8 +4,8 @@ import {Divider} from './Divider'
 import {BoardAxes} from './BoardAxes'
 import './desk96.css'
 
-type Props={name:string;title:string;meta:string;board:ReactNode;children:ReactNode;flip:boolean;black:boolean;at:number;max:number;jump:(n:number)=>void;change:()=>void;menu?:()=>void;auto?:boolean;toggle?:()=>void;tabs?:string;coordinates?:string;locked?:boolean}
-export function Desk96({name,title,meta,board,children,flip,black,at,max,jump,change,menu,auto,toggle,tabs='Practice',coordinates=localStorage.coordinates||'Four sides',locked}:Props){
+type Props={floating?:ReactNode;name:string;title:string;meta:string;board:ReactNode;children:ReactNode;flip:boolean;black:boolean;at:number;max:number;jump:(n:number)=>void;change:()=>void;menu?:()=>void;auto?:boolean;toggle?:()=>void;tabs?:string;coordinates?:string;locked?:boolean}
+export function Desk96({floating,name,title,meta,board,children,flip,black,at,max,jump,change,menu,auto,toggle,tabs='Practice',coordinates=localStorage.coordinates||'Four sides',locked}:Props){
  const box=useRef<HTMLElement>(null),timer=useRef<number>(0),held=useRef(false)
  const [play,set]=useState(false),[section,tab]=useState(name.includes('ending97')||name==='puzzle96'?1:0)
  function view(n:number){
@@ -40,8 +40,9 @@ export function Desk96({name,title,meta,board,children,flip,black,at,max,jump,ch
  function tools(){
    if(menu){menu();return}
    const el=box.current!,options=el.querySelector<HTMLDetailsElement>('.options80')
-   if(el.dataset.split==='board')el.querySelector('.study-divider')?.dispatchEvent(new Event('focus92'))
-   if(options){options.open=!options.open;if(options.open)requestAnimationFrame(()=>options.scrollIntoView({block:'nearest'}))}
+   if(el.closest('[data-focus=true]'))el.closest('.room80')?.querySelector<HTMLButtonElement>('[data-full-toggle]')?.click()
+   if(el.dataset.split)el.querySelector<HTMLElement>('.study-divider')?.click()
+   if(options){view(1);options.open=!options.open||!options.getClientRects().length;if(options.open)requestAnimationFrame(()=>options.scrollIntoView({block:'nearest'}))}
  }
  useEffect(()=>{
  const el=box.current!
@@ -60,10 +61,11 @@ export function Desk96({name,title,meta,board,children,flip,black,at,max,jump,ch
   if(!e.repeat)click(key==='n'?'[data-next100]':'[data-prev100]')
  }
  else if(key==='s')click('[data-edit100]')
- else if(key==='f')room?.querySelector<HTMLButtonElement>('.bar80 button:last-child')?.click()
+ else if(key==='f')room?.querySelector<HTMLButtonElement>('[data-full-toggle]')?.click()
  else if(k==='Escape'){
  const o=el.querySelector<HTMLDetailsElement>('.options80[open]')
  if(o)o.open=false
+ else if(el.closest('[data-focus=true]'))return
  else if(el.dataset.split)el.querySelector<HTMLElement>('.study-divider')?.click()
  else return
  }else if(k===' '){if(e.target instanceof HTMLButtonElement&&e.target.matches(':focus-visible')&&!e.target.closest('.board'))return;run()}
@@ -90,6 +92,7 @@ export function Desk96({name,title,meta,board,children,flip,black,at,max,jump,ch
  <button className="board-shortcut" aria-label="Flip board orientation" onClick={change}><ControlIcon name="Flip board"/></button>
  <span className={'turn '+(black?'black':'white')} title={black?'Black to move':'White to move'}/>
  </div></section>
+ {floating}
  <Divider/>
  <section className={'card study panel96 '+(menu?'right87':'')}>
  <div className="strip96"><button aria-pressed={!section} onClick={()=>view(0)}>Moves</button>

@@ -17,12 +17,11 @@ export function Puzzle96({board,start,line,ply,title,rating,flip,change,children
  if(i===at)pos=p.clone()
  }
  const nodes=Children.toArray(children),isMenu=(item:ReactNode)=>isValidElement(item)&&item.type==="dialog"
- return <Desk96 name="puzzle96" meta={(pos.turn==='white'?'White':'Black')+' to move'+(rating?' · Rating '+rating:'')} title={title}
+ return <Desk96 floating={nodes.filter(isMenu)} name="puzzle96" meta={(pos.turn==='white'?'White':'Black')+' to move'+(rating?' · Rating '+rating:'')} title={title}
  board={at===max?board:cloneElement(board,{pos,locked:true,from:'',drop:undefined,pick:undefined})} black={pos.turn==='black'} flip={flip} change={change} max={max} at={at} jump={n=>go(n<max?n:-1)} tabs="Puzzle">
  {!moves.length&&<small className="empty100">Play a move to see the notation.</small>}
  {moves.length>0&&<div className="score80">{moves.map((m,i)=><button aria-current={i+1===at} key={i} onClick={()=>go(i+1)}>{m}</button>)}</div>}
  {at<max&&<button onClick={()=>go(-1)}>Return to puzzle</button>}
- {nodes.filter(isMenu)}
  <div hidden={at<max} className="puzzleActions96">{nodes.filter(item=>!isMenu(item))}</div>
  </Desk96>
 }

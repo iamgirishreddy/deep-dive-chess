@@ -42,7 +42,7 @@ function inspect(pgn:string){
   if(start.fen===INITIAL_FEN&&game.headers.get('DeepDiveMode')!=='Free')return game
  }catch{}
 }
-export function Opening85({resumeNow=false,appearance,config=defaults,manager,playFen,countPV=1,pack,fullUrl,pgn,style,library,enter,currentPath,standalone=false,exit,coordinates="Four sides",theme="Light",onTheme}:{resumeNow?:boolean,appearance?:React.ReactNode,config?:SearchSettings,manager?:React.ReactNode,playFen?:(s:string)=>void,countPV?:number,pack?:EnginePack,fullUrl?:string,coordinates?:string,theme?:string,onTheme?:(s:string)=>void,standalone?:boolean,exit?:()=>void,currentPath:Path,pgn:string,style:string,library:()=>void,enter:()=>void}){
+export function Opening85({focus:fullView=false,toggleFocus,resumeNow=false,appearance,config=defaults,manager,playFen,countPV=1,pack,fullUrl,pgn,style,library,enter,currentPath,standalone=false,exit,coordinates="Four sides",theme="Light",onTheme}:{focus?:boolean,toggleFocus?:()=>void,resumeNow?:boolean,appearance?:React.ReactNode,config?:SearchSettings,manager?:React.ReactNode,playFen?:(s:string)=>void,countPV?:number,pack?:EnginePack,fullUrl?:string,coordinates?:string,theme?:string,onTheme?:(s:string)=>void,standalone?:boolean,exit?:()=>void,currentPath:Path,pgn:string,style:string,library:()=>void,enter:()=>void}){
  const [sheet,popup]=useState(''),[enginePanel,panel]=useState(false),[explain,explanation]=useState('')
  const ignore=useRef(0)
  const drag=useRef<{x:number,y:number,sq:string}|null>(null)
@@ -263,6 +263,7 @@ export function Opening85({resumeNow=false,appearance,config=defaults,manager,pl
     if(e instanceof KeyboardEvent&&e.key!=='Escape')return
     e.stopImmediatePropagation();e.preventDefault()
     if(sheet)popup('')
+    else if(fullView)toggleFocus?.()
     else if(drawMode)toggleDraw(false)
     else if(playing){modeTo('study');follow(live);go(undefined);offer(undefined);pick('')}
     else if(mode==='study')leave()
@@ -282,6 +283,7 @@ export function Opening85({resumeNow=false,appearance,config=defaults,manager,pl
    const key=e.key.toLowerCase()
    if(!drawMode&&!playing&&(key==='n'||key==='p')){e.preventDefault();if(!e.repeat)stepChapter(key==='n'?1:-1);return}
    if(!drawMode&&!playing&&key==='s'&&pos){e.preventDefault();window.dispatchEvent(new CustomEvent('edit100',{detail:makeFen(pos.position.toSetup())}));return}
+   if(key==='f'&&!drawMode&&toggleFocus){e.preventDefault();if(!e.repeat)toggleFocus();return}
    if(key==='pageup'||key==='pagedown'){e.preventDefault();stepChapter(key==='pagedown'?1:-1);return}
    if(key==='x'&&!drawMode){pick('');reverseTo(v=>!v);return}
    if(['arrowleft','arrowright','home','end'].includes(key)){
@@ -440,10 +442,10 @@ export function Opening85({resumeNow=false,appearance,config=defaults,manager,pl
  }
  const board=pos?boardCells(pos.position):[]
  const trainingMoves=options.filter(m=>root<0||path?.length||review.length||root===m.i)
- return <div className="prep87" onKeyDown={e=>e.stopPropagation()}>
- <div className="top87"><button onClick={()=>mode!=='menu'?leave():exit?.()} disabled={standalone&&mode==='menu'}>{mode==='menu'?(standalone?'♞':'‹ Home'):'‹ Openings'}</button><b>{mode==='menu'?'Deep Dive Chess':'Opening preparation'}</b>{mode!=='menu'&&<button aria-label="Opening options" onClick={()=>{playback(false);popup('Opening options')}}>⋮</button>}</div>
+ return <div className="prep87" data-focus={fullView} onKeyDown={e=>e.stopPropagation()}>
+ <div className="top87"><button onClick={()=>fullView?toggleFocus?.():mode!=='menu'?leave():exit?.()} disabled={standalone&&mode==='menu'}>{fullView?'‹ Exit':mode==='menu'?(standalone?'♞':'‹ Home'):'‹ Openings'}</button><b>{mode==='menu'?'Deep Dive Chess':'Opening preparation'}</b>{mode!=='menu'&&<button aria-label="Opening options" onClick={()=>{playback(false);popup('Opening options')}}>⋮</button>}</div>
  {sheet&&<div className="sheet92" onClick={e=>{if(e.target===e.currentTarget)popup('')}}><section role="dialog" aria-label={sheet}>
- <strong>{sheet}</strong>{sheet==='Opening options'&&<button className="teach100" onClick={()=>{popup('');window.dispatchEvent(new Event('teach100'))}}>Teaching tools</button>}
+ <strong>{sheet}</strong>{sheet==='Opening options'&&toggleFocus&&<button onClick={()=>{popup('');toggleFocus()}}>{fullView?'Exit full screen':'Full screen'}</button>}{sheet==='Opening options'&&<button className="teach100" onClick={()=>{popup('');window.dispatchEvent(new Event('teach100'))}}>Teaching tools</button>}
  {sheet==='Appearance'?appearance:sheet==='Engine Manager'?manager:sheet==='Move actions'?<>
  {pos&&pos.node.children.length>0&&cursor.length<depth&&<button onClick={()=>{popup('');start([],cursor)}}>Train from here</button>}
  {line&&<><textarea aria-label="Move comment" defaultValue={words(currentData?.comments)}/><button onClick={e=>edit(e.currentTarget.parentElement!.querySelector('textarea')!.value)}>Save comment</button>
